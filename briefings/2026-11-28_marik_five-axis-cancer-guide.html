@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Five-Axis 암 가이드 브리핑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface2:#fdfaf3; --ink:#1a2220; --muted:#5b6b66; --line:#e3ddd0;
+  --teal:#0f5c52; --teal2:#e6f0ec; --amber:#b7791f; --amber-bg:#fdf3d7; --red:#9b2c2c; --red-bg:#fdf0ec;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111716; --surface:#1a2320; --surface2:#1e2a26; --ink:#eef2ef; --muted:#a8b8b1; --line:#2e3d38; --teal:#5ec2b0; --teal2:#1e3530; --amber:#e8b44a; --amber-bg:#2e2a17; --red:#f09a8a; --red-bg:#33201c; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:720px;margin:0 auto;padding:20px 18px 48px}
+.topbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;min-height:32px;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.02em;border:1px solid var(--line);background:var(--surface)}
+.pill.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pill.amber{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+h1{font-family:"Noto Serif KR",serif;font-size:32px;line-height:1.25;letter-spacing:-.02em;margin:6px 0 12px;font-weight:900}
+@media(min-width:600px){h1{font-size:40px}}
+.lede{font-size:17px;color:var(--muted);line-height:1.7;margin:0 0 18px}
+.lede strong{color:var(--ink)}
+.meta{font-size:13px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-bottom:22px}
+.meta b{color:var(--ink)}
+.alert{background:var(--red-bg);border:1px solid color-mix(in srgb, var(--red) 25%, transparent);border-radius:14px;padding:16px 16px 14px;margin:20px 0}
+.alert h3{margin:0 0 6px;font-size:15px;color:var(--red)}
+.alert p{margin:0;font-size:14.5px;line-height:1.65}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:18px 0}
+.card h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.summary{background:var(--teal);color:#fff;border:none}
+.summary h2{color:#fff}
+.summary ul{margin:10px 0 0;padding-left:20px}
+.summary li{margin:8px 0;line-height:1.65}
+.summary li::marker{color:#f2c94c}
+/* axes diagram */
+.diagram{display:flex;justify-content:center;padding:6px 0 2px}
+.axes{display:grid;gap:10px;margin-top:14px}
+.axis{display:flex;gap:14px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.axis-num{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px}
+.axis h3{margin:2px 0 4px;font-size:16px}
+.axis p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6}
+.axis p b{color:var(--ink)}
+/* drugs */
+.drugs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.drugs{grid-template-columns:1fr}}
+.drug{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.drug .name{font-weight:900;font-size:16px}
+.drug .en{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.drug p{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;background:var(--teal2);color:var(--teal);padding:3px 8px;border-radius:999px}
+/* cancers */
+.cancer-list{display:grid;gap:10px}
+details.cancer{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.cancer summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:12px;padding:12px 14px;font-weight:700}
+details.cancer summary::-webkit-details-marker{display:none}
+.rank{flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:var(--amber-bg);color:var(--amber);display:grid;place-items:center;font-size:13px;font-weight:900}
+.cancer summary .chev{margin-left:auto;color:var(--muted);font-size:18px}
+details.cancer .body{padding:0 14px 14px 56px;font-size:14.5px;color:var(--muted);line-height:1.65}
+details.cancer .body b{color:var(--ink)}
+.tier-note{background:var(--amber-bg);border-radius:12px;padding:14px;font-size:14px;line-height:1.65}
+.tier-note b{color:var(--amber)}
+ol.questions{padding-left:20px;margin:10px 0 0}
+ol.questions li{margin:10px 0;line-height:1.65}
+ol.questions li b{display:block}
+.checklist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.checklist li{display:flex;gap:10px;font-size:14.5px;line-height:1.6;background:var(--surface2);border:1px solid var(--line);padding:12px;border-radius:12px}
+.checklist li::before{content:"✓";flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;margin-top:2px}
+footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+.kicker{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0}
+h2.sec{font-size:22px;margin:28px 0 4px;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px}
+.mini h3{margin:0 0 6px;font-size:15px}
+.mini p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar">
+    <span class="pill teal">회원 브리핑 · 3분 읽기</span>
+    <span class="pill">Cancer Playbook 리뷰</span>
+    <span class="pill amber">가설 단계 — 임상 입증 아님</span>
+  </div>
+
+  <p class="kicker">Not All Cancers Are the Same</p>
+  <h1>모든 암이 같지 않다:<br>Five-Axis 전략에 가장 취약할 수 있는 암들</h1>
+  <p class="lede">Dr. Marik은 암마다 <strong>대사에 기대는 방식이 다르다</strong>고 말합니다. 그래서 하나의 약이 아니라, 다섯 가지 약점을 동시에 노리는 <strong>Five-Axis(5축) 보조 접근</strong>이 어떤 암에서 생물학적으로 가장 말이 되는지를 정리했습니다.</p>
+
+  <div class="meta">
+    <span>출처 <b>Dr. Marik, Cancer &amp; Metabolic Healing Playbook</b></span>
+    <span>발행 <b>2026년 11월 28일 · Substack 리뷰</b></span>
+    <span>성격 <b>동료심사 논문이 아님</b></span>
+    <span>짝꿍 글 <b>자궁경부암 리뷰</b></span>
+  </div>
+
+  <div class="alert" role="note">
+    <h3>⚠ 먼저 읽어주세요 — 이 목록은 ‘순위표’가 아닙니다</h3>
+    <p>아래 단계 구분은 <b>가설을 만들기 위한 틀</b>일 뿐, 임상 혜택이 입증된 순위가 아닙니다. Five-Axis 조합 자체가 어떤 암에서도 하나의 요법으로 검증된 적이 없습니다. <b>검증된 표준치료를 대체하거나 미루는 근거로 쓰지 마세요.</b> 관심을 갖는다면 반드시 담당 종양내과와 상의한 뒤, 표준치료와 병행하는 보조적 맥락에서만 논의하세요.</p>
+  </div>
+
+  <section class="card summary">
+    <h2>한눈에 보기</h2>
+    <ul>
+      <li><b>핵심 아이디어:</b> 암세포의 5가지 버팀목 — 대사 의존성, 대사 유연성, 줄기세포성, 미세환경, 면역 회피 — 을 동시에 흔들면, 한 축만 막을 때보다 도망갈 길이 좁아진다는 가설입니다.</li>
+      <li><b>가장 근거가 강한 10개 암:</b> 교모세포종, 췌장암, 삼중음성 유방암, 대장암, KRAS 변이 폐암, 난소암, 진행성 전립선암, 흑색종, 투명세포 신세포암, 간세포암.</li>
+      <li><b>5가지 약:</b> 메트포르민 · 독시사이클린 · 메벤다졸 · 프로프라놀롤 · 멜라토닌 — 모두 원래 다른 질환에 쓰던 약을 암 보조 목적으로 재해석한 것입니다.</li>
+    </ul>
+  </section>
+
+  <h2 class="sec">1. Five-Axis — 다섯 가지 축이란?</h2>
+  <p class="sec-sub">암이 살아남기 위해 기대는 다섯 가지 시스템입니다. Marik의 틀에서는 이 다섯 축이 많이 겹칠수록 다표적 접근의 생물학적 근거가 강해집니다.</p>
+
+  <div class="card">
+    <div class="diagram" aria-hidden="true">
+      <svg width="260" height="150" viewBox="0 0 260 150" fill="none">
+        <circle cx="130" cy="75" r="26" fill="#0f5c52"/><text x="130" y="80" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">암세포</text>
+        <g font-size="11" font-weight="700" fill="currentColor"><text x="130" y="14" text-anchor="middle">대사 의존성</text><text x="18" y="58">대사 유연성</text><text x="178" y="58">줄기세포성</text><text x="22" y="132">미세환경</text><text x="190" y="132">면역 회피</text></g>
+        <g stroke="#b7791f" stroke-width="1.5" opacity=".7"><line x1="130" y1="49" x2="130" y2="22"/><line x1="108" y1="62" x2="78" y2="55"/><line x1="152" y1="62" x2="182" y2="55"/><line x1="112" y1="92" x2="72" y2="118"/><line x1="148" y1="92" x2="188" y2="118"/></g>
+      </svg>
+    </div>
+    <div class="axes">
+      <article class="axis"><div class="axis-num">1</div><div><h3>대사 의존성</h3><p>암이 특정 연료와 경로에 얼마나 매달리는가. <b>포도당·글루타민·인슐린 신호</b>에 대한 의존이 클수록 대사 차단의 여지가 커집니다.</p></div></article>
+      <article class="axis"><div class="axis-num">2</div><div><h3>대사 유연성</h3><p>한 경로가 막히면 다른 경로로 갈아타는 능력. 유연성이 <b>낮은 암</b>일수록, 여러 경로를 동시에 막는 전략이 더 잘 먹힐 수 있습니다.</p></div></article>
+      <article class="axis"><div class="axis-num">3</div><div><h3>줄기세포성 / 치료 저항성</h3><p>재발의 씨앗인 <b>암 줄기세포</b>와, 항암·방사선에 버티는 능력. 미토콘드리아 기능을 겨냥하는 이유가 여기에 있습니다.</p></div></article>
+      <article class="axis"><div class="axis-num">4</div><div><h3>종양 미세환경</h3><p>종양 주변의 혈관, 섬유화, 산성도, 스트레스 호르몬 신호. 암세포 자체가 아니라 <b>암이 사는 동네</b>를 바꾸려는 축입니다.</p></div></article>
+      <article class="axis"><div class="axis-num">5</div><div><h3>면역 회피</h3><p>면역세포의 눈을 피하는 능력. 수면·생체리듬과 염증을 조절하면 <b>면역 감시</b>가 회복될 수 있다는 가설과 연결됩니다.</p></div></article>
+    </div>
+  </div>
+
+  <h2 class="sec">2. 다섯 가지 약 — 각자 맡은 축</h2>
+  <p class="sec-sub">용량이나 복용법을 안내하는 글이 아닙니다. 왜 이 조합이 거론되는지, 역할만 정리합니다. 모든 약에는 상호작용과 부작용이 있습니다.</p>
+
+  <div class="drugs">
+    <article class="drug"><div class="name">메트포르민</div><div class="en">Metformin</div><p>인슐린을 낮추고 AMPK를 켜며 mTOR를 억제합니다. Five-Axis의 중심축으로 가장 많이 거론됩니다.</p><span class="tag">축 1 · 대사 의존성</span></article>
+    <article class="drug"><div class="name">독시사이클린</div><div class="en">Doxycycline</div><p>항생제이지만 미토콘드리아 단백질 합성을 막아, 암 줄기세포의 에너지 생산을 겨냥한다는 근거로 쓰입니다.</p><span class="tag">축 3 · 줄기세포성</span></article>
+    <article class="drug"><div class="name">메벤다졸</div><div class="en">Mebendazole</div><p>구충제. 미세소관을 흔들어 세포 분열을 방해하고, 줄기세포성·저항성 경로와 겹친다는 전임상 근거가 있습니다.</p><span class="tag">축 3 · 저항성</span></article>
+    <article class="drug"><div class="name">프로프라놀롤</div><div class="en">Propranolol</div><p>베타차단제. 아드레날린성 스트레스 신호를 줄여 종양 미세환경과 전이 신호를 완화하려는 목적입니다.</p><span class="tag">축 4 · 미세환경</span></article>
+    <article class="drug"><div class="name">멜라토닌</div><div class="en">Melatonin</div><p>수면 호르몬. 항산화·생체리듬 회복과 면역 조절을 통해 면역 회피 축을 건드린다는 가설입니다. 고용량 사용은 특히 주의가 필요합니다.</p><span class="tag">축 5 · 면역 회피</span></article>
+    <article class="drug" style="background:var(--amber-bg);border-color:transparent"><div class="name">왜 ‘조합’인가요?</div><p style="color:var(--ink)">한 가지 약만으로는 암이 다른 축으로 도망간다는 것이 이 틀의 전제입니다. 반대로 말하면, <b>조합 전체를 검증한 임상시험이 없다는 것</b>이 가장 큰 한계이기도 합니다.</p></article>
+  </div>
+
+  <h2 class="sec">3. 단계별 목록 — 어떤 암이 어느 단계인가</h2>
+  <p class="sec-sub">Marik의 틀은 암을 Five-Axis와 얼마나 겹치는지로 단계화합니다. 아래 단계 구분은 <b>가설 생성용 틀</b>이며, 어느 단계도 입증된 임상 혜택을 뜻하지 않습니다.</p>
+
+  <div class="card" style="padding:16px">
+    <div style="display:grid;gap:10px">
+      <div style="display:flex;gap:12px;align-items:flex-start"><span class="rank" style="flex-basis:52px;width:52px;height:28px;border-radius:999px">1단계</span><p style="margin:0;font-size:14.5px;line-height:1.6"><b>가장 강한 겹침 — 아래 10개 암.</b> 대사 의존성·줄기세포성·미세환경·면역 회피 중 여러 축이 동시에 두드러져, 다표적 보조 접근의 생물학적 근거가 가장 강하다고 본 그룹입니다.</p></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><span class="rank" style="flex-basis:52px;width:52px;height:28px;border-radius:999px;background:var(--surface2);color:var(--muted)">2단계</span><p style="margin:0;font-size:14.5px;line-height:1.6"><b>부분적 겹침.</b> 한두 축에서는 근거가 있으나 나머지는 약하거나 불분명한 암들. 이 브리핑의 10개 목록에는 포함되지 않습니다.</p></div>
+      <div style="display:flex;gap:12px;align-items:flex-start"><span class="rank" style="flex-basis:52px;width:52px;height:28px;border-radius:999px;background:var(--surface2);color:var(--muted)">3단계</span><p style="margin:0;font-size:14.5px;line-height:1.6"><b>근거 부족 / 미분류.</b> 아직 Five-Axis로 정리할 연구 자체가 부족한 암들. ‘효과가 없다’가 아니라 ‘아직 모른다’에 가깝습니다.</p></div>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">※ 모든 단계에 공통: 단계가 높다고 치료를 시작해야 한다는 뜻이 아니며, 단계 구분 자체가 가설일 뿐 입증된 임상 혜택이 아닙니다. 검증된 치료를 대체하거나 미뤄서는 안 됩니다.</p>
+  </div>
+
+  <h3 style="margin:20px 0 8px;font-size:17px">1단계 — 생물학적 근거가 가장 강한 10개 암</h3>
+  <div class="tier-note"><b>읽는 법:</b> “근거가 강하다”는 말은 사람을 대상으로 한 효과가 입증됐다는 뜻이 아닙니다. 세포·동물 연구와 관찰 연구, 그리고 암의 생물학적 특성을 종합했을 때 <b>가설로서 가장 그럴듯하다</b>는 뜻입니다. 1단계 안에서의 나열 순서는 우열이 아닙니다.</div>
+  <div style="height:12px"></div>
+
+  <div class="cancer-list">
+    <details class="cancer" open><summary><span class="rank">1</span> 교모세포종 <span class="chev">⌄</span></summary><div class="body">뇌종양 중 가장 공격적인 유형. <b>대사 의존성과 줄기세포성</b>이 두드러지고 표준치료만으로 재발을 막기 어려워, 다표적 보조 가설이 가장 먼저 거론되는 암입니다.</div></details>
+    <details class="cancer"><summary><span class="rank">2</span> 췌장선암 <span class="chev">⌄</span></summary><div class="body">빽빽한 미세환경과 강한 대사 적응, 높은 줄기세포성으로 악명 높습니다. <b>미세환경 + 대사</b> 두 축이 동시에 문제인 대표 사례로 꼽힙니다.</div></details>
+    <details class="cancer"><summary><span class="rank">3</span> 삼중음성 유방암 (TNBC) <span class="chev">⌄</span></summary><div class="body">호르몬·HER2 표적이 없어 치료 선택지가 좁고 대사가 활발한 유형. 표적치료가 비는 자리를 <b>대사·줄기세포 축</b>으로 메우려는 논의가 많습니다.</div></details>
+    <details class="cancer"><summary><span class="rank">4</span> 대장암 <span class="chev">⌄</span></summary><div class="body">인슐린·대사증후군과 역학적으로 연결이 깊고, 메트포르민 관련 관찰 근거가 비교적 많이 쌓인 암입니다. 다만 관찰 근거는 인과가 아닙니다.</div></details>
+    <details class="cancer"><summary><span class="rank">5</span> KRAS 변이 폐암 <span class="chev">⌄</span></summary><div class="body">KRAS 변이는 대사 재편을 강하게 이끕니다. 표적치료제가 생겼지만 저항이 흔해, <b>대사 유연성을 좁히는</b> 보조 전략이 가설로 제시됩니다.</div></details>
+    <details class="cancer"><summary><span class="rank">6</span> 난소암 <span class="chev">⌄</span></summary><div class="body">복막 미세환경 안에서 자라고 줄기세포성·항암 저항이 재발의 핵심인 암. 미세환경과 줄기세포 축이 겹치는 유형입니다.</div></details>
+    <details class="cancer"><summary><span class="rank">7</span> 진행성 전립선암 <span class="chev">⌄</span></summary><div class="body">호르몬 치료 뒤 거세저항성으로 진행하면 대사·스트레스 신호의 역할이 커진다고 봅니다. 프로프라놀롤 등과의 연결이 논의됩니다.</div></details>
+    <details class="cancer"><summary><span class="rank">8</span> 흑색종 <span class="chev">⌄</span></summary><div class="body">면역치료가 잘 듣는 암인 동시에, 면역 회피와 대사 가소성으로 저항이 생기는 암. <b>면역 축</b>과의 연결이 이 목록에 들어간 이유입니다.</div></details>
+    <details class="cancer"><summary><span class="rank">9</span> 투명세포 신세포암 <span class="chev">⌄</span></summary><div class="body">VHL/HIF 경로로 대표되는, 대사 재편 자체가 병의 본질에 가까운 암. 대사 의존성 축의 근거가 구조적으로 강합니다.</div></details>
+    <details class="cancer"><summary><span class="rank">10</span> 간세포암 <span class="chev">⌄</span></summary><div class="body">대사증후군·지방간·인슐린 저항성과 발생 배경이 겹칩니다. 간 자체가 대사 장기인 만큼 대사 축 논의가 자연스럽게 따라붙습니다.</div></details>
+  </div>
+
+  <h2 class="sec">4. 내 암이 목록에 없다면?</h2>
+  <div class="two">
+    <div class="mini"><h3>목록에 없다고 ‘해당 없음’은 아닙니다</h3><p>이 글은 근거가 가장 강한 경우를 추린 것입니다. 목록 밖의 암은 근거가 더 약하거나, 아직 정리할 연구 자체가 부족하다는 뜻에 가깝습니다.</p></div>
+    <div class="mini"><h3>목록에 있다고 ‘해야 한다’도 아닙니다</h3><p>포함 여부는 가설의 강도일 뿐, 개인의 병기·분자유형·복용 약·간/신장 기능에 따라 판단은 완전히 달라집니다.</p></div>
+  </div>
+  <p style="font-size:14.5px;color:var(--muted)">자궁경부암이 이 10개 목록에 없는 것도 같은 맥락입니다. 자궁경부암은 짝꿍 글인 자궁경부암 리뷰에서 Five-Axis를 별도로 적용해 다뤘고, 그 글에서도 생존 혜택에 대한 임상 근거는 없다는 점이 명시됐습니다.</p>
+
+  <section class="card">
+    <h2>담당의와 상의할 때 쓸 수 있는 질문 3가지</h2>
+    <ol class="questions">
+      <li><b>“제 암의 분자·대사 특성은 어떤가요?”</b> 병기만큼이나 종양의 대사 의존성과 줄기세포성, 미세환경 특성을 아는 것이 이 틀을 이해하는 출발점입니다.</li>
+      <li><b>“지금 표준치료를 유지하면서, 논의할 수 있는 보조적 선택지가 있나요?”</b> 대체가 아니라 병행의 언어로 묻는 것이 안전하고, 답도 더 구체적으로 돌아옵니다.</li>
+      <li><b>“제가 관심 있는 약들과 현재 치료의 상호작용은 누가 확인해주나요?”</b> 메트포르민·프로프라놀롤 등은 기존 복용 약, 혈압·혈당·간/신장 기능과 반드시 함께 봐야 합니다. 종양내과와 약사 확인이 필요합니다.</li>
+    </ol>
+    <ul class="checklist">
+      <li>표준치료 일정을 먼저 확정하고, 그 어떤 결정도 치료를 늦추지 않게 하세요.</li>
+      <li>새 약을 시작하거나 중단하기 전에 전체 복용 목록을 한 번에 보여주세요.</li>
+      <li>이 글은 Substack 리뷰 요약입니다. 원문과 담당의 판단을 함께 보세요.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><b>출처:</b> Dr. Marik, “Not All Cancers Are the Same: Which Tumors May Be Most Vulnerable to a Five-Axis Strategy?”, <i>Cancer &amp; Metabolic Healing Playbook</i>, Substack, 2026년 11월 28일. 동료심사 논문이 아닌 리뷰 글입니다. 짝꿍 글: 자궁경부암 리뷰.</p>
+    <p>이 브리핑은 회원 정보 공유를 위한 요약이며 의학적 조언이 아닙니다. Five-Axis 약물 조합은 어떤 암에서도 표준 요법으로 승인되지 않았고, 임상적 생존 혜택이 입증되지 않았습니다. 치료 결정은 담당 의료진과 함께 내리세요.</p>
+    <p>커뮤니티 브리핑 · 2026년 12월 제작</p>
+  </footer>
+</main>
+<script>
+document.querySelectorAll('details.cancer summary').forEach(function(s){
+  s.addEventListener('click',function(){
+    var d=s.parentElement;
+    // chevron rotates via open state handled by browser; no extra logic needed
+  });
+});
+</script>
+</body>
+</html>

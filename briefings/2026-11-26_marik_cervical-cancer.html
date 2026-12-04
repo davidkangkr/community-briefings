@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>자궁경부암 브리핑 — 표준 치료, 통합 지지 치료, 그리고 Five-Axis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f7f5f1;
+        --surface: #ffffff;
+        --ink: #1d2422;
+        --ink-soft: #45514d;
+        --ink-faint: #6d7a76;
+        --line: #ddd8cf;
+        --teal: #0e6b62;
+        --teal-deep: #0a4f48;
+        --teal-tint: #e3efec;
+        --amber-bg: #fdf3e0;
+        --amber-line: #e3c98f;
+        --amber-ink: #6d5312;
+        --rose: #a63d57;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12161a;
+          --surface: #1a2026;
+          --ink: #e8ebe9;
+          --ink-soft: #b9c2be;
+          --ink-faint: #8b9691;
+          --line: #2e363d;
+          --teal: #4db8a9;
+          --teal-deep: #7fcabe;
+          --teal-tint: #1d2f2c;
+          --amber-bg: #2e2716;
+          --amber-line: #6b5a2c;
+          --amber-ink: #e8cf8f;
+          --rose: #d98aa0;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+        font-size: 16.5px;
+        line-height: 1.75;
+        word-break: keep-all;
+      }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- 헤더 ---------- */
+      header { padding: 36px 0 8px; }
+      .source-line {
+        font-size: 13.5px; font-weight: 700; color: var(--teal);
+        letter-spacing: 0.02em; margin: 0 0 14px;
+      }
+      h1 {
+        font-family: "Noto Serif KR", serif;
+        font-size: 30px; line-height: 1.35; font-weight: 900;
+        margin: 0 0 14px; letter-spacing: -0.01em;
+      }
+      .lede { font-size: 17px; color: var(--ink-soft); margin: 0 0 20px; }
+      .meta-row {
+        display: flex; flex-wrap: wrap; gap: 8px;
+        padding-bottom: 22px; border-bottom: 2px solid var(--ink);
+      }
+      .meta-chip {
+        font-size: 13px; font-weight: 500; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 5px 12px; background: var(--surface);
+      }
+      .meta-chip strong { color: var(--ink); font-weight: 700; }
+
+      /* ---------- 핵심 요약 ---------- */
+      .keybox {
+        background: var(--teal-tint);
+        border-radius: var(--radius);
+        padding: 22px 22px 10px;
+        margin: 26px 0 8px;
+      }
+      .keybox h2 {
+        font-size: 15px; font-weight: 900; color: var(--teal-deep);
+        margin: 0 0 12px; letter-spacing: 0.03em;
+      }
+      .keybox ul { margin: 0; padding: 0; list-style: none; }
+      .keybox li {
+        position: relative; padding: 0 0 12px 22px; font-size: 15.5px; line-height: 1.65;
+      }
+      .keybox li::before {
+        content: ""; position: absolute; left: 2px; top: 10px;
+        width: 8px; height: 8px; border-radius: 50%; background: var(--teal);
+      }
+      .keybox li strong { font-weight: 700; }
+
+      /* ---------- 본문 섹션 ---------- */
+      section { margin-top: 40px; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+      .sec-num {
+        font-family: "Noto Serif KR", serif; font-size: 15px; font-weight: 900;
+        color: var(--teal); border: 1.5px solid var(--teal); border-radius: 50%;
+        width: 30px; height: 30px; flex: 0 0 30px;
+        display: flex; align-items: center; justify-content: center;
+        transform: translateY(6px);
+      }
+      h2.sec-title {
+        font-family: "Noto Serif KR", serif;
+        font-size: 22px; font-weight: 700; line-height: 1.45; margin: 0;
+      }
+      section p { margin: 12px 0; color: var(--ink); }
+      section p.soft { color: var(--ink-soft); }
+      .trial {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px; margin: 16px 0;
+      }
+      .trial h3 { font-size: 16.5px; font-weight: 900; margin: 0 0 6px; }
+      .trial h3 .tag {
+        display: inline-block; font-size: 12px; font-weight: 700; color: var(--teal-deep);
+        background: var(--teal-tint); border-radius: 6px; padding: 2px 8px;
+        margin-left: 8px; vertical-align: 2px;
+      }
+      .trial p { margin: 6px 0 0; font-size: 15.5px; color: var(--ink-soft); }
+
+      /* 지지 치료 그리드 */
+      .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 6px; }
+      @media (max-width: 480px) { .support-grid { grid-template-columns: 1fr; } }
+      .support-item {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 16px 18px;
+      }
+      .support-item h3 { font-size: 16px; font-weight: 900; margin: 0 0 5px; color: var(--teal-deep); }
+      .support-item p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); }
+
+      /* Five-Axis 목록 */
+      .axis-list { margin: 18px 0 6px; border-top: 1px solid var(--line); }
+      .axis-item {
+        display: flex; gap: 16px; padding: 16px 2px;
+        border-bottom: 1px solid var(--line);
+      }
+      .axis-no {
+        font-family: "Noto Serif KR", serif; font-size: 20px; font-weight: 900;
+        color: var(--teal); flex: 0 0 26px; line-height: 1.5;
+      }
+      .axis-item h3 { font-size: 16.5px; font-weight: 900; margin: 0 0 3px; }
+      .axis-item p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
+
+      /* ---------- 주의 박스 ---------- */
+      .caution {
+        background: var(--amber-bg); border: 1px solid var(--amber-line);
+        border-radius: var(--radius); padding: 22px; margin-top: 44px;
+      }
+      .caution h2 {
+        font-size: 16px; font-weight: 900; color: var(--amber-ink); margin: 0 0 10px;
+      }
+      .caution p { margin: 8px 0; font-size: 15px; line-height: 1.7; color: var(--ink); }
+      .caution p:last-child { margin-bottom: 0; }
+      .caution strong { font-weight: 700; }
+
+      /* ---------- Ashley 연결 ---------- */
+      .link-case {
+        border: 1.5px solid var(--teal); border-radius: var(--radius);
+        padding: 22px; margin-top: 28px; background: var(--surface);
+      }
+      .link-case .lc-label { font-size: 13px; font-weight: 900; color: var(--teal); margin: 0 0 8px; letter-spacing: 0.03em; }
+      .link-case h2 { font-family: "Noto Serif KR", serif; font-size: 19px; font-weight: 700; margin: 0 0 8px; line-height: 1.5; }
+      .link-case p { margin: 0; font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
+
+      /* ---------- 푸터 ---------- */
+      footer {
+        margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+        font-size: 13.5px; color: var(--ink-faint); line-height: 1.7;
+      }
+      footer p { margin: 6px 0; }
+      footer .src { color: var(--ink-soft); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <p class="source-line">회원 브리핑 · Dr. Marik의 Cancer &amp; Metabolic Healing Playbook 리뷰</p>
+        <h1>자궁경부암, 표준 치료는 어디까지 왔고<br />통합 치료는 무엇을 도울 수 있나</h1>
+        <p class="lede">
+          예방부터 최신 표준 치료, 가이드라인이 인정하는 통합 지지 치료, 그리고 회원들이 궁금해하는
+          Five-Axis 대사 접근법까지 — Dr. Marik의 긴 리뷰를 세 갈래로 정리했습니다.
+        </p>
+        <div class="meta-row">
+          <span class="meta-chip">원문 <strong>2026년 11월 26일</strong></span>
+          <span class="meta-chip">형식 <strong>Substack 리뷰</strong> (동료심사 논문 아님)</span>
+          <span class="meta-chip">읽는 시간 <strong>약 3분</strong></span>
+        </div>
+      </header>
+
+      <div class="keybox">
+        <h2>먼저, 핵심만</h2>
+        <ul>
+          <li><strong>표준 치료가 실제로 좋아지고 있습니다.</strong> 펨브롤리주맙 + 화학방사선(KEYNOTE-A18)과 유도 항암 후 화학방사선(INTERLACE)이 국소 진행성 자궁경부암의 새 표준으로 자리 잡았습니다.</li>
+          <li><strong>통합 지지 치료 중 일부는 가이드라인이 뒷받침합니다.</strong> 운동·영양·심신 요법·침술은 부작용과 삶의 질 관리 목적으로 근거가 쌓여 있습니다.</li>
+          <li><strong>Five-Axis 용도 변경 약물은 아직 가설 단계입니다.</strong> 생물학적 근거는 있지만, 자궁경부암에서 생존 개선을 보인 임상 근거는 없다는 것이 리뷰 자체의 명시적 결론입니다.</li>
+        </ul>
+      </div>
+
+      <section>
+        <div class="sec-head">
+          <span class="sec-num">1</span>
+          <h2 class="sec-title">예방과 표준 치료 — 출발점은 여기입니다</h2>
+        </div>
+        <p>
+          자궁경부암은 예방 가능한 암에 가깝습니다. 대부분 HPV 감염과 관련이 있어 백신 접종과 정기 검진(자궁경부 세포검사·HPV 검사)이
+          발생 자체를 줄이는 가장 확실한 방법으로 꼽힙니다. 이미 진단된 경우에도 최근 몇 년 사이 표준 치료가 눈에 띄게 바뀌었습니다.
+        </p>
+
+        <div class="trial">
+          <h3>KEYNOTE-A18 <span class="tag">면역항암 + 화학방사선</span></h3>
+          <p>
+            고위험 국소 진행성 자궁경부암에서 화학방사선 치료에 면역항암제 펨브롤리주맙(키트루다)을 병행하고 이후 유지하는 방식이
+            생존 개선을 보여 새로운 표준 치료로 채택됐습니다. 방사선·항암의 효과에 면역 반응을 더하는 접근입니다.
+          </p>
+        </div>
+
+        <div class="trial">
+          <h3>INTERLACE <span class="tag">유도 항암 → 화학방사선</span></h3>
+          <p>
+            화학방사선 시작 전에 짧은 유도 항암화학요법을 먼저 시행하는 방식으로, 재발과 사망 위험을 낮춘 결과가 보고돼
+            표준 치료의 또 다른 축이 됐습니다. 치료 순서만 바꿔도 결과가 달라질 수 있음을 보여준 시험입니다.
+          </p>
+        </div>
+
+        <p class="soft">
+          리뷰가 강조하는 순서도 같습니다. 표준 치료의 토대가 먼저이고, 그다음에 지지 치료와 대사 접근을 얹는 구조입니다.
+        </p>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <span class="sec-num">2</span>
+          <h2 class="sec-title">통합 지지 치료 — 가이드라인이 뒷받침하는 부분</h2>
+        </div>
+        <p>
+          통합 치료라고 다 같은 무게는 아닙니다. 리뷰는 그중에서도 학회 가이드라인 수준에서 근거가 인정되는 지지 치료들을 구분합니다.
+          목적은 암 자체를 치료하는 것이 아니라, 치료를 끝까지 받을 수 있는 몸 상태와 삶의 질을 지키는 것입니다.
+        </p>
+
+        <div class="support-grid">
+          <div class="support-item">
+            <h3>운동</h3>
+            <p>치료 중·후의 피로 감소와 체력 유지에 가장 일관된 근거가 있습니다. 걷기 같은 가벼운 유산소부터 몸 상태에 맞춰 시작합니다.</p>
+          </div>
+          <div class="support-item">
+            <h3>영양</h3>
+            <p>치료 중 체중과 근육량을 지키는 것이 핵심입니다. 극단적 제한식보다 충분한 단백질과 균형 잡힌 식사가 우선입니다.</p>
+          </div>
+          <div class="support-item">
+            <h3>심신 요법</h3>
+            <p>마음챙김, 명상, 요가 등은 불안·수면·스트레스 관리에 도움이 된다는 근거가 있어 지지 치료로 권고됩니다.</p>
+          </div>
+          <div class="support-item">
+            <h3>침술</h3>
+            <p>항암 부작용인 오심, 통증, 안면홍조 등의 완화에 가이드라인이 인정하는 근거가 있는 영역입니다.</p>
+          </div>
+        </div>
+
+        <p class="soft">
+          이 네 가지는 "대체 치료"가 아니라 표준 치료와 함께 가는 "지지 치료"라는 점이 중요합니다.
+          담당 팀과 상의해 치료 일정과 겹치지 않게 조율하는 것이 전제입니다.
+        </p>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <span class="sec-num">3</span>
+          <h2 class="sec-title">Five-Axis 대사 접근법 — 다섯 가지 축</h2>
+        </div>
+        <p>
+          리뷰의 후반부는 암의 대사적 약점을 노리는 Five-Axis 전략을 자궁경부암에 적용해 봅니다.
+          다섯 약물 각각이 서로 다른 축을 겨냥한다는 구상입니다.
+        </p>
+
+        <div class="axis-list">
+          <div class="axis-item">
+            <span class="axis-no">1</span>
+            <div>
+              <h3>메트포르민</h3>
+              <p>인슐린과 성장 신호를 낮추고 AMPK·mTOR 경로에 작용해 암세포의 에너지 대사를 압박한다는 근거가 가장 많이 쌓인 축입니다.</p>
+            </div>
+          </div>
+          <div class="axis-item">
+            <span class="axis-no">2</span>
+            <div>
+              <h3>독시사이클린</h3>
+              <p>미토콘드리아의 단백질 합성을 억제해, 미토콘드리아에 의존하는 암줄기세포를 겨냥한다는 전임상 근거가 제시됩니다.</p>
+            </div>
+          </div>
+          <div class="axis-item">
+            <span class="axis-no">3</span>
+            <div>
+              <h3>메벤다졸</h3>
+              <p>구충제 계열로, 세포 분열에 필요한 미세소관을 방해하는 작용이 실험실 연구에서 보고돼 관심을 받아온 약물입니다.</p>
+            </div>
+          </div>
+          <div class="axis-item">
+            <span class="axis-no">4</span>
+            <div>
+              <h3>프로프라놀롤</h3>
+              <p>베타차단제로, 아드레날린성 스트레스 신호가 종양 성장과 전이에 관여한다는 관찰 연구를 바탕으로 한 축입니다.</p>
+            </div>
+          </div>
+          <div class="axis-item">
+            <span class="axis-no">5</span>
+            <div>
+              <h3>멜라토닌</h3>
+              <p>수면 호르몬으로 알려져 있지만 항산화·면역 조절 작용이 함께 거론되며, 다섯 축 중에서는 비교적 안전성 자료가 많은 편입니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="soft">
+          다섯 약물을 함께 쓰는 조합 자체가 자궁경부암 환자를 대상으로 전향적으로 검증된 적은 없습니다.
+          아래 주의사항을 꼭 함께 읽어주세요.
+        </p>
+      </section>
+
+      <div class="caution">
+        <h2>⚠ 읽을 때 꼭 기억할 것</h2>
+        <p>
+          <strong>자궁경부암에서 생존 개선의 임상 근거는 없습니다.</strong>
+          리뷰 스스로 명시하듯, Five-Axis 약물들은 생물학적 근거(실험실·전임상·다른 암종의 관찰 연구)는 있지만
+          자궁경부암 환자의 생존을 늘렸다는 임상시험 결과는 아직 없습니다.
+        </p>
+        <p>
+          이 글은 동료심사를 거친 논문이 아니라 <strong>Substack 리뷰</strong>입니다. 가설을 정리한 글로 읽어주세요.
+          어떤 약물도 표준 치료를 대신할 수 없으며, 용도 변경 약물은 기존 치료약과의 상호작용이 있을 수 있어
+          시작·중단·용량 변경은 반드시 담당 종양내과 의사와 상의해야 합니다.
+        </p>
+      </div>
+
+      <div class="link-case">
+        <p class="lc-label">회원 사례와 이어 읽기</p>
+        <h2>Ashley의 4기 자궁경부암 이야기와 함께 보세요</h2>
+        <p>
+          이 리뷰가 회원들에게 더 가깝게 다가오는 이유가 있습니다. 우리 커뮤니티의 Ashley는 4기 자궁경부암으로 치료를 받아왔고,
+          2026년 11월 24일 PET 검사에서 NED(암 증거 없음) 결과를 받았습니다. 그녀의 사례 페이지(11월 25일 제작)에서 경과를 확인하실 수 있습니다.
+          다만 한 사람의 경과는 그 자체로 소중한 기록이지만, 어떤 치료가 효과를 냈다는 증거는 아니라는 점도 함께 기억해 주세요.
+        </p>
+      </div>
+
+      <footer>
+        <p class="src">출처: Dr. Marik, "Cervical Cancer: Prevention, Treatment, and the Supportive Role of Integrative Care", Cancer &amp; Metabolic Healing Playbook (Substack), 2026년 11월 26일.</p>
+        <p>이 브리핑은 위 리뷰의 내용을 회원들이 읽기 쉽게 요약한 것으로, 의학적 조언이 아닙니다. 치료 결정은 담당 의료진과 상의해 주세요.</p>
+      </footer>
+
+    </div>
+  </body>
+</html>

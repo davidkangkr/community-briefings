@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>올라파립 Jacquie 사례 브리핑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f1; --surface:#ffffff; --surface2:#eef3f1;
+  --ink:#1c2422; --ink2:#4a5552; --ink3:#6d7a76;
+  --line:#ddd8cf; --line2:#c9d4d0;
+  --teal:#0f5f57; --teal-soft:#e3efec; --teal-ink:#0b4a44;
+  --amber:#b45309; --amber-soft:#fdf0dd;
+  --rose:#9d2c3f; --rose-soft:#fbeaec;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121615; --surface:#1b201f; --surface2:#1e2a28;
+    --ink:#eef2f0; --ink2:#b9c4c0; --ink3:#8b9793;
+    --line:#2e3533; --line2:#33423f;
+    --teal:#5fc4b8; --teal-soft:#173330; --teal-ink:#8fd8ce;
+    --amber:#e8a34c; --amber-soft:#33250f;
+    --rose:#f08a9a; --rose-soft:#33181d;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif;font-size:16.5px;line-height:1.75;word-break:keep-all}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.serif{font-family:"Noto Serif KR",serif}
+
+/* Header */
+header{padding:34px 0 0}
+.source-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--ink3);font-weight:500}
+.source-line .dot{width:3px;height:3px;border-radius:50%;background:var(--ink3)}
+h1{font-family:"Noto Serif KR",serif;font-size:31px;line-height:1.32;font-weight:900;margin:14px 0 12px;letter-spacing:-.01em}
+h1 .hl{color:var(--teal)}
+.lede{font-size:17px;color:var(--ink2);margin:0 0 22px;line-height:1.7}
+.lede strong{color:var(--ink)}
+
+/* Key numbers */
+.keynums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:0 0 8px}
+.knum{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 12px 12px;text-align:center}
+.knum .big{font-family:"Noto Serif KR",serif;font-size:24px;font-weight:900;color:var(--teal);line-height:1.15}
+.knum .lbl{font-size:12.5px;color:var(--ink2);margin-top:5px;line-height:1.45}
+@media(max-width:420px){.keynums{grid-template-columns:1fr 1fr}.knum:last-child{grid-column:1/-1}}
+
+/* Sections */
+section{margin-top:38px}
+h2{font-family:"Noto Serif KR",serif;font-size:21px;font-weight:900;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-size:13px;color:var(--teal);font-weight:700;font-family:"Noto Sans KR",sans-serif}
+.sec-intro{color:var(--ink2);margin:0 0 16px;font-size:15.5px}
+p{margin:0 0 14px}
+strong{font-weight:700}
+
+/* Timeline */
+.tl{position:relative;margin:6px 0 0;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line2)}
+.tl-item{position:relative;padding:0 0 20px}
+.tl-item:last-child{padding-bottom:2px}
+.tl-item::before{content:"";position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.tl-item.hot::before{border-color:var(--amber);background:var(--amber)}
+.tl-year{font-weight:900;font-size:14px;color:var(--teal);letter-spacing:.02em}
+.tl-item.hot .tl-year{color:var(--amber)}
+.tl-body{font-size:15.5px;color:var(--ink2)}
+.tl-body strong{color:var(--ink)}
+
+/* Drug list */
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 8px;margin-bottom:12px}
+.phase h3{margin:0 0 4px;font-size:16px;font-weight:900}
+.phase .when{font-size:13px;color:var(--teal);font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.chips li{background:var(--teal-soft);color:var(--teal-ink);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;line-height:1.3}
+.chips li small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.phase p{font-size:14.5px;color:var(--ink2);margin-bottom:12px}
+
+/* Hypothesis */
+.hypo{background:var(--surface2);border-radius:var(--radius);padding:20px 18px 10px}
+.hypo h3{margin:0 0 10px;font-size:16px;font-weight:900}
+.flow{display:flex;flex-direction:column;gap:0;margin:4px 0 14px}
+.flow-step{background:var(--surface);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;font-size:15px}
+.flow-step b{color:var(--teal)}
+.flow-arrow{text-align:center;color:var(--ink3);font-size:15px;line-height:1.5;padding:2px 0}
+.hypo p{font-size:15px;color:var(--ink2)}
+
+/* Takeaway */
+.takeaway{border:2px solid var(--teal);border-radius:var(--radius);padding:20px 18px 8px;background:var(--surface)}
+.takeaway h2{color:var(--teal)}
+.takeaway .q{background:var(--teal-soft);border-radius:10px;padding:14px 16px;font-size:16px;font-weight:700;color:var(--teal-ink);margin:12px 0 14px;line-height:1.6}
+.takeaway p{font-size:15.5px;color:var(--ink2)}
+.takeaway p strong{color:var(--ink)}
+
+/* Caution */
+.caution{background:var(--rose-soft);border-radius:var(--radius);padding:20px 18px 8px;margin-top:38px}
+.caution h2{color:var(--rose);font-size:19px}
+.caution ul{margin:6px 0 12px;padding-left:20px}
+.caution li{margin-bottom:9px;font-size:15.5px}
+.caution li::marker{color:var(--rose)}
+.alert-num{font-family:"Noto Serif KR",serif;font-weight:900;color:var(--rose)}
+
+/* Footer */
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink3);line-height:1.7}
+footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="source-line">
+    <span>회원 브리핑</span><span class="dot"></span>
+    <span>읽는 시간 약 3분</span><span class="dot"></span>
+    <span>출처: Jane McLelland Substack, 2025년 12월 3일 글</span>
+  </div>
+  <h1>두 번 실패한 치료 뒤,<br><span class="hl">올라파립</span>으로 5년 넘게<br>깨끗한 스캔</h1>
+  <p class="lede">전 Sky News 진행자이자 1984년 영국 올림픽 리듬체조 선수였던 <strong>Jacquie Beltrao</strong>의 이야기입니다. 전이성 유방암에서 표준 치료가 잇달아 실패한 뒤, 종양 검사에서 발견된 단서 하나가 치료의 방향을 바꿨습니다.</p>
+</header>
+
+<div class="keynums" role="group" aria-label="핵심 수치">
+  <div class="knum"><div class="big">2021. 6. 1</div><div class="lbl">스캔에서 NED<br>(암 증거 없음) 확인</div></div>
+  <div class="knum"><div class="big">5년+</div><div class="lbl">이후 스캔이<br>계속 깨끗함</div></div>
+  <div class="knum"><div class="big">약 9배</div><div class="lbl">이 상황의 올라파립<br>평균 지속 기간 약 7개월 대비</div></div>
+</div>
+
+<section>
+  <h2><span class="no">01</span>어떤 경과였나</h2>
+  <p class="sec-intro">2013년 첫 진단부터 2020년 전이 재발, 그리고 치료 전환까지의 흐름입니다.</p>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-year">2013년</div>
+      <div class="tl-body"><strong>ER+ 유방암</strong> 진단.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2020년</div>
+      <div class="tl-body"><strong>전이 재발</strong> — 목, 흉골, 양쪽 대퇴골, 척추로 퍼진 상태였습니다.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">치료 실패</div>
+      <div class="tl-body"><strong>파클리탁셀</strong>과 <strong>팔보시클립</strong>이 모두 효과를 보이지 못했습니다.</div>
+    </div>
+    <div class="tl-item hot">
+      <div class="tl-year">전환점</div>
+      <div class="tl-body"><strong>종양 DNA 검사</strong>에서 후천성 BRCA 결함이 발견됐습니다. 혈액검사만으로는 놓칠 수 있는 종류의 결함이었습니다.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2021년 3~4월</div>
+      <div class="tl-body">PARP 억제제 <strong>올라파립</strong> 시작. 약 <strong>3주 만에 목 림프절이 줄기 시작</strong>했습니다.</div>
+    </div>
+    <div class="tl-item hot">
+      <div class="tl-year">2021년 6월 1일</div>
+      <div class="tl-body">스캔에서 <strong>NED</strong>(암의 증거가 보이지 않는 상태). 이후 <strong>5년 넘게 스캔이 깨끗</strong>하게 유지되고 있습니다.</div>
+    </div>
+  </div>
+  <p style="font-size:15px;color:var(--ink2)">이 상황에서 올라파립의 평균적인 효과 지속 기간은 약 7개월로 알려져 있습니다. Jacquie의 경과는 그 약 9배에 이르는, 이례적으로 긴 반응입니다.</p>
+</section>
+
+<section>
+  <h2><span class="no">02</span>올라파립과 함께 쓴 것들</h2>
+  <p class="sec-intro">올라파립 단독이 아니었습니다. 시기별로 여러 용도 변경 약과 보조 요법이 병행됐고, 전체 목록은 담당 종양내과 의사와 약사가 확인했습니다.</p>
+
+  <div class="phase">
+    <h3>올라파립과 함께 시작한 조합</h3>
+    <div class="when">초기 병행</div>
+    <ul class="chips">
+      <li>아토르바스타틴<small>스타틴</small></li>
+      <li>아스피린</li>
+      <li>메트포르민</li>
+      <li>메벤다졸<small>독시사이클린과 교대 · 나중에 중단</small></li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <h3>이후 더해진 것들</h3>
+    <div class="when">후기 병행</div>
+    <ul class="chips">
+      <li>프로프라놀롤</li>
+      <li>로라타딘</li>
+      <li>하이드록시클로로퀸<small>주 2회 펄스 방식</small></li>
+      <li>멜라토닌</li>
+      <li>미슬토</li>
+      <li>고압산소 요법</li>
+    </ul>
+    <p>올라파립 시작 전에는 아르테미시닌 + 철분도 쓰였습니다.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="no">03</span>McLelland의 가설 — 왜 이렇게 오래 갔을까</h2>
+  <p class="sec-intro">글쓴이 Jane McLelland는 올라파립의 '두 번째 작용'에 주목합니다. 어디까지나 가설입니다.</p>
+  <div class="hypo">
+    <h3>겹침 가설의 구조</h3>
+    <div class="flow">
+      <div class="flow-step"><b>올라파립의 본래 작용</b> — PARP를 막아, BRCA 결함이 있는 암세포의 DNA 복구를 차단</div>
+      <div class="flow-arrow">↓ &nbsp;여기에 더해</div>
+      <div class="flow-step"><b>두 번째 작용 (제안)</b> — SLC7A11(시스틴 수입 통로)을 억제해 <b>페롭토시스</b>(철 의존성 세포 사멸)를 유도</div>
+      <div class="flow-arrow">↓ &nbsp;겹치는 부분</div>
+      <div class="flow-step"><b>메트포르민 · 스타틴</b> — 같은 페롭토시스 경로와 겹치는 작용이 있어, 효과가 서로를 키웠을 가능성</div>
+    </div>
+    <p>즉, 올라파립 혼자만의 효과가 아니라 병행 약들과의 겹침이 긴 반응을 만들었을 수 있다는 해석입니다. 다만 이 근거의 상당 부분은 세포·동물 실험 단계입니다.</p>
+  </div>
+</section>
+
+<section class="takeaway">
+  <h2><span class="no">04</span>실용 포인트 — 진료실에서 물어볼 것</h2>
+  <p>이 사례에서 회원들이 바로 가져갈 수 있는 건 약 목록보다 <strong>검사 질문</strong>입니다.</p>
+  <div class="q">"제 종양 자체를 검사해서 BRCA나 DNA 복구 결함이 있는지 확인했나요?"</div>
+  <p>Jacquie의 BRCA 결함은 <strong>종양에서 생긴 후천성 결함</strong>이라, 혈액으로 하는 유전자 검사만으로는 잡히지 않을 수 있었습니다. <strong>유방암 · 난소암 · 전립선암 · 췌장암</strong> 환자에게 특히 해당되는 질문입니다. 종양 조직 검사가 이미 있는지, 있었다면 어떤 항목까지 봤는지를 담당 의사에게 확인해 보세요.</p>
+</section>
+
+<section class="caution">
+  <h2>읽을 때 주의할 점</h2>
+  <ul>
+    <li><strong>단일 사례입니다.</strong> 가설이지 증명이 아니며, 글쓴이 본인도 어떤 성분이 실제로 작용했는지 아무도 모른다고 밝힙니다.</li>
+    <li><strong>상호작용 경고가 있습니다.</strong> 쥐 실험에서 올라파립이 메트포르민 혈중 농도를 약 <span class="alert-num">74%</span> 높였습니다. 함께 쓸 경우 용량 조절이 필요할 수 있으니, 병행 목록 전체를 담당 의사·약사와 반드시 확인해야 합니다.</li>
+    <li>Jacquie의 경우에도 <strong>담당 종양내과 의사와 약사가 전체 목록을 검토</strong>했습니다. 이 사례를 근거로 스스로 조합을 시작할 근거는 되지 않습니다.</li>
+    <li>이 글은 <strong>Substack 게시글</strong>로, 동료심사를 거친 논문이 아니고 의학적 조언이 아닙니다.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>출처: Jane McLelland, "Against the Odds: Jacquie Beltrao, Olaparib and her extraordinary survival" (Substack, 2025년 12월 3일). 이 브리핑은 해당 글을 회원용으로 요약한 것으로, 치료 결정을 대신하지 않습니다.</p>
+  <p>NED = No Evidence of Disease, 스캔에서 암의 증거가 보이지 않는 상태.</p>
+</footer>
+
+</div>
+</body>
+</html>

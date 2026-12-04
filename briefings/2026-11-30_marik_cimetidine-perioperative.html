@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>시메티딘 브리핑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f2ec; --surface:#ffffff; --surface2:#eef3f1; --ink:#1a2422; --muted:#5b6b67;
+    --line:#ddd8cc; --teal:#0d6e63; --teal-dark:#084f47; --teal-soft:#e0efeb;
+    --amber:#9a5b00; --amber-bg:#fdf1d7; --amber-line:#e8c87a;
+    --red:#9b2c2c; --red-bg:#fdeeee;
+    --bar-a:#0d6e63; --bar-b:#c9c2b2;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121615; --surface:#1c2220; --surface2:#232d2a; --ink:#eef2f0; --muted:#a7b5b0;
+      --line:#333d3a; --teal:#4cc2b2; --teal-dark:#7fd8ca; --teal-soft:#1d3531;
+      --amber:#f0b95a; --amber-bg:#33270f; --amber-line:#6b551f;
+      --red:#ff9a9a; --red-bg:#3a1d1d;
+      --bar-a:#4cc2b2; --bar-b:#5a655f;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75;font-size:16.5px}
+  .wrap{max-width:700px;margin:0 auto;padding:20px 18px 56px}
+  a{color:var(--teal)}
+  /* Header */
+  .source-line{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--teal);margin:6px 0 10px}
+  h1{font-family:"Noto Serif KR",serif;font-weight:900;font-size:31px;line-height:1.32;margin:0 0 12px;letter-spacing:-.01em}
+  h1 .hl{color:var(--teal)}
+  .lede{font-size:17.5px;color:var(--muted);margin:0 0 18px;line-height:1.7}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .chip{font-size:12.5px;font-weight:700;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted)}
+  .chip.warn{border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber)}
+  /* Takeaway */
+  .takeaway{background:var(--teal-dark);color:#fff;border-radius:var(--radius);padding:20px 20px 16px;margin:0 0 28px}
+  @media (prefers-color-scheme: dark){.takeaway{background:var(--teal-soft);color:var(--ink)}}
+  .takeaway h2{font-size:13px;letter-spacing:.08em;margin:0 0 10px;opacity:.85;font-weight:700}
+  .takeaway p{margin:0 0 10px;font-size:16.5px;line-height:1.7}
+  .takeaway strong{color:#ffe9a8}
+  @media (prefers-color-scheme: dark){.takeaway strong{color:var(--amber)}}
+  /* Sections */
+  section{margin:0 0 30px}
+  h2.sec{font-family:"Noto Serif KR",serif;font-size:21px;font-weight:900;margin:0 0 6px;display:flex;align-items:baseline;gap:10px}
+  h2.sec .num{font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:900;color:#fff;background:var(--teal);border-radius:7px;padding:3px 8px;flex:none;transform:translateY(-2px)}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+  p{margin:0 0 12px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 14px}
+  .card h3{margin:0 0 8px;font-size:16.5px;font-weight:900}
+  ul.tight{margin:6px 0 4px;padding-left:20px}
+  ul.tight li{margin:0 0 7px}
+  /* Mechanism flow */
+  .flow{display:flex;flex-direction:column;gap:0;margin:14px 0 4px}
+  .step{display:flex;gap:12px;align-items:flex-start}
+  .dot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--teal)}
+  .step-body{padding-bottom:16px}
+  .step-body b{display:block;font-size:15.5px}
+  .step-body span{font-size:14.5px;color:var(--muted)}
+  .connector{width:30px;display:flex;justify-content:center}
+  .connector i{display:block;width:2px;height:14px;background:var(--line)}
+  /* Stats */
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  @media (max-width:520px){.stat-grid{grid-template-columns:1fr}}
+  .stat{background:var(--surface2);border-radius:var(--radius);padding:16px}
+  .stat .big{font-size:32px;font-weight:900;line-height:1.1;color:var(--teal);letter-spacing:-.02em}
+  .stat .lab{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+  .bars{margin:16px 0 6px}
+  .bar-row{margin:0 0 12px}
+  .bar-row .blab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:5px}
+  .bar-row .blab span:last-child{font-weight:900}
+  .track{height:14px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .fill{height:100%;border-radius:99px}
+  .fill.a{background:var(--bar-a);width:84.6%}
+  .fill.b{background:var(--bar-b);width:49.8%}
+  .note{font-size:13.5px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:11px 13px;margin:12px 0 0;line-height:1.6}
+  /* Cancer list */
+  .cancer{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .cancer:last-child{border-bottom:none;padding-bottom:2px}
+  .cancer .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-size:19px}
+  .cancer b{font-size:15.5px}
+  .cancer p{font-size:14.5px;color:var(--muted);margin:2px 0 0;line-height:1.6}
+  .badge{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--teal-soft);color:var(--teal);margin-left:6px;vertical-align:2px}
+  .badge.low{background:var(--amber-bg);color:var(--amber)}
+  /* Warning */
+  .warnbox{background:var(--amber-bg);border:1.5px solid var(--amber-line);border-radius:var(--radius);padding:18px;margin:0 0 14px}
+  .warnbox h3{margin:0 0 10px;font-size:16.5px;color:var(--amber);font-weight:900}
+  .warnbox ul{margin:0;padding-left:20px}
+  .warnbox li{margin:0 0 9px}
+  .warnbox li:last-child{margin-bottom:0}
+  .redbox{background:var(--red-bg);border-radius:var(--radius);padding:15px 17px;font-size:15px}
+  .redbox b{color:var(--red)}
+  /* Questions */
+  .qlist{list-style:none;margin:10px 0 0;padding:0;counter-reset:q}
+  .qlist li{counter-increment:q;display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin:0 0 10px;font-size:15.5px;line-height:1.65}
+  .qlist li::before{content:counter(q);flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;font-size:13.5px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding-top:18px;margin-top:34px;font-size:13.5px;color:var(--muted);line-height:1.7}
+  footer b{color:var(--ink)}
+  .fiveaxis{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+  .axis{font-size:13px;font-weight:700;padding:7px 11px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+  .axis.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  strong.k{color:var(--teal)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <p class="source-line">회원 브리핑 · 용도 변경 약물</p>
+  <h1>위산약 <span class="hl">시메티딘</span>,<br>수술 전후 전이를 막을 수 있을까</h1>
+  <p class="lede">속쓰림 약으로 수십 년간 쓰인 값싼 H2 차단제 시메티딘을, 암 수술 전후에 쓰면 전이를 줄일 수 있다는 오래된 가설을 Dr. Marik이 다시 정리했습니다. 대장암에서는 눈에 띄는 숫자가 있지만, 확인에 실패한 시험도 있습니다. 양쪽을 함께 봅니다.</p>
+
+  <div class="meta">
+    <span class="chip">⏱ 읽는 시간 약 3분</span>
+    <span class="chip">원문: Dr. Marik, Cancer &amp; Metabolic Healing Playbook</span>
+    <span class="chip">2026년 11월 30일</span>
+    <span class="chip warn">⚠ Substack 리뷰 — 동료심사 논문 아님</span>
+  </div>
+
+  <div class="takeaway">
+    <h2>한눈에 보기</h2>
+    <p>시메티딘의 핵심 아이디어는 종양을 직접 죽이는 게 아니라, <strong>수술 전후 시기에 암세포가 혈관벽에 달라붙어 전이로 이어지는 과정</strong>을 방해한다는 것입니다.</p>
+    <p>대장암 메타분석에서는 사망 위험이 낮게 나왔지만(HR 0.53), 2018년 2상 시험은 혜택을 확인하지 못했습니다. <strong>근거는 엇갈리고, 종양학 용도로는 FDA 승인이 없습니다.</strong></p>
+  </div>
+
+  <section>
+    <h2 class="sec"><span class="num">1</span>시메티딘은 어떤 약인가요</h2>
+    <p>시메티딘은 위산 분비를 줄이는 <strong class="k">H2 수용체 차단제</strong>입니다. 위궤양·역류성 식도염 치료에 오래 쓰였고, 가격이 싸고 처방 없이 구할 수 있는 나라가 많으며, 수십 년의 사용 기록으로 일반적인 안전성 프로필은 잘 알려져 있습니다.</p>
+    <p>Marik의 글은 이 익숙한 약을 <strong>용도 변경 약물</strong>로 다시 봅니다. 단, 원래 용도에서 안전하다고 알려진 것과, 암 환자가 다른 약들과 함께 쓰는 상황은 전혀 다르다는 점이 이 브리핑 후반의 핵심 주의사항입니다.</p>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="num">2</span>왜 하필 ‘수술 전후’인가요</h2>
+    <p class="sec-sub">글이 설명하는 전이 차단 가설의 흐름입니다.</p>
+    <div class="card">
+      <div class="flow">
+        <div class="step"><div class="dot">1</div><div class="step-body"><b>수술 전후, 암세포가 혈류를 탄다</b><span>수술 과정과 수술 후 면역 억제 시기는 순환 종양세포가 퍼지기 쉬운 시기로 지목됩니다.</span></div></div>
+        <div class="step"><div class="dot">2</div><div class="step-body"><b>혈관벽에 ‘달라붙어야’ 전이가 시작된다</b><span>암세포 표면의 당 사슬인 sialyl-Lewis X/A가 혈관 내피의 접착 분자(E-selectin)와 결합해야 조직으로 빠져나가 전이 병소를 만듭니다.</span></div></div>
+        <div class="step"><div class="dot">3</div><div class="step-body"><b>시메티딘이 이 접착을 방해한다는 가설</b><span>시메티딘이 이 접착 과정을 억제하고, 히스타민을 통한 면역 억제를 풀어 면역 감시를 돕는다는 것이 글의 설명입니다. Five-Axis 틀에서는 종양 미세환경·면역 축에 해당합니다.</span></div></div>
+      </div>
+      <p class="note">💡 그래서 이 약은 ‘계속 먹는 항암 보조제’보다는, <b>수술을 전후한 일정 기간에 집중해 쓰는 전이 예방 전략</b>으로 논의됩니다. 바이오마커(sialyl-Lewis X/A 발현)가 있는 환자에서 효과가 갈렸다는 점도 같은 맥락입니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="num">3</span>대장암 근거 — 가장 강한 숫자들</h2>
+    <p>시메티딘 근거가 가장 많이 쌓인 암이 대장암입니다. 글이 인용하는 대표 결과는 두 가지입니다.</p>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="big">HR 0.53</div>
+        <div class="lab">Cochrane 메타분석 — 무작위시험 5개, 환자 421명에서 시메티딘군의 <b>사망 위험이 대조군보다 낮게</b> 나타난 결과</div>
+      </div>
+      <div class="stat">
+        <div class="big">10년</div>
+        <div class="lab">Matsumoto 2002 연구의 추적 기간. 수술 전후 시메티딘을 쓴 군과 쓰지 않은 군의 10년 생존율을 비교했습니다</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Matsumoto 2002 — 10년 생존율 비교</h3>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="blab"><span>시메티딘 사용군</span><span>84.6%</span></div>
+          <div class="track"><div class="fill a"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="blab"><span>대조군</span><span>49.8%</span></div>
+          <div class="track"><div class="fill b"></div></div>
+        </div>
+      </div>
+      <p class="note">⚠ 이 큰 차이는 <b>sialyl-Lewis X/A 바이오마커를 발현하는 환자군에 의존적인 결과</b>로 보고됐습니다. 즉 모든 대장암 환자에게 같은 크기의 효과가 기대되는 숫자가 아니며, 바이오마커가 없는 경우의 결과와 섞어 읽으면 안 됩니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="num">4</span>그런데, 확인에 실패한 시험도 있습니다</h2>
+    <div class="card">
+      <h3>2018년 2상 시험 (128명) — 혜택 확인 못 함</h3>
+      <p>더 최근의 2상 임상시험에서는 시메티딘의 혜택이 확인되지 않았습니다. 앞선 메타분석과 Matsumoto 결과만 보면 유망해 보이지만, 근거 전체는 이렇게 엇갈립니다.</p>
+      <ul class="tight">
+        <li><b>긍정 쪽:</b> Cochrane 메타분석(HR 0.53), Matsumoto 2002의 10년 생존율 차이</li>
+        <li><b>부정 쪽:</b> 2018년 2상 시험(128명)에서 혜택 미확인</li>
+        <li><b>해석:</b> 초기 연구들은 규모가 작고 바이오마커로 나뉜 하위군 결과에 기대는 부분이 큽니다. 대규모 확정 시험이 없는 상태라 ‘효과가 입증됐다’고 말할 단계는 아닙니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="num">5</span>다른 암에서는요</h2>
+    <p class="sec-sub">글은 아래 암들에 대한 근거도 함께 다룹니다. 다만 대장암에 비해 연구 규모와 일관성이 약합니다.</p>
+    <div class="card">
+      <div class="cancer">
+        <div class="ic">🫃</div>
+        <div><b>위암</b><span class="badge low">근거 제한적</span>
+        <p>수술 전후 사용을 중심으로 한 소규모 연구들이 소개됩니다. 대장암만큼의 메타분석 수준 근거는 아닙니다.</p></div>
+      </div>
+      <div class="cancer">
+        <div class="ic">🎯</div>
+        <div><b>흑색종</b><span class="badge low">근거 제한적</span>
+        <p>면역 관련 기전을 바탕으로 한 초기 연구들이 언급됩니다. 확정적인 임상 결과로 보기는 어렵습니다.</p></div>
+      </div>
+      <div class="cancer">
+        <div class="ic">🔬</div>
+        <div><b>신세포암(콩팥암)</b><span class="badge low">근거 제한적</span>
+        <p>일부 보고가 소개되지만, 환자 수가 적고 오래된 연구가 많아 현재 치료 결정의 근거로 쓰기에는 부족합니다.</p></div>
+      </div>
+      <p class="note">세 암 모두 ‘글이 다룬다’는 것과 ‘효과가 입증됐다’는 것은 다른 이야기입니다. 관심 있는 분은 원문에서 각 연구의 규모와 연도를 꼭 확인하세요.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="num">6</span>Five-Axis에서는 어디에 해당하나요</h2>
+    <p>Marik의 Five-Axis 틀에서 시메티딘은 종양을 직접 공격하는 축이 아니라, <strong class="k">종양 미세환경과 면역</strong>을 다루는 축에 놓입니다. 접착·전이 과정 방해와 면역 억제 완화라는 기전이 이 분류의 이유입니다.</p>
+    <div class="fiveaxis">
+      <span class="axis">대사</span>
+      <span class="axis">암 줄기세포</span>
+      <span class="axis on">종양 미세환경 · 면역 ← 시메티딘</span>
+      <span class="axis">신호 전달</span>
+      <span class="axis">스트레스 · 수면</span>
+    </div>
+    <p class="note">Five-Axis는 Marik이 제안하는 설명 틀이며, 시메티딘을 포함한 조합 자체가 임상시험으로 검증된 치료법은 아닙니다.</p>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="num">7</span>안전성 — 반드시 확인할 것</h2>
+    <div class="warnbox">
+      <h3>⚠ 약물 상호작용이 핵심 위험입니다</h3>
+      <ul>
+        <li><b>CYP450 억제:</b> 시메티딘은 간의 CYP450 효소를 억제해 다른 약의 혈중 농도를 올릴 수 있습니다. 대표적으로 <b>와파린</b>(출혈 위험)과 함께 쓰는 약 전반이 해당됩니다.</li>
+        <li><b>메트포르민 주의:</b> 메트포르민을 함께 쓰는 분은 농도 변화 가능성을 담당의·약사와 확인해야 합니다. 용도 변경 약을 여러 개 겹쳐 쓰는 회원일수록 이 점이 중요합니다.</li>
+        <li><b>면역항암제 병용 주의:</b> PD-1/PD-L1 억제제와 함께 쓸 때 주의가 필요하다는 지적이 있으며, 이는 <b>마우스 모델</b> 수준의 근거입니다. 사람에서 확인된 결론은 아니지만, 면역항암 치료 중이라면 임의로 추가하지 마세요.</li>
+      </ul>
+    </div>
+    <div class="redbox">
+      <b>승인 상태:</b> 시메티딘은 <b>종양학(암 치료) 용도로 FDA 승인을 받은 적이 없습니다.</b> 암에 쓰는 것은 전적으로 허가 외(off-label) 사용이며, 표준 치료를 대신할 수 없습니다.
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec"><span class="num">8</span>담당의와 상의할 때 물어볼 것</h2>
+    <ol class="qlist">
+      <li>수술이 예정돼 있다면, 수술 전후 시메티딘 사용이 제 상황에 해당 논의 대상이 되는지요?</li>
+      <li>제 종양에서 sialyl-Lewis X/A 같은 바이오마커 검사가 의미가 있는지요? (Matsumoto 결과가 이 바이오마커에 의존했습니다)</li>
+      <li>지금 먹는 약 중 CYP450 상호작용 대상이 있는지 — 특히 와파린, 메트포르민 — 약사 확인을 받을 수 있는지요?</li>
+      <li>면역항암제(PD-1/PD-L1 억제제) 치료 중이라면 병용을 피해야 하는지요?</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p><b>출처</b> — Dr. Marik, “Cimetidine in Cancer: An Overlooked Repurposed Drug”, Cancer &amp; Metabolic Healing Playbook (Substack), 2026년 11월 30일. 이 글은 <b>동료심사를 거친 논문이 아닌 Substack 리뷰</b>이며, 인용된 수치(Cochrane 메타분석 HR 0.53, Matsumoto 2002, 2018년 2상 시험)는 해당 리뷰가 제시한 내용 기준으로 정리했습니다.</p>
+    <p><b>읽을 때 주의</b> — 이 브리핑은 정보 제공용 요약으로, 의학적 조언이 아닙니다. 약의 시작·중단·용량 변경은 반드시 담당 종양내과 의사와 상의하세요. 특히 다른 약을 여러 개 함께 쓰는 경우, 상호작용 확인이 먼저입니다.</p>
+  </footer>
+
+</main>
+</body>
+</html>
