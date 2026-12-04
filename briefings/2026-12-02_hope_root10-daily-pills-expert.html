@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOT10 프로토콜 심층 분석 — 근거는 1층에서 끝나고, 위층은 외삽이다</title>
+<meta name="description" content="ROOT 프로토콜 층별 근거 분해: DO-HEALTH 위의 층들은 AI 모델 외삽">
+<meta name="keywords" content="ROOT10, DO-HEALTH, 외삽, 심층 분석">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1117; --bg2:#151a23; --panel:#1a202b; --line:#2a3342; --ink:#e6e9ef; --soft:#9aa4b5;
+  --mech:#22d3ee; --evid:#34d399; --extra:#fbbf24; --rx:#fb7185; --lock:#a78bfa;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:16.5px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Noto Serif KR",serif;margin:0;line-height:1.35}
+h1{font-size:clamp(26px,4.6vw,42px);font-weight:900}
+h2{font-size:clamp(21px,3.2vw,28px);margin-bottom:16px}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--mech)}
+a:focus-visible{outline:2px solid var(--mech);outline-offset:3px}
+.idx{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--soft);text-transform:uppercase;margin-bottom:8px;display:block}
+header{padding:60px 0 34px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at top left,#1b2433 0%,var(--bg) 65%)}
+.meta{font-family:var(--mono);font-size:13px;color:var(--soft);margin-top:18px;line-height:1.8}
+.thesis{margin-top:28px;border:1px solid var(--evid);border-left:6px solid var(--evid);background:rgba(52,211,153,.07);padding:20px 22px;border-radius:6px}
+.thesis .t{font-family:"Noto Serif KR",serif;font-size:clamp(19px,2.6vw,24px);font-weight:900;line-height:1.5}
+section{padding:46px 0;border-bottom:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-family:var(--mono);font-size:12.5px;margin:14px 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:16px 0}
+.panel.ai{border-color:rgba(167,139,250,.55);background:rgba(167,139,250,.06)}
+.panel.author{border-color:#3a4456}
+.panel.warn{border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.06)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;padding:2px 8px;border-radius:3px;margin-bottom:10px}
+.tag.ai{background:var(--lock);color:#160f26}
+.tag.au{background:#e6e9ef;color:#0e1117}
+.tag.ev{background:var(--evid);color:#06281b}
+.tag.ex{background:var(--extra);color:#2b1d00}
+.tag.rx{background:var(--rx);color:#2d0710}
+.tag.lk{background:#4b5468;color:#e6e9ef}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.para{border-radius:8px;padding:18px;border:1px solid var(--line)}
+.para.old{border-top:4px solid var(--extra)}
+.para.new{border-top:4px solid var(--evid)}
+.para h3{margin-top:0}
+figure{margin:20px 0;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:16px 12px 10px}
+figcaption{font-size:14px;color:var(--soft);padding:8px 8px 0;line-height:1.65}
+svg{display:block;width:100%;height:auto}
+.svgbox{max-width:520px;margin:0 auto}
+.tbl{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;line-height:1.6}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--soft);background:#121722;position:sticky;top:0}
+td.k{font-family:var(--mono);font-size:12.5px;color:var(--soft);white-space:nowrap}
+td .en{display:block;font-family:var(--mono);font-size:12px;color:var(--soft)}
+.g{font-family:var(--mono);font-weight:600;padding:1px 7px;border-radius:3px;font-size:12.5px;white-space:nowrap}
+.gA{background:rgba(52,211,153,.18);color:var(--evid)}
+.gB{background:rgba(34,211,238,.15);color:var(--mech)}
+.gC{background:rgba(251,191,36,.15);color:var(--extra)}
+.gD{background:rgba(251,113,133,.15);color:var(--rx)}
+tr.rx td:first-child{box-shadow:inset 3px 0 0 var(--rx)}
+tr.sp td:first-child{box-shadow:inset 3px 0 0 var(--mech)}
+tr.lk td{color:var(--soft)}
+.rail{list-style:none;margin:0;padding:0;position:relative}
+.rail::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--evid),var(--extra),var(--rx))}
+.rail li{position:relative;padding:0 0 16px 46px}
+.rail li .n{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--bg2);border:2px solid var(--extra);font-family:var(--mono);font-size:13px;display:flex;align-items:center;justify-content:center}
+.prompt{font-family:var(--mono);font-size:13.5px;background:#0a0d12;border:1px solid var(--line);border-left:4px solid var(--mech);padding:14px 16px;border-radius:4px;white-space:pre-wrap;line-height:1.7;margin:12px 0}
+.prompt .c{color:var(--extra)}
+.closing{font-family:"Noto Serif KR",serif;font-size:clamp(18px,2.4vw,22px);line-height:1.7;text-align:center;padding:10px 0}
+footer{padding:34px 0 60px;font-size:14px;color:var(--soft)}
+footer li{margin-bottom:8px}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media print{
+  :root{--bg:#fff;--bg2:#fafafa;--panel:#fff;--line:#ccc;--ink:#111;--soft:#555;--mech:#0e7490;--evid:#047857;--extra:#b45309;--rx:#be123c;--lock:#6d28d9}
+  header{background:#fff}.reveal{opacity:1;transform:none}th{background:#eee}.prompt{background:#f5f5f5}
+  svg text[fill="#e6e9ef"]{fill:#111}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="idx">Expert register · 해외 자료 심층 분석 · 암 예방 프로토콜</span>
+    <h1>ROOT10 프로토콜 심층 분석</h1>
+    <p style="margin-top:10px;color:var(--soft);font-size:18px">Justus R. Hope 「The Daily Pills Against Cancer」 — 층별 구조와 근거의 위치</p>
+    <div class="meta">
+      SOURCE  Justus R. Hope · Substack 「Repurposed Drugs: Powers &amp; Possibilities」 · 2026-12-02 · 부분 유료<br>
+      ANCHOR  DO-HEALTH · Bischoff-Ferrari HA et al. · Front Aging 2022;3:852643 · NCT01745263<br>
+      EDITOR  꿈많은사람2 · 히포크라테스의 친구들 · 2026-12-03
+    </div>
+    <div class="thesis">
+      <span class="tag ev">THESIS</span>
+      <div class="t">ROOT 프로토콜의 근거는 1층(DO-HEALTH)에서 끝나고, 그 위의 층은 AI 모델이 그린 외삽이다.</div>
+      <p style="margin:10px 0 0;color:var(--soft)">외삽이 틀렸다는 뜻은 아니다. 각 층의 근거를 따로 평가해야 한다는 뜻이다. 이 문서는 저자의 주장을 원문대로 정리하고, 각 층이 어떤 근거 위에 서 있는지 분해한다.</p>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="background:var(--evid)"></i>근거(측정값)</span>
+      <span><i class="sw" style="background:var(--extra)"></i>외삽 / AI 추정</span>
+      <span><i class="sw" style="background:var(--mech)"></i>영양제 · 기전</span>
+      <span><i class="sw" style="background:var(--rx)"></i>처방약 · 안전 경계</span>
+      <span><i class="sw" style="background:var(--lock)"></i>AI 클로드 주석</span>
+      <span><i class="sw" style="background:#4b5468"></i>유료 구간</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="reveal">
+  <span class="idx">§01 · Source</span>
+  <h2>원문 개요</h2>
+  <div class="panel author">
+    <span class="tag au">원문 요약</span>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>성격:</b> 영양제와 처방 용도변경 약물을 단계적으로 더하는 <b>일차 암 예방</b> 프로토콜. ROOT9는 Marik 박사와 공동 개발했다고 소개하고, 이번 글에서 ROOT10을 새로 발표.</li>
+      <li><b>구조:</b> ROOT3 → ROOT10까지 층별로 약을 추가하고, 각 층마다 "시너지", 안전성, 이상반응, 위험 감소 추정치를 제시.</li>
+      <li><b>정량 주장:</b> DO-HEALTH 3중 병용의 61% 감소에서 출발해, 층이 올라갈수록 약 65% → 90%대 초중반까지 상승. 저자 스스로 이를 <b>모델 기반 외삽(model-based extrapolation)</b>, 즉 AI 추정이라고 밝힘.</li>
+      <li><b>부가 주장:</b> 스파이크 단백질 노출과 암 위험 증가, 메벤다졸의 근거 부족에 대한 견해, 처방 클리닉 확대(2곳 추가, 모두 19곳).</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <span class="tag lk">PAYWALL</span>
+    <p style="margin:0">유료 구간이라서 알 수 없음: <b>ROOT10 추가 약물의 정체와 용량, ROOT10 시너지 분석과 위험 감소 차트, 클리닉 19곳 명단.</b> 공개 구간에서도 결장·전립선암이 가장 큰 추정치를 보인다고만 했고, 구체적 수치는 없음.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <span class="idx">§02 · Reframe</span>
+  <h2>두 개의 읽기 틀</h2>
+  <div class="grid2">
+    <div class="para old">
+      <span class="tag ex">원문의 틀 · 누적 시너지</span>
+      <h3>층을 더할수록 효과가 쌓인다</h3>
+      <p style="margin:0">DO-HEALTH의 2제 → 3제 단계적 HR 감소를 "시너지"의 증거로 보고, 같은 논리를 10개 약물까지 연장한다. 각 층의 효과는 AI 모델이 계산하며, 결과는 하나의 단조 증가 곡선이다.</p>
+    </div>
+    <div class="para new">
+      <span class="tag ev">검증의 틀 · 층별 독립 평가</span>
+      <h3>각 층이 무엇 위에 서 있는가</h3>
+      <p style="margin:0">층마다 ① 그 약 자체의 예방 근거, ② 조합 효과를 실제로 측정했는지, ③ 근거 시험과 프로토콜의 용량·대상이 같은지, ④ 추가되는 위험과 상호작용을 따로 본다. 하나의 곡선 대신 층별 근거 프로필을 만든다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <span class="idx">§03 · Architecture</span>
+  <h2>ROOT 계층 구조</h2>
+  <p>저자가 기록한 층별 추가 약물과 용량, 저자가 제시한 위험 감소 추정치입니다. 용량은 저자의 기록이며 복용 지시가 아닙니다.</p>
+  <figure>
+    <div class="svgbox">
+    <svg viewBox="0 0 400 820" role="img" aria-labelledby="ft fd">
+      <title id="ft">ROOT3부터 ROOT10까지 계층 흐름도</title>
+      <desc id="fd">DO-HEALTH 근거가 ROOT3와 ROOT4에 입력되고, ROOT5 베르베린, ROOT6 설포라판, ROOT7 셀레콕시브, ROOT8 메벤다졸, ROOT9 이버멕틴, ROOT10 유료 순으로 쌓인다. 위험 감소 추정치는 약 65%에서 90~94%.</desc>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa4b5"/></marker>
+      </defs>
+      <style>
+        .nt{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600}
+        .nb{font-family:'Noto Sans KR',sans-serif;font-size:13px;fill:#e6e9ef}
+        .nd{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#9aa4b5}
+        .pc{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600}
+      </style>
+      <!-- DO-HEALTH evidence input -->
+      <rect x="20" y="10" width="360" height="70" rx="6" fill="rgba(52,211,153,.10)" stroke="#34d399" stroke-width="2"/>
+      <text x="36" y="32" class="nt" fill="#34d399">EVIDENCE · DO-HEALTH RCT (2×2×2)</text>
+      <text x="36" y="52" class="nb">비타민D 2000IU + 오메가-3 1g + SHEP</text>
+      <text x="36" y="70" class="nd">3중 병용 HR 0.39 (0.18–0.85) · 4 vs 12건</text>
+      <line x1="200" y1="80" x2="200" y2="100" stroke="#34d399" stroke-width="2" marker-end="url(#ar)"/>
+
+      <g id="nodes"></g>
+    </svg>
+    </div>
+    <figcaption>초록 = 측정된 근거, 청록 테두리 = 영양제 층, 장미색 테두리 = 처방약 층, 회색 = 유료 구간. 오른쪽 호박색 수치는 저자가 AI 모델로 계산한 일반 암 발생 감소 추정치(저자의 "60%대 중반", "80%대 초중반" 같은 표현을 범위로 옮김). 이 외에 ROOT9 기준 폐암 85%, 췌장암 80%가 따로 제시됨.</figcaption>
+  </figure>
+</section>
+
+<section class="reveal">
+  <span class="idx">§04 · Anchor trial</span>
+  <h2>1층 해부: DO-HEALTH</h2>
+  <div class="grid2">
+    <div class="panel">
+      <span class="tag ev">DESIGN</span>
+      <ul style="margin:0;padding-left:20px;font-size:15px">
+        <li>3년, 다기관(유럽 5개국), 2×2×2 요인설계 이중맹검 RCT (2012-12 ~ 2017-12)</li>
+        <li>지역사회 거주 건강한 70세 이상 <b>2,157명</b> (평균 74.9세, 여성 61.7%)</li>
+        <li>등록 시 25-OH 비타민 D가 20 ng/mL 미만인 사람은 40.7%, 83%는 중등도 이상으로 신체 활동이 활발</li>
+        <li>개입: 비타민 D<sub>3</sub> 2,000 IU/일, 해양 오메가-3 1 g/일, SHEP(주 3회 30분) 각각 위약 또는 대조 운동과 비교</li>
+        <li>암 결과는 <b>사전 정의된 탐색적 분석</b>. 중앙 추적 2.99년 동안 확인된 침습성 암 81건</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <span class="tag ex">원문 해석</span>
+      <p style="font-size:15px">저자는 3중 병용 HR 0.39를 "유의한 시너지 61% 감소"로 제시하고, 이것을 ROOT 계열 전체의 출발점으로 삼는다.</p>
+      <span class="tag ai">AI 클로드 주석</span>
+      <p style="font-size:15px;margin:0">원논문의 결론 문구는 "누적적(cumulative) 감소"이고, 제목은 "줄일 수도 있다(May Reduce)"이다. 단독 효과 3개는 모두 신뢰구간이 1을 포함하며, 2제 조합 중에서는 오메가-3+SHEP 하나만 상한이 1 아래(0.97)였다.</p>
+    </div>
+  </div>
+  <figure>
+    <div class="svgbox" style="max-width:600px">
+    <svg viewBox="0 0 400 378" role="img" aria-labelledby="pt pd">
+      <title id="pt">DO-HEALTH 침습성 암 위험비 숲 그림</title>
+      <desc id="pd">단독: 비타민D 0.76, 오메가3 0.70, SHEP 0.74, 모두 신뢰구간이 1을 포함. 2제: 0.53, 0.56, 0.52. 3제: 0.39(0.18-0.85).</desc>
+      <style>
+        .lb{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;fill:#e6e9ef}
+        .ev{font-family:'JetBrains Mono',monospace;font-size:10.5px;fill:#9aa4b5}
+        .ax{font-family:'JetBrains Mono',monospace;font-size:10.5px;fill:#9aa4b5}
+        .hr{font-family:'JetBrains Mono',monospace;font-size:10.5px}
+      </style>
+      <text x="8" y="24" class="ax">개입 (사건: 개입 vs 대조)</text>
+      <text x="304" y="24" class="ax" text-anchor="middle">HR = 1</text>
+      <line x1="303.7" y1="32" x2="303.7" y2="330" stroke="#9aa4b5" stroke-dasharray="3 3"/>
+      <rect x="150" y="32" width="153.7" height="298" fill="rgba(52,211,153,.04)"/>
+      <g id="forest"></g>
+      <line x1="150" y1="330" x2="350" y2="330" stroke="#2a3342"/>
+      <g class="ax" text-anchor="middle">
+        <line x1="150" y1="330" x2="150" y2="335" stroke="#9aa4b5"/><text x="150" y="348">0.1</text>
+        <line x1="211.2" y1="330" x2="211.2" y2="335" stroke="#9aa4b5"/><text x="211.2" y="348">0.25</text>
+        <line x1="257.5" y1="330" x2="257.5" y2="335" stroke="#9aa4b5"/><text x="257.5" y="348">0.5</text>
+        <line x1="303.7" y1="330" x2="303.7" y2="335" stroke="#9aa4b5"/><text x="303.7" y="348">1</text>
+        <line x1="350" y1="330" x2="350" y2="335" stroke="#9aa4b5"/><text x="350" y="348">2</text>
+      </g>
+      <text x="226" y="370" class="ax" text-anchor="middle">← 위험 감소 · 위험비(로그 척도) · 위험 증가 →</text>
+    </svg>
+    </div>
+    <figcaption>원논문 수치(adjusted HR, 95% CI). 회색 = 신뢰구간이 1을 포함, 초록 = 상한이 1 미만. 3제 병용의 신뢰구간 0.18–0.85를 감소율로 바꾸면 <b>15%에서 82%</b> 사이다. "61%"는 이 넓은 범위의 점추정치다.</figcaption>
+  </figure>
+</section>
+
+<section class="reveal">
+  <span class="idx">§05 · Claimed vs measured</span>
+  <h2>주장된 수치와 측정된 수치</h2>
+  <p>같은 축에 놓으면 차이가 드러납니다. 실측치에는 불확실성 범위(신뢰구간)가 있지만, AI 추정치에는 불확실성이 제시되지 않았습니다.</p>
+  <figure>
+    <div class="svgbox" style="max-width:600px">
+    <svg viewBox="0 0 400 400" role="img" aria-labelledby="ct cd">
+      <title id="ct">층별 위험 감소: DO-HEALTH 실측과 저자 AI 추정 비교</title>
+      <desc id="cd">DO-HEALTH 실측 61%, 신뢰구간 15~82%. 저자 추정 ROOT3 약 65%, ROOT4 70~75%, ROOT5 75~79%, ROOT6 80~84%, ROOT7 약 85%, ROOT8 87~91%, ROOT9 90~94%, ROOT10 유료.</desc>
+      <style>
+        .rl{font-family:'JetBrains Mono',monospace;font-size:11.5px;fill:#e6e9ef}
+        .rs{font-family:'JetBrains Mono',monospace;font-size:10.5px}
+      </style>
+      <g class="rs" fill="#9aa4b5" text-anchor="middle">
+        <text x="120" y="20">0%</text><text x="177.5" y="20">25%</text><text x="235" y="20">50%</text><text x="292.5" y="20">75%</text><text x="350" y="20">100%</text>
+      </g>
+      <g stroke="#2a3342">
+        <line x1="120" y1="28" x2="120" y2="370"/><line x1="177.5" y1="28" x2="177.5" y2="370"/><line x1="235" y1="28" x2="235" y2="370"/><line x1="292.5" y1="28" x2="292.5" y2="370"/><line x1="350" y1="28" x2="350" y2="370"/>
+      </g>
+      <g id="claims"></g>
+      <text x="200" y="392" class="rs" fill="#9aa4b5" text-anchor="middle">일반 암 발생 위험 감소율</text>
+    </svg>
+    </div>
+    <figcaption>초록 점과 선 = DO-HEALTH 실측 점추정치와 95% 신뢰구간. 호박색 막대 = 저자의 AI 추정 범위(불확실성은 제시되지 않음). 회색 = 유료 구간.</figcaption>
+  </figure>
+  <div class="panel ai">
+    <span class="tag ai">AI 클로드 주석 · 외삽 구조의 배경</span>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>곱셈 독립성 가정:</b> 층마다 "남은 위험"을 일정 비율씩 줄인다고 가정하면, 곡선은 수학적으로 항상 100%를 향해 올라간다. 따라서 곡선 모양 자체는 효과의 증거가 되지 못한다.</li>
+      <li><b>출발점 과대추정 가능성:</b> 사건이 적은(4 vs 12) 탐색적 결과는 반복 시험에서 크기가 줄어드는 경향이 알려져 있다. 출발점이 흔들리면 그 위에 쌓은 추정치도 함께 흔들린다.</li>
+      <li><b>모델 비공개:</b> 공개 구간에는 AI 모델의 입력, 가정, 검증 방법이 없다. 같은 숫자를 다른 사람이 다시 계산해 볼 수 없다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="reveal">
+  <span class="idx">§06 · Agent profile</span>
+  <h2>약물별 근거 프로필</h2>
+  <p>왼쪽 세 열은 원문 기록, 오른쪽 두 열은 AI 클로드 주석(일반인 대상 일차 암 예방이라는 맥락에서의 배경 정보)입니다. 등급: <span class="g gA">A</span> RCT·메타분석에서 효과 확인 · <span class="g gB">B</span> RCT가 있으나 무효이거나 특정 맥락에 한정 · <span class="g gC">C</span> 관찰연구·소규모 시험 · <span class="g gD">D</span> 전임상·증례 중심.</p>
+  <div class="tbl" role="region" aria-label="약물별 근거 표" tabindex="0">
+  <table>
+    <thead><tr><th>층</th><th>약물</th><th>저자 기록 용량</th><th>저자 안전 메모</th><th>AI 클로드 주석 · 예방 근거 배경</th><th>등급</th></tr></thead>
+    <tbody>
+      <tr class="sp"><td class="k">ROOT3</td><td>녹차 추출물<span class="en">EGCG</span></td><td>기재 없음</td><td>≤800 mg/일 안전. 초과 시 위장 장애, 간독성 위험</td><td>관찰연구와 소규모 시험(전립선 전암 병변 등)에서 결과가 혼재. 고용량 녹차 추출물의 간 손상 보고가 있음</td><td><span class="g gC">C</span></td></tr>
+      <tr class="sp"><td class="k">ROOT3</td><td>커큐민<span class="en">Curcumin</span></td><td>기재 없음</td><td>2 g/일까지 대체로 잘 견딤. 장용 코팅은 메스꺼움 감소</td><td>전임상 기전 연구는 많지만 생체이용률이 낮고, 예방 RCT 근거는 약함. 시험관 연구에서 항혈소판 작용이 보고됨</td><td><span class="g gD">D</span></td></tr>
+      <tr class="sp"><td class="k">ROOT3</td><td>비타민 D<span class="en">Vitamin D3</span></td><td>기재 없음 (DO-HEALTH 2,000 IU)</td><td>≤4,000 IU/일. 혈중 농도 측정, 고칼슘혈증 감시</td><td>대규모 RCT(VITAL, 2,000 IU)에서 암 발생 감소는 확인되지 않음. 일부 메타분석은 암 사망 감소를 시사</td><td><span class="g gB">B</span></td></tr>
+      <tr class="sp"><td class="k">ROOT3</td><td>근력운동<span class="en">SHEP</span></td><td>30분 × 주 3회</td><td>—</td><td>신체 활동과 여러 암의 낮은 위험 사이에 일관된 연관을 보인 관찰연구가 많음. 암 발생을 결과로 한 운동 RCT는 드묾</td><td><span class="g gC">C</span></td></tr>
+      <tr class="sp"><td class="k">ROOT4</td><td>오메가-3<span class="en">Omega-3</span></td><td>기재 없음 (DO-HEALTH 1 g)</td><td>3 g/일 초과 시 출혈 위험. 항응고제와 병용 금지</td><td>VITAL에서 암 발생 차이 없음. DO-HEALTH 논문 본문도 27개 시험 메타분석(Hanson 2020)에서 이득이 거의 없었다고 인용</td><td><span class="g gB">B</span></td></tr>
+      <tr class="sp"><td class="k">ROOT5</td><td>베르베린<span class="en">Berberine</span></td><td>공개 구간에 없음</td><td>위장 증상 20–30%. CYP3A4 억제(스타틴·항우울제 주의). 1 g/일 초과 시 B12 결핍. 임신 중 금기</td><td>중국 RCT에서 대장선종 절제 후 재발 감소가 보고됨(선종 재발이라는 특정 맥락). 일반인 암 예방으로는 시험되지 않음</td><td><span class="g gB">B</span></td></tr>
+      <tr class="sp"><td class="k">ROOT6</td><td>설포라판<span class="en">Sulforaphane</span></td><td>공개 구간에 없음</td><td>기재 없음</td><td>Nrf2 활성화 기전 연구가 중심이고, 인체 시험은 소규모 바이오마커 연구 수준</td><td><span class="g gD">D</span></td></tr>
+      <tr class="rx"><td class="k">ROOT7</td><td>셀레콕시브<span class="en">Celecoxib · Rx</span></td><td>100 mg × 주 3회</td><td>심혈관 위험. 위험도 계층화와 의료 감독 필수</td><td>대장선종 예방 RCT(APC·PreSAP)에서 선종 감소가 확인됐지만, 같은 시험에서 용량 의존적 심혈관 사건 증가가 나타남. 그 시험들은 매일 200–400 mg씩 하루 두 번이었으므로, 저자의 간헐 저용량 요법은 별도로 시험된 적이 없음</td><td><span class="g gA">A</span><span class="en" style="margin-top:4px">선종 한정 · 위해 동반</span></td></tr>
+      <tr class="rx"><td class="k">ROOT8</td><td>메벤다졸<span class="en">Mebendazole · Rx</span></td><td>200 mg × 주 2회</td><td>간 효소 경도 상승. 간헐 복용으로 정상화 여유</td><td>전임상과 증례 중심. 저자도 임상시험 근거가 부족하다고 인정. 결정다형(polymorph)에 따라 흡수가 달라지는 약이라 제형을 확인할 필요가 있음</td><td><span class="g gD">D</span></td></tr>
+      <tr class="rx"><td class="k">ROOT9</td><td>이버멕틴<span class="en">Ivermectin · Rx</span></td><td>12 mg × 주 3회</td><td>고위험 일부 대상. 자가 투여 비권장. 의료 감독과 검사 필요</td><td>항암 관련 근거는 전임상 중심이고, 예방 시험은 없음. 주로 CYP3A4로 대사되므로 CYP3A4를 억제하는 약물(예: 베르베린)과 함께 쓰면 혈중 농도가 올라갈 수 있다는 점을 고려해야 함</td><td><span class="g gD">D</span></td></tr>
+      <tr class="lk"><td class="k">ROOT10</td><td>미공개</td><td>유료 구간이라서 알 수 없음</td><td>—</td><td>저자는 스파이크 단백질 관련 위험에 대비한 추가라고 설명</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:14px;color:var(--soft)">저자가 ROOT4 단계에 적은 전체 이상반응: 위장 증상 15%, 두통 5%, 피로 3%.</p>
+
+  <div class="panel warn">
+    <span class="tag rx">AI 클로드 주석 · 겹치는 위험</span>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>출혈·위장 축:</b> 오메가-3(출혈), 커큐민(시험관에서 항혈소판 작용), 셀레콕시브(NSAID 계열의 위장 위험)는 같은 방향의 위험이 층을 올라가며 겹칠 수 있음. 항응고제나 항혈소판제를 쓰는 사람에게는 특히 중요함.</li>
+      <li><b>대사 축:</b> 베르베린의 CYP3A4 억제는 ROOT9의 이버멕틴은 물론, 개인이 이미 먹고 있는 약(스타틴·항우울제 등)의 농도에도 영향을 줄 수 있음.</li>
+      <li><b>간 축:</b> 고용량 EGCG(간독성)와 메벤다졸(간 효소 상승)이 같은 장기에 부담을 줌.</li>
+    </ul>
+    <p style="margin:12px 0 0;font-size:14.5px">층을 하나 더할 때마다 효과만 더해지는 것이 아니라, 상호작용의 경우의 수도 함께 늘어남. 우리 커뮤니티의 「길항작용 레퍼런스」와 같이 보면 좋음.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <span class="idx">§07 · Author's further claims</span>
+  <h2>저자의 추가 주장 (원문 그대로)</h2>
+  <div class="panel author">
+    <span class="tag au">원문 주장 · 스파이크 단백질</span>
+    <p>저자는 스파이크 단백질 노출(감염, mRNA 백신 접종, 쉐딩)이 암 위험 증가와 관련된다고 주장한다. 근거로 "터보 암(Turbo Cancer)" PubMed 논문과 "점점 늘어나는 연구들"을 들며, 거의 모든 사람이 노출되었으므로 보호가 필요하다고 본다. ROOT10의 새 약물은 이 위험에 대한 중요한 추가로 소개된다.</p>
+    <p style="margin:0;font-size:14.5px;color:var(--soft)">AI 클로드 주석(배경): 현재 주류 의학계는 스파이크 단백질 노출과 인구 수준의 암 발생 증가 사이에 인과관계가 확립되었다고 보지 않으며, 이 주장은 논쟁 중이다.</p>
+  </div>
+  <div class="panel author">
+    <span class="tag au">원문 주장 · 근거의 부재</span>
+    <p style="margin:0">메벤다졸에 대해 저자는 임상시험 근거가 없음을 인정하면서도 "a dearth of clinical evidence is far different than evidence of lack of efficacy"라고 쓰고, 연구비가 지원된다면 효과가 입증될 것이라는 개인 견해를 밝힌다. 근거가 없다는 것(absence of evidence)과 효과가 없다는 근거(evidence of absence)를 구분하는 입장이다.</p>
+  </div>
+  <div class="panel author">
+    <span class="tag au">원문 주장 · 클리닉</span>
+    <p style="margin:0">이런 약물을 처방하는 미국 통합의학 클리닉 2곳을 추가해 모두 19곳을 소개한다고 밝힌다. 명단은 유료 구간이라서 알 수 없음.</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <span class="idx">§08 · Verification workflow</span>
+  <h2>한 층을 검증하는 절차</h2>
+  <p>예시(illustrative)로 <b>ROOT5 베르베린</b> 층 하나를 끝까지 따라가 봅니다. 다른 층에도 같은 틀을 적용할 수 있습니다.</p>
+  <ol class="rail">
+    <li><span class="n">1</span><b>주장 특정</b> — 저자가 이 층에 부여한 증분 효과(ROOT4 대비 몇 %p 추가)와 그 출처가 실측인지 모델인지 분리한다.</li>
+    <li><span class="n">2</span><b>단독 근거 회수</b> — 이 약물 단독의 인체 예방 근거를 찾는다(대장선종 재발 RCT 등). 대상, 용량, 결과지표를 기록한다.
+      <div class="prompt"><span class="c">[제약]</span> PubMed MCP로만 검색. 각 논문은 제목·연도·PMID·링크 포함.
+베르베린(berberine)의 암 또는 전암 병변 "예방" 인체 RCT를 찾아
+대상 집단 / 1일 용량 / 1차 결과 / 효과 크기(95% CI)를 표로 정리해 줘.
+<span class="c">[금지]</span> 전임상 결과를 인체 효과처럼 서술하지 말 것.</div></li>
+    <li><span class="n">3</span><b>조합 근거 확인</b> — ROOT4 구성 약물과 <b>함께</b> 측정한 시험이 있는지 확인한다. 없으면 이 층의 증분은 "외삽"으로 분류한다.</li>
+    <li><span class="n">4</span><b>개별화</b> — 내가 먹는 약(스타틴·항우울제·항응고제 등)과 간·신장 상태, 임신 가능성을 대입해 CYP3A4 상호작용과 금기를 점검한다.
+      <div class="prompt"><span class="c">[입력]</span> 내 복용 약 목록: ______ / 간·신장 수치: ______
+<span class="c">[요청]</span> 베르베린과 각 약의 상호작용을 기전(CYP·수송체)과 근거 수준으로 나눠 보여 줘.
+<span class="c">[제약]</span> 출처 없는 항목은 '근거 미확인'으로 표시.</div></li>
+    <li><span class="n">5</span><b>근거 등급화</b> — §06 표 기준으로 등급을 매기고, 근거 시험과 프로토콜의 용량·대상 불일치를 표시한다.</li>
+    <li><span class="n">6</span><b>임상 환원</b> — 결과를 결정이 아니라 주치의에게 가져갈 질문 목록으로 바꾼다.</li>
+  </ol>
+</section>
+
+<section class="reveal">
+  <span class="idx">§09 · Pitfalls</span>
+  <h2>이 글을 읽을 때 흔한 함정</h2>
+  <div class="tbl" role="region" aria-label="함정 표" tabindex="0">
+  <table style="min-width:620px">
+    <thead><tr><th>함정</th><th>이 글에서의 모습</th><th>점검 질문</th></tr></thead>
+    <tbody>
+      <tr><td>소수 사건 과대추정</td><td>61%가 4 vs 12건에서 나옴. 신뢰구간 15–82%</td><td>사건 수와 신뢰구간 폭을 함께 봤는가?</td></tr>
+      <tr><td>탐색적 분석의 확정적 해석</td><td>DO-HEALTH 본래 1차 결과는 암이 아니었고, 암은 사전 정의된 탐색적 분석. 조합 비교가 7개</td><td>다중 비교 속 하나의 유의한 결과를 결론으로 삼았는가?</td></tr>
+      <tr><td>외삽 곡선 착시</td><td>층마다 남은 위험을 줄이는 가정이면 곡선은 항상 상승</td><td>곡선의 모양이 가정에서 나왔는가, 측정에서 나왔는가?</td></tr>
+      <tr><td>용량·대상 불일치</td><td>셀레콕시브 근거 시험은 매일 고용량이고, 프로토콜은 주 3회 100 mg. DO-HEALTH 대상은 건강한 70세 이상</td><td>근거 시험과 내 상황이 같은 조건인가?</td></tr>
+      <tr><td>점추정치의 정밀함</td><td>"폐암 85%", "췌장암 80%"처럼 정확해 보이는 수치에 불확실성 표시가 없음</td><td>이 숫자의 오차 범위는 얼마인가?</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="reveal">
+  <span class="idx">§10 · Limits</span>
+  <h2>이 분석의 한계</h2>
+  <div class="panel warn">
+    <ul style="margin:0;padding-left:20px">
+      <li>유료 구간(ROOT10 약물, 시너지 분석, 차트, 클리닉 명단)은 유료 구간이라서 알 수 없으며, 분석 대상에서 빠졌다.</li>
+      <li>저자의 AI 모델이 어떤 입력과 가정을 썼는지 공개되지 않아, 추정치를 재현하거나 반박할 수 없다.</li>
+      <li>§06의 근거 등급은 "일반인 일차 예방" 맥락의 배경 정보다. 고위험 유전자 보유자나 관해 중인 환자에서는 근거 지형이 다를 수 있다.</li>
+      <li>"근거 없음"은 "효과 없음"이 아니다. 저자의 이 지적은 방법론적으로 타당하며, 이 문서도 위층을 닫지 않고 "미검증"으로 분류할 뿐이다.</li>
+      <li>개인의 위험도, 복용 약, 검진 계획은 이 문서가 대신할 수 없다.</li>
+    </ul>
+  </div>
+  <h3>주치의와 논의할 질문</h3>
+  <ul style="padding-left:20px">
+    <li>제 개인 암 위험(가족력, 검진 이력)을 고려하면, 표준 검진 외에 약물 예방을 검토할 근거가 있나요?</li>
+    <li>현재 복용 약과 베르베린·오메가-3·커큐민의 상호작용(CYP3A4, 출혈)을 점검해 주실 수 있나요?</li>
+    <li>셀레콕시브 같은 NSAID를 간헐적으로 장기 복용할 때, 제 심혈관 위험도는 어느 정도인가요?</li>
+    <li>보충제를 시작한다면 비타민 D 혈중 농도와 간 수치를 어떤 주기로 확인하면 될까요?</li>
+  </ul>
+  <div class="panel" style="border-color:var(--rx)">
+    <span class="tag rx">SAFETY BOUNDARY</span>
+    <p style="margin:0">이 문서는 해외 자료의 소개와 분석이다. 약물과 용량은 모두 예시이자 저자의 기록이며 권고가 아니다. 셀레콕시브·메벤다졸·이버멕틴은 처방약이고, 저자도 의사 감독을 전제한다. 복용, 병용, 중단의 <b>최종 결정은 주치의</b>의 몫이다. AI는 결정이 아니라 더 나은 질문을 준비하는 도구다.</p>
+  </div>
+</section>
+
+<section class="reveal" style="border-bottom:none">
+  <p class="closing">근거는 1층에서 끝난다.<br>그러나 위층은 닫힌 문이 아니라 아직 지어지지 않은 층이다.<br><span style="color:var(--soft);font-size:.85em">원리를 알고 → 가능성을 이해하고 → 근거 위에서 시도하자.</span></p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <span class="idx">References</span>
+  <ul style="padding-left:18px">
+    <li>Justus R. Hope. <a href="https://justusrhope.substack.com/p/the-daily-pills-against-cancer-featuring" target="_blank" rel="noopener">The Daily Pills Against Cancer – Featuring the New ROOT10™ Protocol. And the Clinics that Prescribe Them</a>. Substack, 2026-12-02. (부분 유료)</li>
+    <li>§04 · Bischoff-Ferrari HA et al. <a href="https://pubmed.ncbi.nlm.nih.gov/35821820/" target="_blank" rel="noopener">Combined Vitamin D, Omega-3 Fatty Acids, and a Simple Home Exercise Program May Reduce Cancer Risk Among Active Adults Aged 70 and Older: A Randomized Clinical Trial</a>. Front Aging 2022;3:852643.</li>
+    <li>§06 · Manson JE et al. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Manson+Vitamin+D+Supplements+and+Prevention+of+Cancer+and+Cardiovascular+Disease+NEJM+2019" target="_blank" rel="noopener">Vitamin D Supplements and Prevention of Cancer and Cardiovascular Disease</a> (VITAL). N Engl J Med 2019. / <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Manson+Marine+n-3+Fatty+Acids+and+Prevention+of+Cardiovascular+Disease+and+Cancer+2019" target="_blank" rel="noopener">Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer</a>. N Engl J Med 2019. (PubMed 검색 링크)</li>
+    <li>§06 · Chen YX et al. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=berberine+colorectal+adenoma+recurrence+randomised+Lancet+Gastroenterol+Hepatol+2020" target="_blank" rel="noopener">Berberine versus placebo for the prevention of recurrence of colorectal adenoma: a multicentre, double-blinded, randomised controlled study</a>. Lancet Gastroenterol Hepatol 2020. (PubMed 검색 링크)</li>
+    <li>§06 · Bertagnolli MM et al. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Bertagnolli+Celecoxib+for+the+prevention+of+sporadic+colorectal+adenomas+2006" target="_blank" rel="noopener">Celecoxib for the Prevention of Sporadic Colorectal Adenomas</a> (APC). N Engl J Med 2006. / Solomon SD et al. <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Solomon+Cardiovascular+risk+associated+with+celecoxib+colorectal+adenoma+prevention+2005" target="_blank" rel="noopener">Cardiovascular Risk Associated with Celecoxib in a Clinical Trial for Colorectal Adenoma Prevention</a>. N Engl J Med 2005. (PubMed 검색 링크)</li>
+  </ul>
+  <p>§06의 AI 클로드 주석은 배경 정보이며, 개별 수치는 원논문에서 확인하시기 바랍니다. · 꿈많은사람2 · 히포크라테스의 친구들 · 2026-12-03</p>
+</footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+
+  // §03 flow nodes
+  var nodes=[
+    ['ROOT3','EGCG · 커큐민 · 비타민D · SHEP','용량 기재 없음 · SHEP 30분×3/주','≈65%','sp'],
+    ['ROOT4','+ 오메가-3 (DO-HEALTH 3요소 완성)','용량 기재 없음','70–75%','sp'],
+    ['ROOT5','+ 베르베린 Berberine','공개 구간에 용량 없음','75–79%','sp'],
+    ['ROOT6','+ 설포라판 Sulforaphane','공개 구간에 용량 없음','80–84%','sp'],
+    ['ROOT7','+ 셀레콕시브 Celecoxib · Rx','100 mg × 주 3회','≈85%','rx'],
+    ['ROOT8','+ 메벤다졸 Mebendazole · Rx','200 mg × 주 2회','87–91%','rx'],
+    ['ROOT9','+ 이버멕틴 Ivermectin · Rx','12 mg × 주 3회 · 고위험 일부','90–94%','rx'],
+    ['ROOT10','+ 미공개 약물','유료 구간이라서 알 수 없음','유료','lk']
+  ];
+  var g=document.getElementById('nodes'),y=102,h=70,gap=20;
+  var col={sp:'#22d3ee',rx:'#fb7185',lk:'#4b5468'};
+  nodes.forEach(function(n,i){
+    var c=col[n[4]];
+    g.appendChild(el('rect',{x:20,y:y,width:270,height:h,rx:6,fill:n[4]==='lk'?'#1a1f29':'#151a23',stroke:c,'stroke-width':2,'stroke-dasharray':n[4]==='lk'?'4 3':'none'}));
+    g.appendChild(el('text',{x:34,y:y+20,'class':'nt',fill:c},n[0]));
+    g.appendChild(el('text',{x:34,y:y+40,'class':'nb'},n[1]));
+    g.appendChild(el('text',{x:34,y:y+58,'class':'nd'},n[2]));
+    g.appendChild(el('rect',{x:302,y:y+20,width:78,height:30,rx:15,fill:n[4]==='lk'?'#262c38':'rgba(251,191,36,.14)',stroke:n[4]==='lk'?'#4b5468':'#fbbf24'}));
+    g.appendChild(el('text',{x:341,y:y+40,'class':'pc','text-anchor':'middle',fill:n[4]==='lk'?'#9aa4b5':'#fbbf24'},n[3]));
+    g.appendChild(el('line',{x1:290,y1:y+35,x2:302,y2:y+35,stroke:'#3a4456'}));
+    if(i<nodes.length-1){g.appendChild(el('line',{x1:155,y1:y+h,x2:155,y2:y+h+gap-2,stroke:'#9aa4b5','stroke-width':1.5,'marker-end':'url(#ar)'}));}
+    y+=h+gap;
+  });
+
+  // §04 forest
+  function fx(v){return 150+200*(Math.log(v)+2.302585)/2.995732;}
+  var rows=[
+    ['단독','비타민 D3',0.76,0.49,1.18,'36 vs 45'],
+    ['','오메가-3',0.70,0.44,1.09,'32 vs 49'],
+    ['','SHEP',0.74,0.48,1.15,'35 vs 46'],
+    ['2제','오메가-3 + D3',0.53,0.28,1.00,'15 vs 28'],
+    ['','D3 + SHEP',0.56,0.30,1.04,'11 vs 21'],
+    ['','오메가-3 + SHEP',0.52,0.28,0.97,'12 vs 26'],
+    ['3제','D3 + 오메가-3 + SHEP',0.39,0.18,0.85,'4 vs 12']
+  ];
+  var f=document.getElementById('forest'),fy=44;
+  rows.forEach(function(r,i){
+    if(r[0]){
+      if(i>0)f.appendChild(el('line',{x1:8,y1:fy-6,x2:392,y2:fy-6,stroke:'#2a3342'}));
+      f.appendChild(el('text',{x:8,y:fy+8,'class':'ev',fill:'#22d3ee'},r[0]));
+      fy+=16;
+    }
+    var sig=r[4]<1,c=sig?'#34d399':'#9aa4b5';
+    f.appendChild(el('text',{x:8,y:fy+8,'class':'lb'},r[1]));
+    f.appendChild(el('text',{x:8,y:fy+22,'class':'ev'},r[5]+'건'));
+    f.appendChild(el('line',{x1:fx(r[3]),y1:fy+4,x2:fx(r[4]),y2:fy+4,stroke:c,'stroke-width':2}));
+    var s=i===6?7:5;
+    f.appendChild(el('rect',{x:fx(r[2])-s,y:fy+4-s,width:2*s,height:2*s,fill:c}));
+    f.appendChild(el('text',{x:fx(r[4])+6,y:fy+8,'class':'hr',fill:c},r[2].toFixed(2)));
+    fy+=34;
+  });
+
+  // §05 claims
+  function px(p){return 120+2.3*p;}
+  var claims=[
+    ['DO-HEALTH 실측',61,15,82,'m'],
+    ['ROOT3',64,66,null,'e','≈65%'],
+    ['ROOT4',70,75,null,'e','70–75%'],
+    ['ROOT5',75,79,null,'e','75–79%'],
+    ['ROOT6',80,84,null,'e','80–84%'],
+    ['ROOT7',84,86,null,'e','≈85%'],
+    ['ROOT8',87,91,null,'e','87–91%'],
+    ['ROOT9',90,94,null,'e','90–94%'],
+    ['ROOT10',0,0,null,'l','유료 구간']
+  ];
+  var cg=document.getElementById('claims'),cy=50;
+  claims.forEach(function(c){
+    cg.appendChild(el('text',{x:8,y:cy+5,'class':'rl',fill:c[4]==='m'?'#34d399':'#e6e9ef'},c[0]));
+    if(c[4]==='m'){
+      cg.appendChild(el('line',{x1:px(c[2]),y1:cy,x2:px(c[3]),y2:cy,stroke:'#34d399','stroke-width':2.5}));
+      cg.appendChild(el('line',{x1:px(c[2]),y1:cy-6,x2:px(c[2]),y2:cy+6,stroke:'#34d399','stroke-width':2}));
+      cg.appendChild(el('line',{x1:px(c[3]),y1:cy-6,x2:px(c[3]),y2:cy+6,stroke:'#34d399','stroke-width':2}));
+      cg.appendChild(el('circle',{cx:px(c[1]),cy:cy,r:6,fill:'#34d399'}));
+      cg.appendChild(el('text',{x:px(c[1]),y:cy-12,'class':'rs','text-anchor':'middle',fill:'#34d399'},'61% (15–82)'));
+    }else if(c[4]==='e'){
+      var w=Math.max(px(c[2])-px(c[1]),5);
+      cg.appendChild(el('rect',{x:120,y:cy-7,width:px(c[1])-120,height:14,fill:'rgba(251,191,36,.12)'}));
+      cg.appendChild(el('rect',{x:px(c[1]),y:cy-7,width:w,height:14,fill:'#fbbf24',rx:2}));
+      cg.appendChild(el('text',{x:Math.min(px(c[2])+6,352),y:cy+4,'class':'rs',fill:'#fbbf24','text-anchor':px(c[2])+6>320?'end':'start'},''));
+      cg.appendChild(el('text',{x:px(c[1])-6,y:cy+4,'class':'rs',fill:'#fbbf24','text-anchor':'end'},c[5]));
+    }else{
+      cg.appendChild(el('rect',{x:120,y:cy-7,width:230,height:14,fill:'none',stroke:'#4b5468','stroke-dasharray':'4 3'}));
+      cg.appendChild(el('text',{x:235,y:cy+4,'class':'rs','text-anchor':'middle',fill:'#9aa4b5'},c[5]));
+    }
+    cy+=38;
+  });
+
+  // reveal
+  var els=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.06});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

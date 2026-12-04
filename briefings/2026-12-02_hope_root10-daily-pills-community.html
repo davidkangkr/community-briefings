@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매일 먹는 알약으로 암을 막을 수 있을까? — ROOT10 프로토콜 쉽게 읽기</title>
+<meta name="description" content="매일 먹는 약을 층층이 더하는 ROOT10 예방 프로토콜을 건물에 빗대어 읽기. 실제 시험 근거는 기초층뿐">
+<meta name="keywords" content="ROOT10, 암 예방, DO-HEALTH, 쉽게 읽기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6ec; --paper2:#f3ead8; --ink:#2b2622; --soft:#5d554c; --line:#dccfb8;
+  --green:#2f7d4f; --green-bg:#e5f2e8; --yellow:#a86f00; --yellow-bg:#fbefd2;
+  --red:#b23a3a; --red-bg:#f8e1df; --blue:#2c5d8f; --blue-bg:#e3edf7;
+  --violet:#6a4c93; --violet-bg:#ece5f5; --grey:#8a8178;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",sans-serif;font-size:19px;line-height:1.85;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.4;margin:0}
+h1{font-size:clamp(28px,6.5vw,40px);font-weight:900}
+h2{font-size:clamp(23px,5vw,29px);font-weight:700;margin-bottom:18px}
+h3{font-size:21px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 16px}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+small,.small{font-size:16px;color:var(--soft)}
+header.hero{background:linear-gradient(180deg,#f6ecd7,var(--paper));padding:56px 0 36px;border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;font-size:15px;font-weight:700;color:var(--green);background:var(--green-bg);padding:4px 12px;border-radius:999px;margin-bottom:16px}
+.meta{margin-top:18px;font-size:16px;color:var(--soft);line-height:1.7}
+section{padding:44px 0;border-bottom:1px dashed var(--line)}
+.quote{font-family:"Noto Serif KR",serif;font-size:22px;line-height:1.7;background:#fff;border-left:6px solid var(--yellow);padding:20px 22px;border-radius:0 14px 14px 0;margin:8px 0 22px;box-shadow:0 2px 0 var(--line)}
+.box{border-radius:16px;padding:20px 22px;margin:18px 0;border:1px solid var(--line);background:#fff}
+.box.green{background:var(--green-bg);border-color:#bfdcc8}
+.box.yellow{background:var(--yellow-bg);border-color:#ecd49b}
+.box.red{background:var(--red-bg);border-color:#ecbcb7}
+.box.blue{background:var(--blue-bg);border-color:#bcd0e6}
+.box.violet{background:var(--violet-bg);border-color:#d3c6e6}
+.label{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.02em;padding:2px 10px;border-radius:6px;margin-bottom:10px}
+.label.ai{background:var(--violet);color:#fff}
+.label.author{background:var(--ink);color:#fff}
+.label.trial{background:var(--green);color:#fff}
+.label.est{background:var(--yellow);color:#fff}
+.label.rx{background:var(--red);color:#fff}
+.label.lock{background:var(--grey);color:#fff}
+figure{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 10px 12px}
+figcaption{font-size:16px;color:var(--soft);padding:8px 10px 0;line-height:1.6}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:15.5px;padding:0 10px 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:14px;border-radius:3px;display:inline-block}
+/* people */
+.people{display:grid;gap:18px;margin:18px 0}
+.grp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.grp b{font-size:20px}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.dot{width:26px;height:26px}
+/* cards */
+.cards{display:grid;gap:14px}
+.card{border-radius:16px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-left:8px solid var(--green)}
+.card.y{border-left-color:var(--yellow)}
+.card.r{border-left-color:var(--red)}
+.card.g{border-left-color:var(--grey);background:#f4f1ec}
+.card .lv{font-size:14px;font-weight:700;color:var(--soft);letter-spacing:.04em}
+.card h3{margin:2px 0 6px}
+.card .en{font-size:15px;color:var(--soft);font-weight:500}
+.card dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:17px;line-height:1.65}
+.card dt{font-weight:700;color:var(--soft);white-space:nowrap}
+.card dd{margin:0}
+.ask{position:relative;background:#fff;border:2px dashed var(--blue);border-radius:14px;padding:16px 18px 16px 52px;margin:14px 0;font-size:19px;font-family:"Noto Serif KR",serif}
+.ask::before{content:"“";position:absolute;left:14px;top:2px;font-size:54px;line-height:1;color:var(--blue);font-family:Georgia,serif}
+.ask .who{display:block;font-family:"Noto Sans KR",sans-serif;font-size:14px;color:var(--blue);font-weight:700;margin-bottom:4px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 50px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+.safety{background:#fff4f2;border:3px solid var(--red);border-radius:18px;padding:22px}
+.safety h2{color:var(--red)}
+footer{padding:36px 0 60px;font-size:16px;color:var(--soft)}
+.src li{margin-bottom:10px;line-height:1.6}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{font-size:15px;text-decoration:none;background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:999px;color:var(--ink)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media print{body{background:#fff;font-size:12pt}.reveal{opacity:1;transform:none}section{break-inside:avoid-page}.toc{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">해외 자료 쉽게 읽기 · 암 예방</span>
+    <h1>매일 먹는 알약 몇 개로<br>암을 막을 수 있을까?</h1>
+    <p style="margin-top:16px;font-size:20px;color:var(--soft)">미국 의사 저스터스 호프(Justus R. Hope)의 새 글 「ROOT10 프로토콜」을 한 층씩 쉽게 풀어 봅니다.</p>
+    <div class="meta">
+      원문: Justus R. Hope, 「The Daily Pills Against Cancer – Featuring the New ROOT10™ Protocol」 (Substack, 2026년 12월 2일)<br>
+      정리: 꿈많은사람2 · 히포크라테스의 친구들 · 2026년 12월 3일
+    </div>
+    <nav class="toc" aria-label="목차">
+      <a href="#s1">이런 궁금증</a><a href="#s2">어떤 글인가</a><a href="#s3">건물 그림</a><a href="#s4">기초 공사</a><a href="#s5">층별 약</a><a href="#s6">저자의 다른 주장</a><a href="#s7">숫자 읽는 법</a><a href="#s8">이렇게 물어보세요</a><a href="#s9">안전선</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="s1" class="reveal">
+  <h2>이런 궁금증, 한 번쯤 해 보셨지요</h2>
+  <div class="quote">"좋다는 걸 하나씩 더 먹으면, 그만큼 더 안전해지는 걸까?"</div>
+  <p>자연스러운 질문입니다. 이번에 소개할 글은 바로 이 질문에 <b>"그렇다, 층을 쌓듯 더할수록 예방 효과가 커진다"</b>고 답하는 글입니다.</p>
+  <p>이 글을 읽을 때 꼭 함께 봐야 할 것이 하나 있습니다. <b>그 "층" 하나하나가 무엇 위에 서 있는가</b>입니다. 오늘은 이 글을 <b>건물</b>에 빗대어 같이 읽어 보겠습니다.</p>
+</section>
+
+<section id="s2" class="reveal">
+  <h2>어떤 글인가요?</h2>
+  <div class="box">
+    <span class="label author">원문 요약</span>
+    <ul style="margin:0;padding-left:22px">
+      <li><b>누가:</b> 미국 의사이자 작가 저스터스 호프(Justus R. Hope). 용도변경 약물에 관한 글을 꾸준히 써 온 분입니다.</li>
+      <li><b>무엇을:</b> 매일(또는 주 몇 회) 먹는 영양제와 처방약을 <b>단계(ROOT3 → ROOT10)</b>로 하나씩 더해 가는 <b>암 예방</b> 프로그램입니다.</li>
+      <li><b>대상:</b> 치료가 아니라 <b>예방</b>이 목적입니다. 바로 앞 단계인 ROOT9는 마릭(Marik) 박사와 함께 만들었다고 저자는 소개합니다.</li>
+      <li><b>새 소식:</b> 이번에 ROOT10을 새로 내놓았고, 이런 약을 처방하는 미국 통합의학 클리닉이 2곳 늘어 <b>모두 19곳</b>이 되었다고 합니다.</li>
+    </ul>
+  </div>
+  <div class="box violet">
+    <span class="label lock">유료 구간</span>
+    <p style="margin:0">이 글의 뒷부분은 유료 구간입니다. <b>ROOT10에 새로 더해진 약이 무엇인지, 그 용량, ROOT10의 효과 그래프, 클리닉 19곳 명단</b>은 유료 구간이라서 알 수 없습니다.</p>
+  </div>
+</section>
+
+<section id="s3" class="reveal">
+  <h2>한눈에 보기 — 층층이 쌓은 건물</h2>
+  <p>저자의 프로그램을 건물로 그려 보면 이렇습니다. 맨 아래 <b>기초</b> 위에 한 층씩 약이 더해지고, 오른쪽 숫자는 <b>저자가 제시한 "암 위험이 줄어드는 정도"</b>입니다.</p>
+  <figure>
+    <div class="legend" aria-hidden="true">
+      <span><i class="sw" style="background:#cfd8cf;border:2px solid #2f7d4f"></i>콘크리트 기초 = 실제 사람 시험</span>
+      <span><i class="sw" style="background:#e3edf7;border:2px dashed #2c5d8f"></i>설계도 층 = AI 계산(영양제)</span>
+      <span><i class="sw" style="background:#f8e1df;border:2px dashed #b23a3a"></i>설계도 층 = AI 계산(처방약)</span>
+      <span><i class="sw" style="background:#e6e2dc;border:2px solid #8a8178"></i>잠긴 층 = 유료 구간</span>
+    </div>
+    <svg viewBox="0 0 360 700" role="img" aria-labelledby="bt bd">
+      <title id="bt">ROOT 프로토콜을 건물 층으로 표현한 그림</title>
+      <desc id="bd">맨 아래 기초는 DO-HEALTH 실제 시험으로 61% 감소. 그 위로 ROOT3부터 ROOT9까지 AI 추정 층이 쌓이며 약 65%에서 90~94%까지 올라간다. 맨 위 ROOT10은 유료 구간이라 알 수 없다.</desc>
+      <defs>
+        <pattern id="conc" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#cfd8cf"/><circle cx="3" cy="3" r="1" fill="#9fb3a3"/><circle cx="8" cy="7" r="1.2" fill="#9fb3a3"/></pattern>
+      </defs>
+      <!-- ground -->
+      <rect x="0" y="652" width="360" height="48" fill="#e9dcc3"/>
+      <line x1="0" y1="652" x2="360" y2="652" stroke="#b9a883" stroke-width="2"/>
+      <!-- ROOT10 locked -->
+      <g>
+        <rect x="24" y="40" width="210" height="62" rx="4" fill="#e6e2dc" stroke="#8a8178" stroke-width="2"/>
+        <text x="129" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#5d554c">ROOT10 🔒</text>
+        <text x="129" y="88" text-anchor="middle" font-size="13" fill="#5d554c">새 약 — 유료 구간</text>
+        <text x="300" y="77" text-anchor="middle" font-size="14" fill="#8a8178" font-weight="700">알 수 없음</text>
+      </g>
+      <!-- Rx floors -->
+      <g font-size="13">
+        <rect x="24" y="102" width="210" height="62" fill="#f8e1df" stroke="#b23a3a" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="129" y="128" text-anchor="middle" font-weight="700" font-size="15" fill="#b23a3a">ROOT9</text>
+        <text x="129" y="150" text-anchor="middle" fill="#2b2622">+ 이버멕틴 (처방약)</text>
+        <text x="300" y="139" text-anchor="middle" font-size="16" font-weight="700" fill="#a86f00">90~94%</text>
+
+        <rect x="24" y="164" width="210" height="62" fill="#f8e1df" stroke="#b23a3a" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="129" y="190" text-anchor="middle" font-weight="700" font-size="15" fill="#b23a3a">ROOT8</text>
+        <text x="129" y="212" text-anchor="middle" fill="#2b2622">+ 메벤다졸 (처방약)</text>
+        <text x="300" y="201" text-anchor="middle" font-size="16" font-weight="700" fill="#a86f00">87~91%</text>
+
+        <rect x="24" y="226" width="210" height="62" fill="#f8e1df" stroke="#b23a3a" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="129" y="252" text-anchor="middle" font-weight="700" font-size="15" fill="#b23a3a">ROOT7</text>
+        <text x="129" y="274" text-anchor="middle" fill="#2b2622">+ 셀레콕시브 (처방약)</text>
+        <text x="300" y="263" text-anchor="middle" font-size="16" font-weight="700" fill="#a86f00">약 85%</text>
+      </g>
+      <!-- supplement floors -->
+      <g font-size="13">
+        <rect x="24" y="288" width="210" height="62" fill="#e3edf7" stroke="#2c5d8f" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="129" y="314" text-anchor="middle" font-weight="700" font-size="15" fill="#2c5d8f">ROOT6</text>
+        <text x="129" y="336" text-anchor="middle" fill="#2b2622">+ 설포라판</text>
+        <text x="300" y="325" text-anchor="middle" font-size="16" font-weight="700" fill="#a86f00">80~84%</text>
+
+        <rect x="24" y="350" width="210" height="62" fill="#e3edf7" stroke="#2c5d8f" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="129" y="376" text-anchor="middle" font-weight="700" font-size="15" fill="#2c5d8f">ROOT5</text>
+        <text x="129" y="398" text-anchor="middle" fill="#2b2622">+ 베르베린</text>
+        <text x="300" y="387" text-anchor="middle" font-size="16" font-weight="700" fill="#a86f00">75~79%</text>
+
+        <rect x="24" y="412" width="210" height="62" fill="#e3edf7" stroke="#2c5d8f" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="129" y="438" text-anchor="middle" font-weight="700" font-size="15" fill="#2c5d8f">ROOT4</text>
+        <text x="129" y="460" text-anchor="middle" fill="#2b2622">+ 오메가-3</text>
+        <text x="300" y="449" text-anchor="middle" font-size="16" font-weight="700" fill="#a86f00">70~75%</text>
+
+        <rect x="24" y="474" width="210" height="72" fill="#e3edf7" stroke="#2c5d8f" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="129" y="500" text-anchor="middle" font-weight="700" font-size="15" fill="#2c5d8f">ROOT3</text>
+        <text x="129" y="520" text-anchor="middle" fill="#2b2622">녹차추출물·강황·비타민D</text>
+        <text x="129" y="538" text-anchor="middle" fill="#2b2622">+ 근력운동</text>
+        <text x="300" y="514" text-anchor="middle" font-size="16" font-weight="700" fill="#a86f00">약 65%</text>
+      </g>
+      <!-- foundation -->
+      <rect x="14" y="546" width="230" height="106" fill="url(#conc)" stroke="#2f7d4f" stroke-width="3"/>
+      <text x="129" y="578" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5a37">기초: DO-HEALTH 시험</text>
+      <text x="129" y="600" text-anchor="middle" font-size="13" fill="#1f5a37">비타민D + 오메가-3 + 근력운동</text>
+      <text x="129" y="620" text-anchor="middle" font-size="13" fill="#1f5a37">70세 이상 2,157명 · 3년</text>
+      <text x="300" y="594" text-anchor="middle" font-size="18" font-weight="900" fill="#2f7d4f">61%</text>
+      <text x="300" y="614" text-anchor="middle" font-size="12" fill="#2f7d4f">실제 시험</text>
+      <!-- arrow -->
+      <line x1="300" y1="530" x2="300" y2="62" stroke="#a86f00" stroke-width="1.5" stroke-dasharray="3 4" opacity=".5"/>
+    </svg>
+    <figcaption>오른쪽 숫자 중 <b style="color:#2f7d4f">초록색 61%</b>만 실제 사람을 대상으로 한 시험에서 나온 숫자입니다. <b style="color:#a86f00">주황색 숫자</b>는 저자가 <b>AI 모델로 계산한 추정치</b>라고 직접 밝힌 것입니다. (범위는 저자의 표현 "60%대 중반", "80%대 초중반" 등을 숫자로 옮긴 대략값입니다.)</figcaption>
+  </figure>
+  <div class="box green">
+    <p style="margin:0"><b>이 그림의 요점 한 줄:</b> 콘크리트로 다져진 것은 <b>기초</b>뿐이고, 그 위의 층들은 아직 <b>설계도</b>입니다. 설계도가 틀렸다는 뜻은 아닙니다. 아직 지어서 확인해 보지 않았다는 뜻입니다.</p>
+  </div>
+</section>
+
+<section id="s4" class="reveal">
+  <h2>기초 공사 — DO-HEALTH 시험 이야기</h2>
+  <p>저자가 가장 중요하게 내세우는 근거는 유럽 5개 나라에서 한 <b>DO-HEALTH</b>라는 시험입니다. 건강한 70세 이상 어르신 2,157명이 3년 동안 참여했습니다.</p>
+  <div class="box">
+    <p style="margin:0 0 8px"><b>시험한 세 가지</b></p>
+    <ul style="margin:0;padding-left:22px">
+      <li>비타민 D<sub>3</sub> (Vitamin D3) 하루 2,000 IU</li>
+      <li>오메가-3 (Omega-3) 하루 1g</li>
+      <li>집에서 하는 간단한 근력운동: 30분씩 주 3회 (의자에서 앉았다 일어서기, 고무밴드, 계단 오르기 등)</li>
+    </ul>
+  </div>
+  <p>세 가지를 <b>모두</b> 한 그룹과 <b>하나도 안 한</b> 그룹(가짜약 + 일반 체조)을 비교했더니, 3년 동안 암에 걸린 사람 수가 이렇게 달랐습니다.</p>
+  <div class="people" aria-label="DO-HEALTH 결과: 아무것도 안 한 그룹 12명, 세 가지 모두 한 그룹 4명">
+    <div class="grp">
+      <b>하나도 안 한 그룹</b> <span class="small">— 암 진단 12명</span>
+      <div class="dots" id="dotsA"></div>
+    </div>
+    <div class="grp" style="border-color:#bfdcc8">
+      <b style="color:var(--green)">세 가지 모두 한 그룹</b> <span class="small">— 암 진단 4명</span>
+      <div class="dots" id="dotsB"></div>
+    </div>
+  </div>
+  <p>논문은 이 차이를 <b>"암 위험 61% 감소"</b>로 계산했고, 저자는 이것을 세 가지가 서로 힘을 보태는 <b>"시너지"</b>의 증거로 봅니다.</p>
+  <div class="box yellow">
+    <span class="label ai">AI 클로드 주석</span>
+    <p>원논문을 직접 확인해 보니, 함께 알아 두면 좋은 사실이 몇 가지 있습니다.</p>
+    <ul style="margin:0;padding-left:22px">
+      <li><b>하나씩만</b> 했을 때는 암이 조금 줄어드는 쪽이었지만, 우연일 가능성을 배제할 수 있을 만큼 뚜렷하지는 않았습니다.</li>
+      <li>"61%"는 <b>12명 대 4명</b>이라는 작은 숫자에서 나왔습니다. 사람 수가 적으면 숫자가 크게 출렁일 수 있습니다.</li>
+      <li>참여자는 대부분 <b>건강하고 활동적인 70세 이상 유럽인</b>이었습니다. 논문 제목도 "줄일 <b>수도 있다</b>(May Reduce)"라고 조심스럽게 썼습니다.</li>
+    </ul>
+    <p style="margin:12px 0 0">그래도 이것은 <b>실제 사람을 무작위로 나눠 비교한 시험</b>이라는 점에서, 이 건물에서 가장 단단한 부분입니다.</p>
+  </div>
+</section>
+
+<section id="s5" class="reveal">
+  <h2>층별로 무엇이 더해지나요?</h2>
+  <p>아래 용량은 <b>저자가 글에 적은 기록</b>을 그대로 옮긴 것입니다. 복용 안내가 아닙니다. 색깔은 신호등처럼 보시면 됩니다.</p>
+  <div class="legend" style="padding:0 0 14px">
+    <span><i class="sw" style="background:var(--green)"></i>초록: 비교적 순한 영양제·운동</span>
+    <span><i class="sw" style="background:var(--yellow)"></i>노랑: 영양제지만 약과 부딪힐 수 있음</span>
+    <span><i class="sw" style="background:var(--red)"></i>빨강: 처방약 — 의사 감독 필수</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="lv">ROOT3 · 기본 세트</div>
+      <h3>녹차 추출물 <span class="en">EGCG</span></h3>
+      <dl><dt>저자 기록</dt><dd>용량은 따로 적지 않음</dd><dt>저자의 안전 메모</dt><dd>하루 800mg 이하에서 안전. 그 이상이면 속 불편, <b>간 손상 위험</b></dd></dl>
+    </div>
+    <div class="card">
+      <div class="lv">ROOT3 · 기본 세트</div>
+      <h3>강황 성분 커큐민 <span class="en">Curcumin</span></h3>
+      <dl><dt>저자 기록</dt><dd>용량은 따로 적지 않음</dd><dt>저자의 안전 메모</dt><dd>하루 2g까지 대체로 잘 견딤. 장용 코팅 제품은 메스꺼움을 줄여 줌</dd></dl>
+    </div>
+    <div class="card">
+      <div class="lv">ROOT3 · 기본 세트</div>
+      <h3>비타민 D <span class="en">Vitamin D</span></h3>
+      <dl><dt>저자 기록</dt><dd>(DO-HEALTH에서는 하루 2,000 IU)</dd><dt>저자의 안전 메모</dt><dd>하루 4,000 IU 이하. 혈중 농도를 재서 <b>고칼슘혈증</b>을 살필 것</dd></dl>
+    </div>
+    <div class="card">
+      <div class="lv">ROOT3 · 기본 세트</div>
+      <h3>집에서 하는 근력운동 <span class="en">SHEP</span></h3>
+      <dl><dt>저자 기록</dt><dd>30분씩 주 3회</dd><dt>내용</dt><dd>의자에서 앉았다 일어서기, 고무밴드, 계단 오르기</dd></dl>
+    </div>
+    <div class="card y">
+      <div class="lv">ROOT4</div>
+      <h3>오메가-3 <span class="en">Omega-3</span></h3>
+      <dl><dt>저자 기록</dt><dd>(DO-HEALTH에서는 하루 1g)</dd><dt>저자의 안전 메모</dt><dd>하루 3g이 넘으면 <b>출혈 위험</b>. 혈액을 묽게 하는 약(항응고제)과 함께 먹지 말 것</dd></dl>
+      <p class="small" style="margin:10px 0 0">저자가 적은 ROOT4 전체의 흔한 불편: 속 불편 15%, 두통 5%, 피로 3%</p>
+    </div>
+    <div class="card y">
+      <div class="lv">ROOT5</div>
+      <h3>베르베린 <span class="en">Berberine</span></h3>
+      <dl><dt>저자 기록</dt><dd>용량은 공개 구간에 없음</dd><dt>저자의 안전 메모</dt><dd>20~30%에서 속 불편. 간에서 약을 분해하는 효소(CYP3A4)를 막아 <b>고지혈증약·항우울제와 부딪힐 수 있음</b>. 하루 1g 넘으면 비타민 B12 부족. 임신 중 피할 것</dd></dl>
+    </div>
+    <div class="card">
+      <div class="lv">ROOT6</div>
+      <h3>브로콜리 새싹 성분 설포라판 <span class="en">Sulforaphane</span></h3>
+      <dl><dt>저자 기록</dt><dd>용량은 공개 구간에 없음</dd><dt>저자의 안전 메모</dt><dd>따로 적지 않음</dd></dl>
+    </div>
+    <div class="card r">
+      <div class="lv">ROOT7 · 처방약</div>
+      <h3>셀레콕시브 <span class="en">Celecoxib</span></h3>
+      <dl><dt>저자 기록</dt><dd>100mg, 주 3회</dd><dt>저자의 안전 메모</dt><dd>소염진통제 계열. <b>심장·혈관 위험</b>이 있어 사람마다 위험도를 따지고 <b>의사가 관리해야 함</b></dd></dl>
+    </div>
+    <div class="card r">
+      <div class="lv">ROOT8 · 처방약</div>
+      <h3>메벤다졸 <span class="en">Mebendazole</span></h3>
+      <dl><dt>저자 기록</dt><dd>200mg, 주 2회</dd><dt>저자의 안전 메모</dt><dd>간 수치가 약간 오를 수 있음. 띄엄띄엄 먹으면 정상으로 돌아올 여유가 생김</dd></dl>
+      <p class="small" style="margin:10px 0 0">저자는 메벤다졸의 임상시험 근거가 부족하다는 점을 인정하면서, 연구비만 있다면 효과가 입증될 것이라는 개인 의견을 덧붙였습니다.</p>
+    </div>
+    <div class="card r">
+      <div class="lv">ROOT9 · 처방약</div>
+      <h3>이버멕틴 <span class="en">Ivermectin</span></h3>
+      <dl><dt>저자 기록</dt><dd>12mg, 주 3회</dd><dt>저자의 안전 메모</dt><dd>위험이 높은 일부 사람을 위한 단계. <b>혼자 복용하지 말 것</b>, 의사 감독과 혈액검사 필요</dd></dl>
+    </div>
+    <div class="card g">
+      <div class="lv">ROOT10 · 새 단계</div>
+      <h3>새로 추가된 약 🔒</h3>
+      <dl><dt>저자 기록</dt><dd>유료 구간이라서 알 수 없음</dd><dt>저자의 설명</dt><dd>스파이크 단백질과 관련된 암 위험에 대비하는 중요한 추가라고 소개</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section id="s6" class="reveal">
+  <h2>저자가 함께 말하는 것들</h2>
+  <div class="box">
+    <span class="label author">원문 주장 · 스파이크 단백질</span>
+    <p>저자는 감염, 백신(mRNA), 주변 사람에게서 옮는 것(쉐딩) 등으로 <b>스파이크 단백질에 노출되면 암 위험이 높아진다</b>고 주장합니다. 근거로 이른바 "터보 암(Turbo Cancer)"을 다룬 PubMed 논문과 "점점 늘어나는 연구들"을 들고, 거의 모든 사람이 노출되었으니 대비가 필요하다고 봅니다. ROOT10의 새 약도 이 위험을 겨냥한 것이라고 설명합니다.</p>
+    <p style="margin:0" class="small">AI 클로드 주석: 이 연결은 현재 의학계에서 인과관계가 확립되었다고 보지 않는, 논쟁 중인 주장입니다.</p>
+  </div>
+  <div class="box">
+    <span class="label author">원문 주장 · 근거가 부족한 약에 대해</span>
+    <p style="margin:0">저자는 메벤다졸 같은 약에 대해 <b>"임상 근거가 부족한 것은 효과가 없다는 증거와 전혀 다르다"</b>는 취지로 말합니다. 아직 시험이 안 됐을 뿐 효과가 없다고 판명된 것은 아니라는 입장입니다.</p>
+  </div>
+  <div class="box violet">
+    <span class="label lock">유료 구간</span>
+    <p style="margin:0">처방해 주는 미국 클리닉 19곳의 명단은 유료 구간이라서 알 수 없습니다.</p>
+  </div>
+</section>
+
+<section id="s7" class="reveal">
+  <h2>숫자, 이렇게 읽어 보세요</h2>
+  <div class="box yellow">
+    <span class="label ai">AI 클로드 주석</span>
+    <ol class="steps">
+      <li><b>숫자의 출신을 먼저 보세요.</b> 61%는 사람에게 실제로 해 본 시험에서, 65~94%는 AI 계산에서 나왔습니다. 저자도 "모델 기반 추정"이라고 적었습니다.</li>
+      <li><b>층을 더하면 무조건 효과가 쌓인다는 것은 '가정'입니다.</b> 실제로 10가지를 함께 먹고 비교한 시험은 아직 없습니다.</li>
+      <li><b>층이 올라갈수록 처방약이 들어옵니다.</b> 효과뿐 아니라 부작용과 약끼리 부딪히는 문제도 함께 커질 수 있습니다.</li>
+      <li><b>설계도는 출발점입니다.</b> "가능성"으로 열어 두되, 내 몸에 적용할지는 근거와 내 상황을 함께 놓고 주치의와 정할 일입니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="s8" class="reveal">
+  <h2>이렇게 물어보세요</h2>
+  <p>병원에 가실 때, 또는 AI에게 물어볼 때 아래 문장을 그대로 쓰셔도 됩니다.</p>
+  <div class="ask"><span class="who">주치의께</span>지금 제 비타민 D 혈중 농도를 재 볼 수 있을까요? 보충이 필요한 수준인지 알고 싶어요.</div>
+  <div class="ask"><span class="who">주치의께</span>제가 먹는 약 중에 오메가-3나 커큐민과 같이 먹으면 출혈 위험이 커지는 약이 있나요?</div>
+  <div class="ask"><span class="who">주치의·약사께</span>베르베린이 제가 먹는 고지혈증약이나 다른 약의 분해를 방해할 수 있다고 들었는데, 제 경우는 어떤가요?</div>
+  <div class="ask"><span class="who">주치의께</span>제 심장·혈관 상태로 셀레콕시브 같은 소염진통제를 오래 먹어도 괜찮은 편인가요?</div>
+  <div class="ask"><span class="who">AI에게</span>DO-HEALTH 시험(Front Aging 2022)에서 비타민 D·오메가-3·운동을 함께 했을 때 결과를 원논문 숫자 그대로, 출처와 함께 알려 줘. 그리고 그 결과의 한계도 같이 알려 줘.</div>
+  <div class="box green" style="margin-top:22px">
+    <span class="label trial">이것부터 시도해 보세요!</span>
+    <p style="margin:0">가장 부담 없는 첫걸음은 <b>다음 진료 때 위 질문 중 하나를 수첩에 적어 가는 것</b>입니다. 근력운동처럼 시험 근거가 있는 생활 습관도 내 체력에 맞는지 먼저 여쭤보고 시작하시면 좋습니다.</p>
+  </div>
+</section>
+
+<section id="s9" class="reveal">
+  <div class="safety">
+    <h2>꼭 기억해 주세요 — 안전선</h2>
+    <ul style="margin:0;padding-left:22px">
+      <li>이 글은 해외 자료를 <b>소개</b>하는 글이지, 복용을 권하는 글이 아닙니다. 여기 나온 약과 용량은 모두 <b>예시이자 저자의 기록</b>입니다.</li>
+      <li>셀레콕시브·메벤다졸·이버멕틴은 <b>처방약</b>입니다. 저자도 의사 감독을 전제로 합니다.</li>
+      <li>먹을지, 함께 먹을지, 끊을지에 대한 <b>최종 결정은 반드시 주치의</b>와 함께 하세요.</li>
+      <li>AI는 결정을 대신해 주는 도구가 아니라, <b>더 좋은 질문</b>을 준비하게 돕는 도구입니다.</li>
+    </ul>
+  </div>
+  <p style="margin-top:26px;font-family:'Noto Serif KR',serif;font-size:21px;text-align:center">원리를 알고, 가능성을 이해하고,<br>근거 위에서 한 걸음씩.</p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <h3 style="font-size:18px;color:var(--ink)">출처</h3>
+  <ul class="src">
+    <li>Justus R. Hope. <a href="https://justusrhope.substack.com/p/the-daily-pills-against-cancer-featuring" target="_blank" rel="noopener">The Daily Pills Against Cancer – Featuring the New ROOT10™ Protocol. And the Clinics that Prescribe Them</a>. Substack 「Repurposed Drugs: Powers &amp; Possibilities」, 2026-12-02. (일부 유료 구간)</li>
+    <li>Bischoff-Ferrari HA 외. <a href="https://pubmed.ncbi.nlm.nih.gov/35821820/" target="_blank" rel="noopener">Combined Vitamin D, Omega-3 Fatty Acids, and a Simple Home Exercise Program May Reduce Cancer Risk Among Active Adults Aged 70 and Older: A Randomized Clinical Trial</a>. Frontiers in Aging, 2022. (DO-HEALTH 시험)</li>
+  </ul>
+  <p>정리 · 꿈많은사람2 (히포크라테스의 친구들) · 2026-12-03</p>
+</footer>
+
+<script>
+(function(){
+  function person(color){
+    return '<svg class="dot" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5" fill="'+color+'"/><path d="M3.5 23c0-5 3.8-8.5 8.5-8.5s8.5 3.5 8.5 8.5z" fill="'+color+'"/></svg>';
+  }
+  var a=document.getElementById('dotsA'),b=document.getElementById('dotsB'),i,s='';
+  for(i=0;i<12;i++)s+=person('#b23a3a');a.innerHTML=s;s='';
+  for(i=0;i<4;i++)s+=person('#2f7d4f');b.innerHTML=s;
+  var els=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,9 @@
 파일명 규칙: YYYY-MM-DD_author_topic.html
   예) 2026-12-02_marik_endometrial-cancer.html
 새 저자가 생기면 아래 AUTHORS에 한 줄만 추가하세요 (없으면 파일명의 slug가 그대로 표시됩니다).
+각 HTML의 <head>에 아래 두 줄이 있으면 목차에 한 줄 요약과 키워드 태그가 표시됩니다:
+  <meta name="description" content="한 줄 요약">
+  <meta name="keywords" content="키워드1, 키워드2, 키워드3">
 
 실행: python build_index.py
 """
@@ -15,15 +18,21 @@ AUTHORS = {
     "marik": "Dr. Paul Marik",
     "ben-fen": "Ben Fen",
     "mclelland": "Jane McLelland",
+    "hope": "Justus R. Hope",
 }
 
 ROOT = Path(__file__).parent
 NAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})_([a-z0-9-]+)_([a-z0-9-]+)\.html$")
 
 
-def title_of(path: Path) -> str:
-    m = re.search(r"<title>(.*?)</title>", path.read_text(encoding="utf-8"), re.S)
-    return html.unescape(m.group(1).strip()) if m else path.stem
+def read_meta(path: Path) -> dict:
+    t = path.read_text(encoding="utf-8")
+    m = re.search(r"<title>(.*?)</title>", t, re.S)
+    out = {"title": html.unescape(m.group(1).strip()) if m else path.stem}
+    for key in ("description", "keywords"):
+        m = re.search(rf'<meta name="{key}" content="([^"]*)"', t)
+        out[key] = html.unescape(m.group(1)).strip() if m else ""
+    return out
 
 
 def main() -> None:
@@ -34,7 +43,7 @@ def main() -> None:
             skipped.append(p.name)
             continue
         date, author, _ = m.groups()
-        items.append({"date": date, "author": author, "title": title_of(p), "href": f"briefings/{p.name}"})
+        items.append({"date": date, "author": author, "href": f"briefings/{p.name}", **read_meta(p)})
 
     items.sort(key=lambda x: x["date"], reverse=True)
     by_author = defaultdict(list)
@@ -43,8 +52,12 @@ def main() -> None:
 
     def li(it, show_author=True):
         who = f' <span class="who">{html.escape(AUTHORS.get(it["author"], it["author"]))}</span>' if show_author else ""
+        desc = f'<p class="desc">{html.escape(it["description"])}</p>' if it["description"] else ""
+        tags = "".join(f'<span class="tag">{html.escape(k.strip())}</span>'
+                       for k in it["keywords"].split(",") if k.strip())
+        tags = f'<div class="tags">{tags}</div>' if tags else ""
         return (f'<li><time>{it["date"]}</time> <a href="{it["href"]}">'
-                f'{html.escape(it["title"])}</a>{who}</li>')
+                f'{html.escape(it["title"])}</a>{who}{desc}{tags}</li>')
 
     latest = "\n".join(li(it) for it in items)
     authors = "\n".join(
@@ -64,6 +77,8 @@ ul{{list-style:none;padding:0}} li{{padding:8px 0;border-bottom:1px solid #eef0f
 time{{font-variant-numeric:tabular-nums;color:#7b8794;margin-right:8px}}
 a{{color:#1d4ed8;text-decoration:none}} a:hover{{text-decoration:underline}}
 .who{{color:#7b8794;font-size:.9em;margin-left:6px}} small{{color:#7b8794;font-weight:normal}}
+.desc{{margin:4px 0 0;color:#3e4c59;font-size:.95em}}
+.tags{{margin-top:6px}} .tag{{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:10px;padding:1px 9px;margin:0 4px 4px 0;font-size:.8em}}
 .note{{background:#fff8e6;border-left:4px solid #f0b429;padding:10px 14px;font-size:.92em}}
 </style></head><body>
 <h1>회원 브리핑</h1>
