@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="구토 방지제 아프레피탄트와 항진균제 이트라코나졸을 표준 항암화학요법에 매일 함께 쓰는 조합(PCAIR)을 제안한 Kast의 리뷰(Oncoscience 2026)를 원문 기준으로 정리한 회원 브리핑. 근거 수준은 가설 단계." />
+    <meta name="keywords" content="PCAIR, 아프레피탄트, 이트라코나졸, 약물 재창출, 용도 변경 약물, NK-1, Hedgehog, Kast, CUSP9, Oncoscience" />
+    <link rel="icon" href="data:," />
+    <title>PCAIR 브리핑 — 아프레피탄트 + 이트라코나졸 병용 제안</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #ffffff;
+        --ink: #1c2430;
+        --ink-soft: #45536a;
+        --ink-faint: #6b7a90;
+        --line: #e3e8ef;
+        --panel: #f6f8fa;
+        --panel-blue: #eef4fb;
+        --accent: #1663b8;
+        --accent-dark: #0e4c8f;
+        --teal: #0d7a6f;
+        --amber-bg: #fdf3e0;
+        --amber-ink: #8a5a00;
+        --amber-line: #ecd9ac;
+        --red-bg: #fdeeee;
+        --red-ink: #9c2b2b;
+        --red-line: #f2c4c4;
+        --violet-bg: #f1eefc;
+        --violet-ink: #4b3a9e;
+        --violet-line: #d5cdf5;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+        font-size: 17px;
+        line-height: 1.75;
+        word-break: keep-all;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- header ---------- */
+      header { padding: 28px 0 8px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .badge {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 13px; font-weight: 700; line-height: 1;
+        padding: 8px 12px; border-radius: 999px; border: 1px solid;
+      }
+      .badge-hypo { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-line); }
+      .badge-topic { background: var(--panel); color: var(--ink-soft); border-color: var(--line); }
+      h1 {
+        font-family: "Noto Serif KR", "Noto Sans KR", serif;
+        font-size: 30px; line-height: 1.35; font-weight: 900;
+        margin: 0 0 10px; letter-spacing: -0.01em;
+      }
+      .en-title { font-size: 15px; color: var(--ink-faint); line-height: 1.55; margin: 0 0 18px; }
+      .cite {
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        padding: 14px 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7;
+      }
+      .cite b { color: var(--ink); }
+      .cite a { color: var(--accent); }
+      .orig-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin-top: 16px; min-height: 48px; padding: 10px 20px;
+        background: var(--accent); color: #fff; text-decoration: none;
+        font-weight: 700; font-size: 16px; border-radius: 10px;
+      }
+      .orig-btn:active { background: var(--accent-dark); }
+
+      /* ---------- summary ---------- */
+      .summary {
+        background: var(--panel-blue); border-radius: var(--radius);
+        padding: 20px 22px; margin: 26px 0 8px;
+      }
+      .summary h2 { font-size: 15px; margin: 0 0 8px; color: var(--accent-dark); letter-spacing: 0.02em; }
+      .summary p { margin: 0; font-size: 17.5px; font-weight: 500; line-height: 1.7; }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 44px; }
+      h2.sec {
+        font-size: 22px; font-weight: 900; line-height: 1.4;
+        margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink);
+      }
+      .sec-sub { color: var(--ink-soft); font-size: 15.5px; margin: 10px 0 18px; }
+      p { margin: 0 0 14px; }
+      ul.tight { margin: 0 0 14px; padding-left: 20px; }
+      ul.tight li { margin-bottom: 8px; }
+      .small { font-size: 14.5px; color: var(--ink-soft); }
+
+      /* drug cards */
+      .drug-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 6px; }
+      .drug {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 18px 8px; background: #fff;
+      }
+      .drug .kind { font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+      .drug h3 { font-size: 20px; margin: 0 0 2px; font-weight: 900; }
+      .drug .en { font-size: 13.5px; color: var(--ink-faint); margin-bottom: 10px; }
+      .drug p { font-size: 15.5px; line-height: 1.65; }
+      .drug .row { display: flex; gap: 8px; font-size: 14.5px; margin-bottom: 10px; line-height: 1.55; }
+      .drug .row .tag {
+        flex: 0 0 auto; font-weight: 700; font-size: 12.5px; color: var(--ink-soft);
+        background: var(--panel); border-radius: 6px; padding: 2px 8px; height: fit-content; margin-top: 2px;
+      }
+
+      /* loop diagram */
+      .diagram {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        background: var(--panel); padding: 18px 14px 10px; margin: 18px 0;
+      }
+      .diagram svg { display: block; width: 100%; height: auto; }
+      .diagram figcaption { font-size: 14px; color: var(--ink-soft); text-align: center; padding: 8px 6px 6px; line-height: 1.6; }
+
+      /* evidence bars */
+      .evbar-wrap { margin: 16px 0 6px; }
+      .evbar-label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+      .evbar-label span:last-child { color: var(--ink-faint); font-weight: 500; }
+      .evbar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+      .evbar .pre { background: #b9c9dd; }
+      .evbar .clin { background: var(--accent); }
+      .evbar-legend { display: flex; gap: 18px; font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; flex-wrap: wrap; }
+      .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
+      /* stat figures */
+      .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+      .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      .stat .cancer { font-size: 13.5px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+      .stat .big { font-size: 21px; font-weight: 900; line-height: 1.45; }
+      .stat .note { font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin-top: 4px; }
+
+      .case-list { list-style: none; margin: 0 0 8px; padding: 0; }
+      .case-list li {
+        border-left: 3px solid var(--line); padding: 2px 0 2px 14px; margin-bottom: 14px;
+      }
+      .case-list .who { font-weight: 700; }
+      .case-list p { margin: 0; font-size: 16px; }
+
+      details.more {
+        border: 1px solid var(--line); border-radius: var(--radius); margin: 14px 0;
+        background: #fff;
+      }
+      details.more summary {
+        cursor: pointer; font-weight: 700; padding: 12px 18px; min-height: 48px;
+        display: flex; align-items: center; list-style: none; font-size: 16px;
+      }
+      details.more summary::-webkit-details-marker { display: none; }
+      details.more summary::after { content: "▾"; margin-left: auto; color: var(--ink-faint); }
+      details.more[open ] summary::after { content: "▴"; }
+      details.more .body { padding: 0 18px 14px; font-size: 15.5px; color: var(--ink-soft); }
+      details.more .body p { margin-bottom: 10px; }
+
+      /* callouts */
+      .callout { border-radius: var(--radius); padding: 18px 20px 8px; margin: 20px 0; border: 1px solid; }
+      .callout h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .callout p, .callout li { font-size: 15.5px; line-height: 1.7; }
+      .callout ul { margin: 0 0 12px; padding-left: 20px; }
+      .callout li { margin-bottom: 6px; }
+      .warn { background: var(--red-bg); border-color: var(--red-line); }
+      .warn h3 { color: var(--red-ink); }
+      .ai { background: var(--violet-bg); border-color: var(--violet-line); }
+      .ai h3 { color: var(--violet-ink); }
+      .ai .ai-tag {
+        font-size: 12px; background: var(--violet-ink); color: #fff;
+        border-radius: 6px; padding: 3px 8px; font-weight: 700;
+      }
+      .honest { background: var(--amber-bg); border-color: var(--amber-line); }
+      .honest h3 { color: var(--amber-ink); }
+
+      /* timeline */
+      .timeline { list-style: none; margin: 18px 0 0; padding: 0; position: relative; }
+      .timeline::before {
+        content: ""; position: absolute; left: 55px; top: 8px; bottom: 8px;
+        width: 2px; background: var(--line);
+      }
+      .timeline li { display: flex; gap: 18px; margin-bottom: 20px; position: relative; }
+      .timeline .yr {
+        flex: 0 0 44px; font-weight: 900; font-size: 16px; color: var(--accent-dark);
+        text-align: right; padding-top: 1px;
+      }
+      .timeline .pt {
+        flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%;
+        background: #fff; border: 3px solid var(--accent); margin-top: 7px; z-index: 1;
+      }
+      .timeline .what { font-size: 15.5px; line-height: 1.65; }
+      .timeline .what b { font-size: 16.5px; }
+
+      footer {
+        margin-top: 52px; border-top: 1px solid var(--line); padding-top: 20px;
+        font-size: 14px; color: var(--ink-faint); line-height: 1.8;
+      }
+      footer a { color: var(--accent); }
+      .verdict {
+        display: flex; gap: 12px; align-items: flex-start;
+        background: var(--panel); border-radius: var(--radius); padding: 16px 18px; margin-top: 18px;
+      }
+      .verdict .n { font-size: 26px; font-weight: 900; color: var(--accent-dark); line-height: 1.2; }
+      .verdict p { margin: 0; font-size: 15.5px; }
+
+      @media (max-width: 560px) {
+        body { font-size: 16px; }
+        h1 { font-size: 25px; }
+        .drug-grid, .stats { grid-template-columns: 1fr; }
+        .timeline::before { left: 51px; }
+        .summary p { font-size: 16.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <div class="badges">
+          <span class="badge badge-hypo">● 근거 수준: 가설 단계</span>
+          <span class="badge badge-topic">주제: 용도 변경 약물</span>
+          <span class="badge badge-topic">문헌 정리 · 제안 논문</span>
+        </div>
+        <h1>항암제에 익숙한 약 두 가지를 매일 더하자 — PCAIR 제안</h1>
+        <p class="en-title">PCAIR: Continuous daily aprepitant and itraconazole as adjuvant to current cancer chemotherapies</p>
+        <div class="cite">
+          <b>저자</b> Richard E. Kast (단독 저자) · <b>저널</b> Oncoscience 2026;13 · <b>게재</b> 2026년 11월 17일<br />
+          <b>DOI</b> 10.18632/oncoscience.684 · <b>원문</b> <a href="https://www.oncoscience.us/article/684/text">oncoscience.us/article/684/text</a>
+        </div>
+        <a class="orig-btn" href="https://www.oncoscience.us/article/684/text">원문 전체 읽기 →</a>
+      </header>
+
+      <div class="summary">
+        <h2>한 줄 요약</h2>
+        <p>구토 방지제 <b>아프레피탄트</b>와 항진균제 <b>이트라코나졸</b>을 표준 항암화학요법에 <b>매일 함께</b> 쓰는 조합(PCAIR)을 제안한 문헌 정리 논문입니다. 새 실험이나 새 환자 데이터는 없고, 기존 연구들을 엮어 "파일럿 연구를 해볼 만하다"는 결론까지가 이 논문의 범위입니다.</p>
+      </div>
+
+      <section>
+        <h2 class="sec">1. 두 약은 원래 어떤 약인가</h2>
+        <p class="sec-sub">둘 다 의사들이 원래 용도로 오래 써온, 잘 알려진 약입니다. 저자는 PubMed에서 암 재창출로 연구된 흔한 약 약 90개 중에서 근거의 강도, 효과가 보고된 암의 범위, 익숙함, 낮은 위험성을 기준으로 이 둘을 골랐습니다.</p>
+        <div class="drug-grid">
+          <div class="drug">
+            <div class="kind">구토 방지제</div>
+            <h3>아프레피탄트</h3>
+            <div class="en">Aprepitant</div>
+            <div class="row"><span class="tag">원래 용도</span><span>항암치료 때 생기는 구토를 막는 약. NK-1 수용체를 차단합니다.</span></div>
+            <div class="row"><span class="tag">암과의 연결</span><span>NK-1 신호는 암세포의 성장·생존·이동에도 관여합니다. 이 신호를 막으면 암에도 작용할 수 있다는 구상입니다.</span></div>
+          </div>
+          <div class="drug">
+            <div class="kind">항진균제</div>
+            <h3>이트라코나졸</h3>
+            <div class="en">Itraconazole</div>
+            <div class="row"><span class="tag">원래 용도</span><span>곰팡이(진균) 감염을 치료하는 약입니다.</span></div>
+            <div class="row"><span class="tag">암과의 연결</span><span>암세포 생존에 쓰이는 Hedgehog 신호를 방해하고, 약물 내성에도 영향을 준다고 보고돼 왔습니다.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">2. 왜 하필 둘을 함께 쓰나</h2>
+        <p class="sec-sub">핵심 논리는 두 신호가 서로를 키우는 <b>되먹임 고리</b>를 이룬다는 것입니다. 하나만 막으면 다른 쪽이 살아남을 수 있으니, 둘을 동시에 막아 고리를 끊자는 것입니다.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 680 300" role="img" aria-label="NK-1 신호와 Hedgehog 신호의 되먹임 고리 그림. NK-1 신호가 Gli, PTCH, SHH 전사를 올려 Hedgehog 신호를 키우고, SHH가 다시 NK-1 발현을 올린다. 아프레피탄트가 NK-1을, 이트라코나졸이 Hedgehog를 막는다.">
+            <!-- loop arrows -->
+            <path d="M 250 78 C 300 40, 380 40, 428 74" fill="none" stroke="#1663b8" stroke-width="3" marker-end="url(#arr)"/>
+            <path d="M 430 168 C 380 206, 300 206, 252 172" fill="none" stroke="#0d7a6f" stroke-width="3" marker-end="url(#arr2)"/>
+            <defs>
+              <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1663b8"/></marker>
+              <marker id="arr2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0d7a6f"/></marker>
+            </defs>
+            <!-- nodes -->
+            <rect x="90" y="82" width="165" height="82" rx="14" fill="#eef4fb" stroke="#1663b8" stroke-width="2"/>
+            <text x="172" y="116" text-anchor="middle" font-size="19" font-weight="700" fill="#0e4c8f">NK-1 신호</text>
+            <text x="172" y="142" text-anchor="middle" font-size="13.5" fill="#45536a">암세포 성장·생존·이동</text>
+            <rect x="425" y="82" width="165" height="82" rx="14" fill="#e6f4f1" stroke="#0d7a6f" stroke-width="2"/>
+            <text x="507" y="116" text-anchor="middle" font-size="19" font-weight="700" fill="#0d7a6f">Hedgehog 신호</text>
+            <text x="507" y="142" text-anchor="middle" font-size="13.5" fill="#45536a">암세포 생존·내성</text>
+            <!-- arrow labels -->
+            <text x="340" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#1663b8">NK-1이 Gli·PTCH·SHH 전사를 올림</text>
+            <text x="340" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#0d7a6f">SHH가 다시 NK-1 발현을 올림</text>
+            <!-- blockers -->
+            <rect x="98" y="252" width="150" height="38" rx="9" fill="#fdeeee" stroke="#f2c4c4"/>
+            <text x="173" y="277" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9c2b2b">✕ 아프레피탄트가 차단</text>
+            <rect x="432" y="252" width="150" height="38" rx="9" fill="#fdeeee" stroke="#f2c4c4"/>
+            <text x="507" y="277" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9c2b2b">✕ 이트라코나졸이 차단</text>
+            <line x1="173" y1="252" x2="173" y2="168" stroke="#9c2b2b" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="507" y1="252" x2="507" y2="168" stroke="#9c2b2b" stroke-width="2" stroke-dasharray="5 4"/>
+          </svg>
+          <figcaption>두 신호가 서로를 키우는 고리 — 그래서 둘 다 막자는 것이 PCAIR의 핵심 구상입니다. (논문 내용을 바탕으로 그린 개념도)</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2 class="sec">3. 근거 ① 아프레피탄트 — 대부분 실험실 연구</h2>
+        <p class="sec-sub">논문 표 1은 <b>21개 암, 69개 연구</b>를 모았습니다. 하지만 사람 대상 임상 연구는 <b>5개뿐</b>이고, 나머지는 세포·동물 실험입니다. 이 비율을 먼저 알고 읽어야 합니다.</p>
+        <div class="evbar-wrap">
+          <div class="evbar-label"><span>표 1: 아프레피탄트 연구 69개 구성</span><span>총 69개</span></div>
+          <div class="evbar"><div class="pre" style="width:92.8%"></div><div class="clin" style="width:7.2%"></div></div>
+          <div class="evbar-legend">
+            <span><span class="dot" style="background:#b9c9dd"></span>전임상(세포·동물) 64개</span>
+            <span><span class="dot" style="background:#1663b8"></span>사람 임상 5개</span>
+          </div>
+        </div>
+        <p style="margin-top:18px;"><b>사람 대상 연구에서 나온 결과들:</b></p>
+        <ul class="case-list">
+          <li>
+            <p><span class="who">유방암 (Botteri 2025)</span> — 항암치료 중 아프레피탄트를 받은 환자들의 생존이 더 길었습니다.</p>
+          </li>
+          <li>
+            <p><span class="who">교모세포종 (Halatsch, CUSP9v3)</span> — 재발 환자 10명 중 12개월 생존율이 50%였고, 44개월·44개월·57개월 생존한 환자도 있었습니다. 단, 아프레피탄트 단독이 아니라 재창출 약 9개 조합의 결과입니다.</p>
+          </li>
+          <li>
+            <p><span class="who">폐암 (Uchino 2012)</span> — 저용량 아프레피탄트에서 무진행 생존이 길었습니다. 다만 저자도 인정하듯, 밥을 더 잘 먹고 항암을 끝까지 마쳐서 생긴 효과일 수 있어 직접 항암 효과인지는 불분명합니다.</p>
+          </li>
+          <li>
+            <p><span class="who">두경부암 (Makarenko)</span> — 생존이 길었는데, 이 역시 항암을 더 많이 견뎌낸 덕분으로 설명됩니다.</p>
+          </li>
+        </ul>
+        <p class="small">즉 사람 연구 상당수는 "구토가 줄어 항암을 끝까지 받았다"는 간접 경로로도 설명됩니다. 암세포를 직접 죽였다는 증거와는 구분해서 읽어야 합니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">4. 근거 ② 이트라코나졸 — 임상 숫자는 크지만 조건이 약하다</h2>
+        <p class="sec-sub">논문 표 3은 전임상 22개 암, 표 4는 임상 14개 연구(10개 암)를 모았습니다. 눈에 띄는 숫자들이 있지만, 대조군이 없는 관찰 연구가 많다는 전제가 붙습니다.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="cancer">난소암</div>
+            <div class="big">전체생존 642일 vs 139일</div>
+            <div class="note">18개월 무진행생존 70% vs 27%</div>
+          </div>
+          <div class="stat">
+            <div class="cancer">비소세포폐암</div>
+            <div class="big">전체생존 32개월 vs 8개월</div>
+            <div class="note">페메트렉세드와 함께 썼을 때</div>
+          </div>
+          <div class="stat">
+            <div class="cancer">전이성 전립선암</div>
+            <div class="big">무진행생존 36주 vs 12주</div>
+            <div class="note">고용량 600mg/일 vs 저용량 200mg/일 — 용량이 높을수록 길었습니다</div>
+          </div>
+          <div class="stat">
+            <div class="cancer">기저세포암</div>
+            <div class="big">종양 증식 −45%</div>
+            <div class="note">Hedgehog 신호 활성 −65% — 기전이 실제로 작동함을 보여주는 지표</div>
+          </div>
+        </div>
+
+        <details class="more">
+          <summary>안 나온 결과(음성 결과)도 표에 들어 있습니다</summary>
+          <div class="body">
+            <p>난소암에서 이트라코나졸 300mg을 하루 2회 써도 종양 억제를 확인하지 못한 연구가 있고, 폐암에서는 대조군과 전체생존이 같았던 연구도 있습니다. 저자는 이런 음성 결과까지 표에 포함했습니다.</p>
+            <p>저자 본인의 평가도 겸손합니다. 표의 연구들을 "증명"이라고 볼 수는 없지만, 종합하면 "일관된 징후"는 된다는 것입니다.</p>
+          </div>
+        </details>
+
+        <details class="more">
+          <summary>저자가 직접 밝힌 약점: 위산 문제</summary>
+          <div class="body">
+            <p>이트라코나졸은 흡수가 위산에 크게 좌우됩니다. 그런데 표의 연구 중 위산 pH를 맞춘 연구가 <b>하나도 없습니다</b>. 같은 용량을 먹어도 혈중 농도가 최대 6배까지 차이 날 수 있어서, 연구 간 비교 자체가 흔들릴 수 있습니다.</p>
+            <p>그 밖에 대조군 없는 관찰 연구가 많고, 용량과 복용 기간이 불분명하게 보고된 연구도 있습니다.</p>
+          </div>
+        </details>
+      </section>
+
+      <section>
+        <h2 class="sec">5. 솔직히 짚을 점</h2>
+        <div class="callout honest">
+          <h3>⚠ 좋아 보이는 이유가 따로 있을 수 있습니다</h3>
+          <ul>
+            <li><b>약물 농도 문제:</b> 두 약 모두 CYP3A4(간 대사 효소)와 약물 배출 펌프(P-gp)를 막습니다. 그러면 함께 쓰는 표준 항암제의 혈중 농도가 올라가, 겉보기 효과가 커졌을 수 있습니다. 저자도 이 가능성을 인정합니다.</li>
+            <li><b>조합 자체는 미검증:</b> 아프레피탄트와 이트라코나졸을 PCAIR 방식(매일, 지속적으로)으로 함께 쓴 임상시험은 아직 없습니다.</li>
+            <li><b>논문의 결론:</b> "파일럿 연구를 해볼 만하다"까지입니다. 치료 권고가 아닙니다.</li>
+          </ul>
+        </div>
+        <div class="callout warn">
+          <h3>⚠ 안전 관련 주의</h3>
+          <ul>
+            <li>두 약 모두 CYP3A4를 통해 여러 항암제와 상호작용해 약효나 독성을 바꿀 수 있습니다.</li>
+            <li>이트라코나졸은 간 손상과 심장 관련 부작용 위험이 있는 약입니다.</li>
+            <li>저자도 논문에서 "안전을 위해 면밀한 모니터링이 필수"라고 밝혔습니다. 담당 의료진과 상의 없이 시작할 조합이 아닙니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">6. 이 저자는 왜 이런 제안을 하나</h2>
+        <p class="sec-sub">Richard E. Kast는 미국 버몬트 벌링턴의 IIAIGC 연구센터 소속 단독 저자입니다. IIAIGC는 "국제 교모세포종 치료 개선 이니셔티브"로, 대형 암센터가 아닌 작은 연구센터의 독립 연구자입니다. PCAIR는 갑자기 나온 제안이 아니라, 그가 10년 넘게 이어온 약물 재창출 작업의 연장선입니다.</p>
+        <ul class="timeline">
+          <li>
+            <span class="yr">2013</span><span class="pt"></span>
+            <span class="what"><b>CUSP9 제안</b> — 재발 교모세포종에 테모졸로미드 + 재창출 약 9개 병용. 아프레피탄트가 이미 이 9개 안에 들어 있었습니다.</span>
+          </li>
+          <li>
+            <span class="yr">2021</span><span class="pt"></span>
+            <span class="what"><b>CUSP9v3 1b/2a상 시험</b> — 독일 울름대학 Halatsch 팀이 실제 환자 10명에게 시행. 9개 약에 아프레피탄트와 이트라코나졸이 둘 다 포함됐습니다.</span>
+          </li>
+          <li>
+            <span class="yr">2022</span><span class="pt"></span>
+            <span class="what"><b>MDACT 원칙 논문</b> — 여러 재창출 약물을 함께 쓰는 원칙을 정리했습니다.</span>
+          </li>
+          <li>
+            <span class="yr">2025</span><span class="pt"></span>
+            <span class="what"><b>AVRO 조합</b> — 아프레피탄트·보르티옥세틴·로플루밀라스트·올란자핀 조합을 제안했습니다.</span>
+          </li>
+          <li>
+            <span class="yr">2026</span><span class="pt"></span>
+            <span class="what"><b>PCAIR (이번 논문)</b> — 이전에 따로 정리했던 아프레피탄트와 이트라코나졸 리뷰를 하나의 조합으로 묶었습니다.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="sec">7. 회원들에게 어떤 의미인가</h2>
+        <div class="callout ai">
+          <h3><span class="ai-tag">AI 판단</span> 브리핑 작성자의 해석입니다</h3>
+          <p>PCAIR는 커뮤니티가 오래 다뤄온 "용도 변경 약물" 주제의 전형적인 형태입니다. 비싸고 새로운 약이 아니라, 이미 널리 쓰이는 두 약의 조합이라 검증만 되면 접근성이 높다는 것이 저자의 주장입니다.</p>
+          <p>다만 지금 단계는 <b>가설</b>입니다. 근거의 대부분은 실험실 연구이고, 사람 연구도 대조군이 없거나 "항암을 더 잘 견뎌서"라는 간접 설명이 가능한 것들이 섞여 있습니다. 읽는 법은 이렇게 권합니다 — "주목할 만한 제안"으로는 읽되, "검증된 치료법"으로는 읽지 마세요. 대조 임상시험(파일럿 연구) 결과가 나오는지가 다음 관문입니다.</p>
+        </div>
+        <div class="verdict">
+          <div class="n">정리</div>
+          <p>근거 수준 <b>가설 단계</b> · 새 데이터 없는 문헌 정리 제안 · 저자 본인 결론도 "파일럿 연구를 해볼 만하다"까지 · 상호작용과 부작용 때문에 의료진 모니터링이 전제되는 조합입니다.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>원문:</b> Kast RE. PCAIR: Continuous daily aprepitant and itraconazole as adjuvant to current cancer chemotherapies. Oncoscience. 2026;13. Published 2026 Nov 17. DOI: 10.18632/oncoscience.684<br />
+        <a href="https://www.oncoscience.us/article/684/text">https://www.oncoscience.us/article/684/text</a></p>
+        <p>이 브리핑은 원문을 읽고 정리한 회원용 요약이며, 의학적 조언이나 치료 권고가 아닙니다. 약물 복용과 병용은 반드시 담당 의료진과 상의하세요. 'AI 판단'으로 표시된 부분은 브리핑 작성 과정의 해석으로, 논문 저자의 주장이 아닙니다.</p>
+        <p>히포크라테스의 친구들 · 회원 브리핑</p>
+      </footer>
+
+    </div>
+  </body>
+</html>

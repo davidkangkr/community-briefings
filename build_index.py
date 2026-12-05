@@ -37,6 +37,7 @@ AUTHORS = {
     "ben-fen": "Ben Fen",
     "mclelland": "Jane McLelland",
     "hope": "Justus R. Hope",
+    "kast": "Richard E. Kast",
 }
 
 AUTHOR_NOTES = {
@@ -48,6 +49,8 @@ AUTHOR_NOTES = {
                  "페롭토시스 겹침 가설을 제시합니다.",
     "ben-fen": "Galleri 검사 경험과 펜벤다졸 사례를 전합니다. 사례 주인공의 "
               "기록을 확보하지 못했다고 글 스스로 밝힙니다.",
+    "kast": "약물 재창출 조합 제안의 중심 인물. CUSP9(교모세포종 9약 조합)를 설계했고, "
+             "PCAIR는 그 연장선에 있습니다.",
 }
 
 # 파일명 -> 근거 배지 [CSS 클래스, 표시 문구], 지도 주제 id 목록
@@ -77,6 +80,9 @@ CURATED = {
     "2026-12-03_mclelland_olaparib-jacquie-case.html": {
         "badge": ["b-case", "단일 사례"],
         "topics": ["diag", "target", "repurposed", "case"]},
+    "2026-11-17_kast_pcair-aprepitant-itraconazole.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["repurposed", "cancer"]},
 }
 
 ROOT = Path(__file__).parent
@@ -151,8 +157,8 @@ TEMPLATE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="히포크라테스의 친구들 회원 브리핑 8편을 Novak식 주제 관계 지도, 최신순·암종별·저자별 목록, 근거 수준 안내로 나눈 인덱스">
-<meta name="keywords" content="용도 변경 약물, Five-Axis, 면역치료, 자궁경부암, 자궁내막암, Galleri, 올라파립, ROOT10, 시메티딘">
+<meta name="description" content="히포크라테스의 친구들 회원 브리핑 9편을 Novak식 주제 관계 지도, 최신순·암종별·저자별 목록, 근거 수준 안내로 나눈 인덱스">
+<meta name="keywords" content="용도 변경 약물, Five-Axis, 면역치료, 자궁경부암, 자궁내막암, Galleri, 올라파립, ROOT10, 시메티딘, PCAIR">
 <link rel="icon" href="data:,">
 <title>회원 브리핑 | 히포크라테스의 친구들</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -263,9 +269,9 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 1. 주제 관계 지도 -->
   <section id="map">
     <h2><span class="no">1.</span> 주제 관계 지도</h2>
-    <p class="lead">Novak 개념도 방식입니다. 위는 치료·예방의 목표, 중간은 기전과 전략, 아래는 적용 방식과 근거의 형태입니다. 선마다 <strong>왜 이어지는지(라벨)</strong>를 붙였고, 주제나 선을 누르면 근거가 된 브리핑이 아래에 뜹니다. 실선은 본문에 명시된 연결, 회색 점선은 근거가 약한 연결, <span style="color:var(--blue);font-weight:700">파란 점선은 아직 브리핑에 없지만 있으면 좋을 빈틈 후보</span>입니다. 확인되지 않은 연결(예: 항암제 내성 ↔ 용도 변경 약물)은 그리지 않았습니다 — 이 커뮤니티 8편에는 ‘내성’ 자체를 주제로 한 브리핑이 없습니다.</p>
+    <p class="lead">Novak 개념도 방식입니다. 위는 치료·예방의 목표, 중간은 기전과 전략, 아래는 적용 방식과 근거의 형태입니다. 선마다 <strong>왜 이어지는지(라벨)</strong>를 붙였고, 주제나 선을 누르면 근거가 된 브리핑이 아래에 뜹니다. 실선은 본문에 명시된 연결, 회색 점선은 근거가 약한 연결, <span style="color:var(--blue);font-weight:700">파란 점선은 아직 브리핑에 없지만 있으면 좋을 빈틈 후보</span>입니다. 확인되지 않은 연결(예: 항암제 내성 ↔ 용도 변경 약물)은 그리지 않았습니다 — 이 커뮤니티 9편에도 ‘내성’ 자체를 주제로 한 브리핑이 없습니다.</p>
     <div class="map-box map-simple" id="mapBox">
-      <svg id="graph" viewBox="0 0 1000 640" role="img" aria-label="8편 브리핑의 주제 관계 지도"></svg>
+      <svg id="graph" viewBox="0 0 1000 640" role="img" aria-label="9편 브리핑의 주제 관계 지도"></svg>
       <div class="legend">
         <span><span class="ln s"></span><b>실선</b> 본문에 명시</span>
         <span><span class="ln w"></span><b>회색 점선</b> 근거 약함 · 가설</span>
@@ -277,7 +283,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
     <button type="button" class="detail-toggle" id="detailToggle" aria-expanded="false">자세히 보기 — 근거 약함·빈틈 후보 보기</button>
     <div class="info-panel" id="info" aria-live="polite">
       <h3>주제나 선을 눌러 보세요</h3>
-      <p>용도 변경 약물이 가장 큰 허브입니다 — 8편 중 6편에 등장합니다. 반대로 진단·검사와 수술 전후 전략 사이, 면역치료와 단일 사례 사이는 아직 브리핑으로 이어지지 않은 빈틈입니다.</p>
+      <p>용도 변경 약물이 가장 큰 허브입니다 — 9편 중 7편에 등장합니다. 반대로 진단·검사와 수술 전후 전략 사이, 면역치료와 단일 사례 사이는 아직 브리핑으로 이어지지 않은 빈틈입니다.</p>
     </div>
     <div class="chips" id="chips" aria-label="주제로 브리핑 걸러 보기"></div>
   </section>
@@ -292,14 +298,14 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 3. 암종별 -->
   <section id="cancer">
     <h2><span class="no">3.</span> 암종별</h2>
-    <p class="lead">내 암, 가족의 암부터 찾아보는 길입니다. 8편은 부인과암(자궁경부·자궁내막)에 가장 두껍고, 대장암·폐암·유방암은 각각 다른 주제(수술 전후, 조기검진, 표적치료)를 통해 등장합니다.</p>
+    <p class="lead">내 암, 가족의 암부터 찾아보는 길입니다. 9편은 부인과암(자궁경부·자궁내막)에 가장 두껍고, 대장암·폐암·유방암은 각각 다른 주제(수술 전후, 조기검진, 표적치료)를 통해 등장합니다.</p>
     <div class="grid3">
       <div class="cancer"><h3>자궁경부암</h3><p>표준 치료 변화와 지지 치료, Five-Axis 가설을 한 글에 나눠 정리. 회원 사례(Ashley, 4기 NED)와 함께 읽힙니다.</p><ul><li><a href="briefings/2026-11-26_marik_cervical-cancer.html">자궁경부암 브리핑 — 표준 치료, 통합 지지 치료, 그리고 Five-Axis</a></li></ul></div>
       <div class="cancer"><h3>자궁내막암</h3><p>분자 유형 4가지(POLE·MMRd·NSMP·p53)와 화학면역요법. 대사 요인이 가장 분명한 부인과암입니다.</p><ul><li><a href="briefings/2026-12-02_marik_endometrial-cancer.html">자궁내막암 브리핑</a></li></ul></div>
       <div class="cancer"><h3>유방암</h3><p>전이성 유방암에서 종양 DNA 검사 → BRCA 결함 → 올라파립으로 방향이 바뀐 단일 사례.</p><ul><li><a href="briefings/2026-12-03_mclelland_olaparib-jacquie-case.html">올라파립 Jacquie 사례 브리핑</a></li><li>Five-Axis 가이드의 삼중음성 유방암 항목</li></ul></div>
       <div class="cancer"><h3>폐암</h3><p>Galleri 혈액검사로 발견된 비소세포폐암 사례. Five-Axis 가이드에서는 KRAS 변이 폐암이 대사 접근 후보로 꼽힙니다.</p><ul><li><a href="briefings/2026-11-30_ben-fen_galleri-test-fenbendazole.html">갈레리 검사와 펜벤다졸 브리핑</a></li></ul></div>
       <div class="cancer"><h3>대장암</h3><p>시메티딘 근거가 가장 많이 쌓인 암 — 메타분석 HR 0.53과 실패한 2상 시험을 함께 봅니다.</p><ul><li><a href="briefings/2026-11-30_marik_cimetidine-perioperative.html">시메티딘 브리핑</a></li></ul></div>
-      <div class="cancer"><h3>여러 암종 · 공통</h3><p>특정 암이 아니라 접근법 자체를 다루는 글. Five-Axis가 맞는 암 10가지, 매일 먹는 약으로 예방을 노리는 ROOT10.</p><ul><li><a href="briefings/2026-11-28_marik_five-axis-cancer-guide.html">Five-Axis 암 가이드</a></li><li><a href="briefings/2026-12-02_hope_root10-daily-pills-community.html">ROOT10 쉽게 읽기</a> · <a href="briefings/2026-12-02_hope_root10-daily-pills-expert.html">심층 분석</a></li></ul></div>
+      <div class="cancer"><h3>여러 암종 · 공통</h3><p>특정 암이 아니라 접근법 자체를 다루는 글. Five-Axis가 맞는 암 10가지, 매일 먹는 약으로 예방을 노리는 ROOT10.</p><ul><li><a href="briefings/2026-11-28_marik_five-axis-cancer-guide.html">Five-Axis 암 가이드</a></li><li><a href="briefings/2026-12-02_hope_root10-daily-pills-community.html">ROOT10 쉽게 읽기</a> · <a href="briefings/2026-12-02_hope_root10-daily-pills-expert.html">심층 분석</a></li><li><a href="briefings/2026-11-17_kast_pcair-aprepitant-itraconazole.html">PCAIR 브리핑 — 두 약을 항암화학요법에 더하는 제안 (가설 단계)</a></li></ul></div>
     </div>
   </section>
 
@@ -319,7 +325,7 @@ __AUTHORS_HTML__
       <tbody>
         <tr><td><span class="badge b-std" style="margin:0">표준 치료</span></td><td>대규모 임상시험에서 생존 개선이 확인돼 진료 지침에 들어간 치료. 치료 결정의 출발점입니다.</td><td>자궁경부암 KEYNOTE-A18(펨브롤리주맙+화학방사선)·INTERLACE, 자궁내막암 화학면역요법(NRG-GY018, MMRd HR 0.30), BRCA 결함에 쓰는 올라파립</td></tr>
         <tr><td><span class="badge b-sup" style="margin:0">근거 있는 지지</span></td><td>암 자체를 치료하지는 않지만, 학회 가이드라인이나 무작위 시험이 뒷받침하는 지지·예방 영역입니다.</td><td>운동·영양·심신 요법·침술(부작용·삶의 질), DO-HEALTH 시험(비타민D+오메가-3+근력운동, 암 발생 61% 감소 — 단 12명 대 4명의 작은 숫자), Galleri 검사의 PATHFINDER 2 수치</td></tr>
-        <tr><td><span class="badge b-hyp" style="margin:0">가설 단계</span></td><td>생물학적 근거(세포·동물·관찰 연구)는 있지만, 사람을 대상으로 한 조합 임상시험이 없습니다. AI 모델 추정치와 단일 사례도 여기에 속합니다.</td><td>Five-Axis 5약 조합, ROOT10의 DO-HEALTH 위층(AI 외삽 65%→90~94%), 수술 전후 시메티딘(메타분석과 실패한 2상이 엇갈림), 펜벤다졸 단일 사례, 올라파립–페롭토시스 겹침 가설</td></tr>
+        <tr><td><span class="badge b-hyp" style="margin:0">가설 단계</span></td><td>생물학적 근거(세포·동물·관찰 연구)는 있지만, 사람을 대상으로 한 조합 임상시험이 없습니다. AI 모델 추정치와 단일 사례도 여기에 속합니다.</td><td>Five-Axis 5약 조합, ROOT10의 DO-HEALTH 위층(AI 외삽 65%→90~94%), 수술 전후 시메티딘(메타분석과 실패한 2상이 엇갈림), 펜벤다졸 단일 사례, 올라파립–페롭토시스 겹침 가설, PCAIR(아프레피탄트+이트라코나졸 병용 제안, 파일럿 연구 단계)</td></tr>
       </tbody>
     </table>
     <p style="color:var(--muted);font-size:.9rem;margin-top:12px">단일 사례( Jacquie의 5년 NED, Galleri 여성의 사례)는 소중한 기록이지만 ‘무엇이 효과를 냈는지’를 증명하지 못합니다. 브리핑마다 붙은 <span class="badge b-case">단일 사례</span> 배지가 그 표시입니다.</p>
@@ -337,7 +343,7 @@ var NODES=[
  {id:"prevention",label:"암 예방",sub:"ROOT10 · HPV",x:810,y:110,r:56},
  {id:"diag",label:"진단·검사",sub:"Galleri · 종양 DNA",x:140,y:330,r:58},
  {id:"metabolic",label:"대사 접근",sub:"Five-Axis 5축",x:390,y:330,r:58},
- {id:"repurposed",label:"용도 변경 약물",sub:"8편 중 6편",x:650,y:330,r:68,hub:true},
+ {id:"repurposed",label:"용도 변경 약물",sub:"9편 중 7편",x:650,y:330,r:68,hub:true},
  {id:"target",label:"표적치료",sub:"PARP · BRCA",x:885,y:330,r:56},
  {id:"periop",label:"수술 전후·전이",sub:"시메티딘 전략",x:210,y:545,r:58},
  {id:"support",label:"영양·운동·지지",sub:"가이드라인 지지 치료",x:500,y:545,r:62},
@@ -345,7 +351,7 @@ var NODES=[
 ];
 var NODE_INFO={
  immuno:"펨브롤리주맙 병용이 자궁경부암(KEYNOTE-A18)과 자궁내막암(NRG-GY018)에서 새 표준이 된 흐름입니다.",
- cancer:"브리핑 8편이 다루는 암종별 치료. 자궁경부암·자궁내막암이 두껍고, 유방·폐·대장암은 주제를 통해 등장합니다.",
+ cancer:"브리핑 9편이 다루는 암종별 치료. 자궁경부암·자궁내막암이 두껍고, 유방·폐·대장암은 주제를 통해 등장합니다.",
  prevention:"치료가 아닌 예방 영역. HPV 백신·검진(자궁경부암)과 ROOT10(매일 먹는 약 쌓기)이 두 축입니다.",
  diag:"Galleri 다중암 혈액검사, 종양 DNA 검사(BRCA), 자궁내막암 분자 유형 — 검사가 치료 방향을 가르는 장면이 반복됩니다.",
  metabolic:"Marik의 Five-Axis 틀. 대사 의존성·줄기세포성·미세환경·면역 회피 등 5개 약점을 동시에 노린다는 가설입니다.",
@@ -424,7 +430,7 @@ function buildChips(){
   var h='<button class="chip on" data-t="">전체 주제</button>';
   NODES.forEach(function(n){h+='<button class="chip" data-t="'+n.id+'">'+n.label+'</button>';});
   document.getElementById("chips").innerHTML=h;
-  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){var t=c.getAttribute("data-t"); if(!t){clearSel();renderLatest(null);markChip(null);setInfo("주제나 선을 눌러 보세요","용도 변경 약물이 가장 큰 허브입니다 — 8편 중 6편에 등장합니다.","");} else selectNode(t);});});
+  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){var t=c.getAttribute("data-t"); if(!t){clearSel();renderLatest(null);markChip(null);setInfo("주제나 선을 눌러 보세요","용도 변경 약물이 가장 큰 허브입니다 — 9편 중 7편에 등장합니다.","");} else selectNode(t);});});
 }
 draw(); renderLatest(null); buildChips();
 (function(){var b=document.getElementById("detailToggle"),box=document.getElementById("mapBox");if(!b||!box)return;b.addEventListener("click",function(){var simple=box.classList.toggle("map-simple");b.setAttribute("aria-expanded",String(!simple));b.textContent=simple?"자세히 보기 — 근거 약함·빈틈 후보 보기":"간단히 보기 — 실선만 보기";});})();
