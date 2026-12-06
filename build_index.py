@@ -312,7 +312,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 4. 저자별 : build_index.py 재생성 영역 -->
   <section id="authors">
     <h2><span class="no">4.</span> 저자별</h2>
-    <p class="lead">글쓴이의 관점을 알고 읽으면 같은 숫자도 다르게 보입니다. 네 저자 모두 동료심사 논문이 아닌 Substack 글을 씁니다.</p>
+    <p class="lead">글쓴이의 관점을 알고 읽으면 같은 숫자도 다르게 보입니다. 다섯 저자 중 네 명은 동료심사 논문이 아닌 Substack 글을 쓰고, Kast만 학술지(Oncoscience)의 리뷰가 원문입니다.</p>
 __AUTHORS_HTML__
   </section>
 
