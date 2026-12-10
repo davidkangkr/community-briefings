@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="구충제 니클로사미드가 암세포의 미토콘드리아·Wnt·STAT3 등 여러 신호를 동시에 건드린다는 Marik의 종합 리뷰를 정리한 회원 브리핑. 핵심 문제는 흡수율이며, 사람 암에서 생존을 늘린다는 임상 근거는 아직 없다." />
+    <meta name="keywords" content="니클로사미드, niclosamide, 약물 재창출, 용도 변경 약물, 미토콘드리아, OXPHOS, Wnt, STAT3, 전립선암, 대장암, Marik" />
+    <link rel="icon" href="data:," />
+    <title>니클로사미드와 암 — 기전은 풍부한데, 흡수가 문제다</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root {
+        --bg: #ffffff; --ink: #1c2430; --ink-soft: #45536a; --ink-faint: #6b7a90;
+        --line: #e3e8ef; --panel: #f6f8fa; --panel-blue: #eef4fb;
+        --accent: #1663b8; --accent-dark: #0e4c8f; --teal: #0d7a6f;
+        --amber-bg: #fdf3e0; --amber-ink: #8a5a00; --amber-line: #ecd9ac;
+        --red-bg: #fdeeee; --red-ink: #9c2b2b; --red-line: #f2c4c4;
+        --violet-bg: #f1eefc; --violet-ink: #4b3a9e; --violet-line: #d5cdf5;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.75; word-break: keep-all; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+      header { padding: 28px 0 8px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid; }
+      .badge-hypo { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-line); }
+      .badge-topic { background: var(--panel); color: var(--ink-soft); border-color: var(--line); }
+      h1 { font-family: "Noto Serif KR", "Noto Sans KR", serif; font-size: 30px; line-height: 1.35; font-weight: 900; margin: 0 0 10px; letter-spacing: -0.01em; }
+      .en-title { font-size: 15px; color: var(--ink-faint); line-height: 1.55; margin: 0 0 18px; }
+      .cite { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7; }
+      .cite b { color: var(--ink); }
+      .cite a { color: var(--accent); }
+      .orig-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 48px; padding: 10px 20px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; border-radius: 10px; }
+      .orig-btn:active { background: var(--accent-dark); }
+      .summary { background: var(--panel-blue); border-radius: var(--radius); padding: 20px 22px; margin: 26px 0 8px; }
+      .summary h2 { font-size: 15px; margin: 0 0 8px; color: var(--accent-dark); letter-spacing: 0.02em; }
+      .summary p { margin: 0; font-size: 17.5px; font-weight: 500; line-height: 1.7; }
+      section { margin-top: 44px; }
+      h2.sec { font-size: 22px; font-weight: 900; line-height: 1.4; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+      .sec-sub { color: var(--ink-soft); font-size: 15.5px; margin: 10px 0 18px; }
+      p { margin: 0 0 14px; }
+      ul.tight { margin: 0 0 14px; padding-left: 20px; }
+      ul.tight li { margin-bottom: 8px; }
+      .small { font-size: 14.5px; color: var(--ink-soft); }
+      .diagram { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 18px 14px 10px; margin: 18px 0; }
+      .diagram svg { display: block; width: 100%; height: auto; }
+      .diagram figcaption { font-size: 14px; color: var(--ink-soft); text-align: center; padding: 8px 6px 6px; line-height: 1.6; }
+      .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+      .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      .stat .cancer { font-size: 13.5px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+      .stat .big { font-size: 21px; font-weight: 900; line-height: 1.45; }
+      .stat .note { font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin-top: 4px; }
+      .evbar-wrap { margin: 16px 0 6px; }
+      .evbar-label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+      .evbar-label span:last-child { color: var(--ink-faint); font-weight: 500; }
+      .evbar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+      .evbar .a { background: #b9c9dd; }
+      .evbar .b { background: var(--accent); }
+      .evbar-legend { display: flex; gap: 18px; font-size: 13.5px; color: var(--ink-soft); margin-top: 6px; flex-wrap: wrap; }
+      .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+      .callout { border-radius: var(--radius); padding: 18px 20px 8px; margin: 20px 0; border: 1px solid; }
+      .callout h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .callout p, .callout li { font-size: 15.5px; line-height: 1.7; }
+      .callout ul { margin: 0 0 12px; padding-left: 20px; }
+      .callout li { margin-bottom: 6px; }
+      .warn { background: var(--red-bg); border-color: var(--red-line); }
+      .warn h3 { color: var(--red-ink); }
+      .ai { background: var(--violet-bg); border-color: var(--violet-line); }
+      .ai h3 { color: var(--violet-ink); }
+      .ai .ai-tag { font-size: 12px; background: var(--violet-ink); color: #fff; border-radius: 6px; padding: 3px 8px; font-weight: 700; }
+      .honest { background: var(--amber-bg); border-color: var(--amber-line); }
+      .honest h3 { color: var(--amber-ink); }
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; color: var(--ink-faint); line-height: 1.8; }
+      footer a { color: var(--accent); }
+      .verdict { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border-radius: var(--radius); padding: 16px 18px; margin-top: 18px; }
+      .verdict .n { font-size: 26px; font-weight: 900; color: var(--accent-dark); line-height: 1.2; }
+      .verdict p { margin: 0; font-size: 15.5px; }
+      @media (max-width: 560px) {
+        body { font-size: 16px; }
+        h1 { font-size: 25px; }
+        .stats { grid-template-columns: 1fr; }
+        .summary p { font-size: 16.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <div class="badges">
+          <span class="badge badge-hypo">● 근거 수준: 가설 단계</span>
+          <span class="badge badge-topic">주제: 용도 변경 약물</span>
+          <span class="badge badge-topic">주제: 대사</span>
+          <span class="badge badge-topic">주제: 암</span>
+        </div>
+        <h1>니클로사미드와 암 — 기전은 풍부한데, 흡수가 문제다</h1>
+        <p class="en-title">Niclosamide in Cancer: Anticancer Mechanisms, Experimental Evidence and Clinical Potential</p>
+        <div class="cite">
+          <b>저자</b> Dr. Paul Marik · <b>매체</b> Substack · <b>게재</b> 2026년 12월 6일<br />
+          <b>원문</b> <a href="https://paulmarik.substack.com/p/niclosamide-in-cancer-anticancer">paulmarik.substack.com/p/niclosamide-in-cancer-anticancer</a>
+        </div>
+        <a class="orig-btn" href="https://paulmarik.substack.com/p/niclosamide-in-cancer-anticancer">원문 전체 읽기 →</a>
+      </header>
+
+      <div class="summary">
+        <h2>한 줄 요약</h2>
+        <p>구충제 <b>니클로사미드</b>는 실험실에서는 암세포의 에너지 공장(미토콘드리아)과 여러 성장 신호를 동시에 건드리지만, 몸에 <b>흡수가 너무 안 돼서</b> 사람 암에서 생존을 늘린다는 임상 근거는 아직 없습니다. Marik은 이 약을 Five-Axis 틀에서 <b>2등급(Tier 2) 연구용 약물</b>로 둡니다.</p>
+      </div>
+
+      <section>
+        <h2 class="sec">1. 니클로사미드는 원래 어떤 약인가</h2>
+        <p class="sec-sub">미국 FDA가 장내 촌충 치료용으로 승인한 구충제입니다. 장 안에 있는 기생충을 죽이는 것이 목적이라, 몸속으로 잘 흡수되지 않는 성질이 오히려 장점이었습니다. 그런데 암 치료에는 그 반대가 필요합니다. 약이 혈액을 타고 종양까지 닿아야 하기 때문입니다.</p>
+        <p>Marik의 정리는 이렇습니다. 실험 데이터는 20년 가까이 쌓였고, 작용 기전도 하나가 아니라 여러 갈래입니다. 문제는 기전이 아니라 <b>약이 종양에 닿지 않는다</b>는 점입니다.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 680 330" role="img" aria-label="니클로사미드의 작용 그림. 미토콘드리아 OXPHOS 분리, Wnt/베타카테닌, STAT3, PI3K/AKT/mTOR, NF-카파B 억제, AR-V7 억제, 암줄기세포, PD-L1/면역관문 시너지. 가운데에 흡수율 문제 표시.">
+            <rect x="190" y="18" width="300" height="56" rx="14" fill="#eef4fb" stroke="#1663b8" stroke-width="2"/>
+            <text x="340" y="42" text-anchor="middle" font-size="19" font-weight="700" fill="#0e4c8f">니클로사미드</text>
+            <text x="340" y="64" text-anchor="middle" font-size="13.5" fill="#45536a">구충제 → 암 재창출 후보</text>
+            <rect x="30" y="110" width="190" height="66" rx="12" fill="#ffffff" stroke="#e3e8ef" stroke-width="1.5"/>
+            <text x="125" y="137" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1c2430">미토콘드리아 OXPHOS 분리</text>
+            <text x="125" y="160" text-anchor="middle" font-size="13" fill="#45536a">에너지 생산 효율 ↓ · AMPK ↑</text>
+            <rect x="245" y="110" width="190" height="66" rx="12" fill="#ffffff" stroke="#e3e8ef" stroke-width="1.5"/>
+            <text x="340" y="137" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1c2430">Wnt/β-카테닌 억제</text>
+            <text x="340" y="160" text-anchor="middle" font-size="13" fill="#45536a">MYC·사이클린 D1 ↓</text>
+            <rect x="460" y="110" width="190" height="66" rx="12" fill="#ffffff" stroke="#e3e8ef" stroke-width="1.5"/>
+            <text x="555" y="137" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1c2430">STAT3 억제</text>
+            <text x="555" y="160" text-anchor="middle" font-size="13" fill="#45536a">PD-L1 ↓ · 생존 신호 ↓</text>
+            <rect x="30" y="196" width="190" height="66" rx="12" fill="#ffffff" stroke="#e3e8ef" stroke-width="1.5"/>
+            <text x="125" y="223" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1c2430">PI3K/AKT/mTOR 억제</text>
+            <text x="125" y="246" text-anchor="middle" font-size="13" fill="#45536a">성장·합성 신호 ↓</text>
+            <rect x="245" y="196" width="190" height="66" rx="12" fill="#ffffff" stroke="#e3e8ef" stroke-width="1.5"/>
+            <text x="340" y="223" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1c2430">NF-κB · AR-V7 억제</text>
+            <text x="340" y="246" text-anchor="middle" font-size="13" fill="#45536a">염증 ↓ · 전립선암 내성 표적</text>
+            <rect x="460" y="196" width="190" height="66" rx="12" fill="#ffffff" stroke="#e3e8ef" stroke-width="1.5"/>
+            <text x="555" y="223" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1c2430">암줄기세포 · 면역 시너지</text>
+            <text x="555" y="246" text-anchor="middle" font-size="13" fill="#45536a">종양구 형성 ↓ · PD-1 병용</text>
+            <rect x="150" y="286" width="380" height="34" rx="9" fill="#fdf3e0" stroke="#ecd9ac"/>
+            <text x="340" y="308" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8a5a00">⚠ 병목: 흡수율이 낮아 종양에 닿기 어렵다</text>
+          </svg>
+          <figcaption>니클로사미드가 건드린다고 보고된 신호들 — 한 가지 표적이 아니라 여러 갈래를 동시에 건드립니다. (원문 내용을 바탕으로 그린 개념도)</figcaption>
+        </figure>
+        <p>가장 독특한 기전은 <b>미토콘드리아 OXPHOS 분리(uncoupling)</b>입니다. 미토콘드리아는 보통 양성자 기울기를 이용해 ATP(세포 에너지)를 만드는데, 니클로사미드는 그 기울기를 새게 해서 에너지 생산 효율을 떨어뜨립니다. 산소 소모는 오히려 처음엔 늘 수 있지만, ATP는 덜 만들어집니다. 암줄기세포처럼 미토콘드리아 에너지에 기대는 세포에 특히 의미가 있을 수 있다는 것이 Marik의 설명입니다. 다만 이 작용은 암세포만 골라서 일어나지 않으므로, 정상 세포를 해치지 않는 용량 범위를 찾는 것이 필수라고 원문은 강조합니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">2. 암 종류별 근거 — 대부분 세포·동물 실험</h2>
+        <p class="sec-sub">원문은 8개 암종을 훑습니다. 공통점은 "실험실에서는 되는데, 사람에서는 아직"이라는 것입니다.</p>
+        <ul class="tight">
+          <li><b>대장암</b> — 가장 그럴듯한 적응증. APC 변이와 Wnt 신호 이상이 중심이기 때문입니다. 생쥐에서는 간 전이가 줄고 생존이 길어졌다는 연구가 있습니다(6마리씩 그룹, Sack 연구).</li>
+          <li><b>전립선암</b> — 사람 경험이 가장 많은 암종. AR-V7(엔잘루타마이드·아비라테론 내성과 관련된 변이) 억제가 근거가 돼 임상시험으로 이어졌습니다.</li>
+          <li><b>비소세포폐암</b> — STAT3 억제와 PD-L1 감소를 통해 면역관문 차단제와의 병용 가능성이 생쥐에서 보고됐습니다.</li>
+          <li><b>삼중음성 유방암</b> — Wnt·STAT3·mTOR·암줄기세포 경로 억제가 보고됐습니다. 표적치료 내성 세포에서도 활성이 보고됐습니다.</li>
+          <li><b>난소암</b> — Wnt·미토콘드리아·STAT3·mTOR 억제, 암줄기세포 유지 방해가 보고됐고, 재발·백금 내성과의 관련이 거론됩니다.</li>
+          <li><b>췌장암</b> — 대사 적응이 심한 암이라 기전상 매력적이지만, 치밀한 간질(스트로마) 안에 약이 닿을지는 미지수라고 원문은 말합니다.</li>
+          <li><b>교모세포종</b> — 실험실 활성은 있으나, 전신 노출이 부족하고 뇌 침투가 불확실해 뇌에 닿는 제형이 필요하다고 합니다.</li>
+          <li><b>급성골수성백혈병(AML)</b> — NF-κB 억제와 활성산소 생성을 통해 백혈병 줄기세포에 선택적으로 작용했다는 보고가 있고, 사이타라빈·다우노루비신·에토포사이드와 시너지가 실험에서 보고됐습니다. 다만 원문은 "정립된 AML 치료를 늦춰서는 안 된다"고 못 박습니다.</li>
+        </ul>
+        <p class="small">원문의 표 4는 암종별 근거 강도를 "질적 평가"로 정리했을 뿐, 임상 효능이나 환자 반응을 예측하는 검증된 순위가 아니라고 스스로 밝힙니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">3. 사람 임상시험 두 개 — 정반대 결과</h2>
+        <p class="sec-sub">이 리뷰의 핵심 장면입니다. 같은 약, 같은 암(전이성 거세저항성 전립선암)인데 제형이 다르자 결과가 정반대로 나왔습니다.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="cancer">Schweizer 2018 · 1상 (기존 제형)</div>
+            <div class="big">5명 등록, 효과 없음으로 조기 종료</div>
+            <div class="note">기존 니클로사미드 + 엔잘루타마이드. 20명 중 5명만 등록됐고, 500mg 1일 3회 위로 증량하지 못했습니다. 혈중 농도가 실험 기준에 일관되게 닿지 않았고, PSA 반응은 없었습니다. 3등급 구역·구토·설사·대장염이 나왔습니다. 저자들의 결론: "이 상황에서는 재창출이 가능한 약물이 아니다."</div>
+          </div>
+          <div class="stat">
+            <div class="cancer">Parikh 2021 · 1b상 (개량 제형 PDMX1001)</div>
+            <div class="big">9명, 권장 2상 용량 1,200mg 1일 3회</div>
+            <div class="note">개량 제형 + 아비라테론 1,000mg/일 + 프레드니손. 용량 제한 독성은 없었고, 혈중 농도가 실험 기준(0.2 µM)을 넘었습니다. 가장 흔한 부작용은 설사였습니다. 단, 대조군이 없어 니클로사미드만의 기여도는 알 수 없습니다.</div>
+          </div>
+        </div>
+        <p>두 연구는 환자도 달랐습니다. Schweizer 연구의 환자들은 이미 아비라테론에 실패한 사람들이었고, Parikh 연구의 환자들은 아비라테론을 처음 쓰는 사람들이었습니다. 그래서 차이의 원인을 제형 탓만으로 돌릴 수는 없다고 원문은 솔직히 밝힙니다.</p>
+        <p>대장암 NIKOLO 시험(전이성 대장암, 니클로사미드 2g/일, 목표 37명)은 2018년 프로토콜이 나왔지만, <b>확정적인 효능 결과는 아직 발표되지 않았습니다.</b> 프로토콜이 나왔다는 것이 치료가 효과가 있다는 뜻이 아니라고 원문은 강조합니다.</p>
+        <div class="evbar-wrap">
+          <div class="evbar-label"><span>사람 대상 연구 규모 — 두 전립선암 시험 합계</span><span>총 14명</span></div>
+          <div class="evbar"><div class="a" style="width:35.7%"></div><div class="b" style="width:64.3%"></div></div>
+          <div class="evbar-legend">
+            <span><span class="dot" style="background:#b9c9dd"></span>Schweizer 2018: 5명 (기존 제형, 무효)</span>
+            <span><span class="dot" style="background:#1663b8"></span>Parikh 2021: 9명 (개량 제형, 고무적이나 대조군 없음)</span>
+          </div>
+        </div>
+        <p style="margin-top:14px;"><b>원문의 결론 문장:</b> "현재 니클로사미드가 사람 암에서 전체생존이나 무진행생존을 늘린다는 임상 근거는 없습니다."</p>
+      </section>
+
+      <section>
+        <h2 class="sec">4. 왜 흡수가 안 되나 — 세 가지 장벽</h2>
+        <ul class="tight">
+          <li><b>물에 잘 안 녹는다</b> — 위장관 흡수 자체가 제한됩니다.</li>
+          <li><b>간·장벽에서 1차 대사</b> — 주로 글루쿠론산화로, 흡수된 약 상당량이 혈류에 닿기 전에 처리됩니다.</li>
+          <li><b>혈장 단백질 결합이 높다</b> — 혈액에 닿아도, 실제로 종양에 작용할 수 있는 '자유 약물'은 더 줄어듭니다.</li>
+        </ul>
+        <p>기름진 식사와 함께 먹으면 전신 노출이 약 3~4배 늘어난다는 사람 약동학 연구가 있지만, 원문은 "아주 낮은 기준에서 몇 배가 됐다고 치료 농도에 닿는다는 뜻은 아니다"라고 선을 긋습니다. 개량 제형(PDMX1001), 에탄올아민염, 나노입자·리포솜 제형, 전구약물, 유도체 등이 연구 중이지만, 사람 암에서의 검증은 아직입니다.</p>
+        <div class="callout warn">
+          <h3>⚠ 개량 제형 결과를 일반 정제에 대입하지 마세요</h3>
+          <ul>
+            <li>Parikh 연구의 고무적인 결과는 <b>개량 제형(PDMX1001)</b>에서 나온 것입니다. 기존 정제나 조제 제제에 그대로 적용할 수 없습니다.</li>
+            <li>연구에서 쓴 용량(기존 제형 500~1,500mg 1일 3회, PDMX1001 1,200mg 1일 3회, NIKOLO 2,000mg/일)은 <b>연구용 용량</b>이지 권장 항암 용량이 아닙니다. 제형마다 용량을 바꿔 쓸 수 없습니다.</li>
+            <li>흡수율을 높이면, 짧은 구충 치료에서는 거의 안 보이던 부작용이 새로 나올 수 있습니다. 기존 제형 고용량에서는 3등급 구역·구토·설사·대장염이 실제로 보고됐습니다.</li>
+          </ul>
+        </div>
+        <div class="callout honest">
+          <h3>⚠ 솔직히 짚을 점</h3>
+          <ul>
+            <li><b>안전성 미지수:</b> 장기간 고용량·고농도 사용의 안전성은 충분히 알려지지 않았습니다. 미토콘드리아 분리는 심장·골격근·신경·신장 같은 정상 조직에도 영향을 줄 수 있고, 체중 감소·악액질 우려도 있습니다.</li>
+            <li><b>면역치료와 병용:</b> 생쥐에서 PD-L1을 낮추고 T세포 침윤을 늘렸다는 결과가 있지만, 사람에서 면역치료 성적을 높인다는 근거도, 장기간 병용 안전성도 없습니다. 설사·대장염이 면역성 대장염과 구분하기 어려울 수 있습니다.</li>
+            <li><b>이 글의 성격:</b> Substack 리뷰 글로, 동료심사(peer review)를 거친 논문이 아닙니다. 표와 그림은 원문 저자의 정리입니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">5. 회원들에게 어떤 의미인가</h2>
+        <div class="callout ai">
+          <h3><span class="ai-tag">AI 판단</span> 브리핑 작성자의 해석입니다</h3>
+          <p>니클로사미드는 "기전은 화려한데 임상 성적표는 비어 있는" 약의 대표 사례입니다. 실험실 근거만 보면 다섯 가지 축을 동시에 건드리는 매력적인 약이지만, Marik 본인도 결론은 겸손합니다 — 기초 치료가 아니라 <b>선별적으로 연구할 2등급 약물</b>로 남겨두자는 것입니다.</p>
+          <p>회원 입장에서 이 글의 실용적 메시지는 하나입니다. 니클로사미드에 관심 있다면, 어떤 제형으로 어떤 시험에서 어떤 결과가 나왔는지를 따져야 합니다. "니클로사미드가 좋다"는 한 줄 요약은, 기존 정제와 개량 제형을 구분하지 않으면 틀린 말이 되기 쉽습니다. 흡수율을 올리려는 시도(제형·복용법)는 효능뿐 아니라 부작용까지 함께 올릴 수 있다는 점도 함께 기억할 만합니다.</p>
+        </div>
+        <div class="verdict">
+          <div class="n">정리</div>
+          <p>근거 수준 <b>가설 단계</b> · 기전은 풍부하나 사람 임상 근거는 14명의 소규모 시험뿐 · 생존 개선 근거 없음 · 개량 제형 결과는 기존 정제에 적용 불가 · Marik 평가 Tier 2.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>원문:</b> Marik P. Niclosamide in Cancer: Anticancer Mechanisms, Experimental Evidence and Clinical Potential. Substack, 2026년 12월 6일.<br />
+        <a href="https://paulmarik.substack.com/p/niclosamide-in-cancer-anticancer">https://paulmarik.substack.com/p/niclosamide-in-cancer-anticancer</a></p>
+        <p>이 브리핑은 원문을 읽고 정리한 회원용 요약이며, 의학적 조언이나 치료 권고가 아닙니다. 약물 복용과 병용은 반드시 담당 의료진과 상의하세요. 'AI 판단'으로 표시된 부분은 브리핑 작성 과정의 해석으로, 원문 저자의 주장이 아닙니다. 원문에 인용된 임상시험 용량은 연구용 용량이며 권장 용량이 아닙니다.</p>
+        <p>히포크라테스의 친구들 · 회원 브리핑</p>
+      </footer>
+
+    </div>
+  </body>
+</html>

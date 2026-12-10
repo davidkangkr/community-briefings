@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="당분만 차단하면 암이 미토콘드리아 OXPHOS로 갈아타고, 주변 섬유아세포가 젖산을 공급해 버틴다는 Hope의 '두 개의 엔진' 설명을 정리한 회원 브리핑. 당분 차단과 OXPHOS 차단을 함께 해야 한다는 주장이며, 결론의 '트리오' 조합은 유료 구간이라 읽지 못했다." />
+    <meta name="keywords" content="이중 차단, dual blockade, Warburg, OXPHOS, 미토콘드리아, 니클로사미드, 이버멕틴, 비타민 C, 역 Warburg, 젖산 셔틀, Hope" />
+    <link rel="icon" href="data:," />
+    <title>이중 차단이 암 치료의 성배인가 — 당분만 막으면 암은 갈아탄다</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root {
+        --bg: #ffffff; --ink: #1c2430; --ink-soft: #45536a; --ink-faint: #6b7a90;
+        --line: #e3e8ef; --panel: #f6f8fa; --panel-blue: #eef4fb;
+        --accent: #1663b8; --accent-dark: #0e4c8f; --teal: #0d7a6f;
+        --amber-bg: #fdf3e0; --amber-ink: #8a5a00; --amber-line: #ecd9ac;
+        --red-bg: #fdeeee; --red-ink: #9c2b2b; --red-line: #f2c4c4;
+        --violet-bg: #f1eefc; --violet-ink: #4b3a9e; --violet-line: #d5cdf5;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.75; word-break: keep-all; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+      header { padding: 28px 0 8px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid; }
+      .badge-hypo { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-line); }
+      .badge-topic { background: var(--panel); color: var(--ink-soft); border-color: var(--line); }
+      h1 { font-family: "Noto Serif KR", "Noto Sans KR", serif; font-size: 30px; line-height: 1.35; font-weight: 900; margin: 0 0 10px; letter-spacing: -0.01em; }
+      .en-title { font-size: 15px; color: var(--ink-faint); line-height: 1.55; margin: 0 0 18px; }
+      .cite { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7; }
+      .cite b { color: var(--ink); }
+      .cite a { color: var(--accent); }
+      .orig-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 48px; padding: 10px 20px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; border-radius: 10px; }
+      .orig-btn:active { background: var(--accent-dark); }
+      .summary { background: var(--panel-blue); border-radius: var(--radius); padding: 20px 22px; margin: 26px 0 8px; }
+      .summary h2 { font-size: 15px; margin: 0 0 8px; color: var(--accent-dark); letter-spacing: 0.02em; }
+      .summary p { margin: 0; font-size: 17.5px; font-weight: 500; line-height: 1.7; }
+      section { margin-top: 44px; }
+      h2.sec { font-size: 22px; font-weight: 900; line-height: 1.4; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+      .sec-sub { color: var(--ink-soft); font-size: 15.5px; margin: 10px 0 18px; }
+      p { margin: 0 0 14px; }
+      ul.tight { margin: 0 0 14px; padding-left: 20px; }
+      ul.tight li { margin-bottom: 8px; }
+      .small { font-size: 14.5px; color: var(--ink-soft); }
+      .diagram { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 18px 14px 10px; margin: 18px 0; }
+      .diagram svg { display: block; width: 100%; height: auto; }
+      .diagram figcaption { font-size: 14px; color: var(--ink-soft); text-align: center; padding: 8px 6px 6px; line-height: 1.6; }
+      .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+      .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      .stat .cancer { font-size: 13.5px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+      .stat .big { font-size: 21px; font-weight: 900; line-height: 1.45; }
+      .stat .note { font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin-top: 4px; }
+      .callout { border-radius: var(--radius); padding: 18px 20px 8px; margin: 20px 0; border: 1px solid; }
+      .callout h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .callout p, .callout li { font-size: 15.5px; line-height: 1.7; }
+      .callout ul { margin: 0 0 12px; padding-left: 20px; }
+      .callout li { margin-bottom: 6px; }
+      .warn { background: var(--red-bg); border-color: var(--red-line); }
+      .warn h3 { color: var(--red-ink); }
+      .ai { background: var(--violet-bg); border-color: var(--violet-line); }
+      .ai h3 { color: var(--violet-ink); }
+      .ai .ai-tag { font-size: 12px; background: var(--violet-ink); color: #fff; border-radius: 6px; padding: 3px 8px; font-weight: 700; }
+      .honest { background: var(--amber-bg); border-color: var(--amber-line); }
+      .honest h3 { color: var(--amber-ink); }
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; color: var(--ink-faint); line-height: 1.8; }
+      footer a { color: var(--accent); }
+      .verdict { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border-radius: var(--radius); padding: 16px 18px; margin-top: 18px; }
+      .verdict .n { font-size: 26px; font-weight: 900; color: var(--accent-dark); line-height: 1.2; }
+      .verdict p { margin: 0; font-size: 15.5px; }
+      @media (max-width: 560px) {
+        body { font-size: 16px; }
+        h1 { font-size: 25px; }
+        .stats { grid-template-columns: 1fr; }
+        .summary p { font-size: 16.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <div class="badges">
+          <span class="badge badge-hypo">● 근거 수준: 가설 단계</span>
+          <span class="badge badge-topic">주제: 용도 변경 약물</span>
+          <span class="badge badge-topic">주제: 대사</span>
+          <span class="badge badge-topic">주제: 암</span>
+        </div>
+        <h1>이중 차단이 암 치료의 성배인가 — 당분만 막으면 암은 갈아탄다</h1>
+        <p class="en-title">Is Dual Blockade the Holy Grail Against Cancer? — The Two-Engine Problem: Why Starving Cancer of Sugar Is Not Enough</p>
+        <div class="cite">
+          <b>저자</b> Justus R. Hope · <b>매체</b> Substack · <b>게재</b> 2026년 12월 7일<br />
+          <b>원문</b> <a href="https://justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against">justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against</a>
+        </div>
+        <a class="orig-btn" href="https://justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against">원문 전체 읽기 →</a>
+      </header>
+
+      <div class="summary">
+        <h2>한 줄 요약</h2>
+        <p>암은 당분을 발효시키는 <b>디젤 엔진(해당작용)</b>만 쓰는 것이 아닙니다. 당분을 막으면 미토콘드리아 <b>전기 모터(OXPHOS)</b>로 갈아타고, 주변 세포가 젖산을 배달해 주기까지 합니다. 그래서 <b>두 엔진을 함께 막는 '이중 차단'</b>이 필요하다는 것이 Hope의 주장입니다.</p>
+      </div>
+
+      <section>
+        <h2 class="sec">1. 출발점 — 좋아 보이다가 멈춘 종양들</h2>
+        <p class="sec-sub">Hope는 2년간 Marik 박사와 함께 용도 변경 약물을 연구해 왔다고 밝히며, 현장에서 반복된 한 가지 관찰에서 글을 시작합니다.</p>
+        <p>설탕을 끊고(케토 식단) 당분 대사를 막는 약을 쓰면 처음에는 종양이 잘 줄어들었습니다. 그런데 몇 달 뒤 같은 얘기가 반복됐습니다. 줄어들던 종양이 멈추더니 다시 커지기 시작했고, 이전에 듣던 약들에도 반응하지 않게 됐습니다. Hope는 암이 "탈출로를 설계했다"고 표현합니다.</p>
+        <p>이 글은 그 탈출로가 무엇인지 설명하는 글입니다. 새로운 환자 데이터나 임상시험 결과가 아니라, <b>대사 기전에 대한 에세이</b>입니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">2. 두 개의 엔진 — 당분 발효와 미토콘드리아</h2>
+        <p class="sec-sub">Hope의 비유는 배 한 척에 엔진이 두 개 달렸다는 것입니다.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 680 360" role="img" aria-label="두 개의 엔진 그림. 디젤 엔진은 해당작용(Warburg)으로 포도당 1개당 ATP 2개, 빠르고 낭비적. 전기 모터는 미토콘드리아 OXPHOS로 포도당 1개당 ATP 약 30~32개. 암세포는 두 엔진 사이를 갈아탄다. 옆에는 암 관련 섬유아세포가 젖산을 만들어 MCT4로 내보내고, 암세포가 MCT1으로 받아들여 모터 연료로 쓰는 역 Warburg 젖산 셔틀.">
+            <rect x="40" y="30" width="270" height="110" rx="14" fill="#eef4fb" stroke="#1663b8" stroke-width="2"/>
+            <text x="175" y="66" text-anchor="middle" font-size="19" font-weight="700" fill="#0e4c8f">디젤 엔진 — 해당작용</text>
+            <text x="175" y="92" text-anchor="middle" font-size="14" fill="#45536a">Warburg 효과 · 산소가 있어도 당분 발효</text>
+            <text x="175" y="116" text-anchor="middle" font-size="14" fill="#45536a">포도당 1개 → ATP 2개 · 빠르고 낭비적</text>
+            <rect x="370" y="30" width="270" height="110" rx="14" fill="#e6f4f1" stroke="#0d7a6f" stroke-width="2"/>
+            <text x="505" y="66" text-anchor="middle" font-size="19" font-weight="700" fill="#0d7a6f">전기 모터 — OXPHOS</text>
+            <text x="505" y="92" text-anchor="middle" font-size="14" fill="#45536a">미토콘드리아 산화적 인산화</text>
+            <text x="505" y="116" text-anchor="middle" font-size="14" fill="#45536a">포도당 1개 → ATP 약 30~32개 · 조용하고 효율적</text>
+            <path d="M 310 90 L 368 90" stroke="#1663b8" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+            <path d="M 368 110 L 312 110" stroke="#0d7a6f" stroke-width="3" fill="none" marker-end="url(#arr2)"/>
+            <defs>
+              <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1663b8"/></marker>
+              <marker id="arr2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0d7a6f"/></marker>
+            </defs>
+            <text x="340" y="168" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1c2430">암세포는 두 엔진 사이를 갈아탄다</text>
+            <rect x="40" y="196" width="600" height="118" rx="14" fill="#fdf3e0" stroke="#ecd9ac" stroke-width="1.5"/>
+            <text x="340" y="228" text-anchor="middle" font-size="17" font-weight="700" fill="#8a5a00">케이터링 서비스 — 역 Warburg 젖산 셔틀</text>
+            <text x="340" y="256" text-anchor="middle" font-size="14" fill="#45536a">암 관련 섬유아세포가 당분을 발효해 젖산·피루브산·케톤을 만든다</text>
+            <text x="340" y="282" text-anchor="middle" font-size="14" fill="#45536a">젖산은 MCT4로 나가고 → 암세포가 MCT1으로 받아들여 모터 연료로 쓴다</text>
+            <text x="340" y="306" text-anchor="middle" font-size="13.5" fill="#45536a">당분 공급을 끊어도 배달은 계속된다 — 동위원소 추적 연구에서 젖산이 포도당보다 TCA 연료에 더 기여하기도 했다</text>
+          </svg>
+          <figcaption>두 개의 엔진과 젖산 배달 — 당분만 막으면 암은 모터로 갈아타고, 이웃 세포가 연료를 계속 배달합니다. (원문 내용을 바탕으로 그린 개념도)</figcaption>
+        </figure>
+        <p>100년 전 Warburg의 관찰은 이렇습니다. 종양 세포는 산소가 충분해도 당분을 발효시켜 에너지를 얻습니다. 낭비적이지만 빠르고, 성장에 필요한 재료도 만듭니다. 그래서 "디젤을 끄면 종양이 굶는다"는 전략이 나왔습니다.</p>
+        <p>그런데 Hope가 지적하는 함정은 두 가지입니다.</p>
+        <ul class="tight">
+          <li><b>갈아타기:</b> 해당작용을 막으면 많은 종양 세포가 미토콘드리아 OXPHOS로 전환합니다. 한 연구에서는 당분을 굶긴 암세포가 자기 구성요소를 소화하면서 미토콘드리아 에너지 생산으로 재프로그래밍됐다고 합니다.</li>
+          <li><b>재발의 씨앗:</b> 천천히 나누는 암줄기세포는 모터(OXPHOS)에 더 의존합니다. 디젤만 끄는 치료는 눈에 보이는 종양 덩어리는 줄이지만, 재발을 일으키는 세포는 남길 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="sec">3. OXPHOS를 막는 약들 — Hope의 순위</h2>
+        <p class="sec-sub">원문이 매긴 OXPHOS 억제제 순위는 이렇습니다. 순위는 Hope 본인의 정리이며, 임상 효과를 검증한 순위가 아닙니다.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="cancer">1위 — 니클로사미드</div>
+            <div class="big">가장 강력한 OXPHOS 억제제</div>
+            <div class="note">나노몰 수준에 가까운 농도에서 OXPHOS를 분리(uncoupling)합니다. 이버멕틴보다 강합니다. 문제는 흡수율(생체이용률)입니다.</div>
+          </div>
+          <div class="stat">
+            <div class="cancer">2위 — 이버멕틴</div>
+            <div class="big">미토콘드리아 활성산소 + 에너지 위기</div>
+            <div class="note">미토콘드리아 안에 활성산소를 쌓고 PI3K/AKT/mTOR 신호를 건드려 암세포를 에너지 위기로 몰아넣습니다. 메트포르민보다 직접적이고 강합니다.</div>
+          </div>
+          <div class="stat">
+            <div class="cancer">3위 — 메트포르민</div>
+            <div class="big">OXPHOS 효과는 순한 편</div>
+            <div class="note">OXPHOS에 작용하지만 효과가 순하고, 활성산소 증가나 세포사멸이 없는 경우가 많습니다.</div>
+          </div>
+          <div class="stat">
+            <div class="cancer">원리 증명 — 에모딘(대황)</div>
+            <div class="big">두 엔진 동시 차단, 그러나 권하지 않음</div>
+            <div class="note">식도암 세포 배양에서 해당작용과 미토콘드리아 산소 소모를 둘 다 낮췄습니다. 그러나 고용량 간 손상, 흡수 불량, 사람 시험이 사실상 없어 Hope 본인도 "권하지 않는다"고 합니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">4. 해당작용을 막는 약 1위 — 고용량 정맥 비타민 C</h2>
+        <p>해당작용 억제제 중 Hope가 1위로 꼽은 것은 <b>고용량 정맥주사(IV) 비타민 C(약리학적 아스코르베이트)</b>입니다. 특히 KRAS/BRAF 변이가 있고 GLUT1이 많은 종양에서 강합니다.</p>
+        <ul class="tight">
+          <li><b>기전:</b> 정맥으로만 도달하는 밀리몰 농도(보통 50~100g 투여)에서 아스코르베이트가 산화돼 데하이드로아스코르베이트(DHA)가 되고, GLUT1을 통해 세포 안으로 들어간 뒤 글루타티온과 NAD⁺를 고갈시키고 활성산소를 만들며, GAPDH를 직접 비활성화합니다. 해당작용 흐름과 ATP 생산이 몇 시간 안에 무너집니다.</li>
+          <li><b>혈중 농도:</b> 고용량 정맥 요법에서는 10~20mM 이상의 혈장 농도에 일상적으로 도달하며, 세포 실험에서 GAPDH 비활성화와 세포독성에 필요한 농도를 웃돈다고 원문은 말합니다.</li>
+          <li><b>핵심 조건:</b> 먹는 비타민 C로는 이 농도에 닿을 수 없습니다. 효과는 정맥주사 아스코르베이트에만 해당합니다.</li>
+        </ul>
+        <p class="small">원문은 "가장 강력하다"는 평가가 지표와 암 종류에 따라 달라질 수 있다고 스스로 덧붙입니다. KRAS/BRAF 중심의 고해당작용 암에서는 유난히 강하고 선택적이지만, 다른 약들도 깊은 해당작용 억제를 낼 수 있습니다.</p>
+        <div class="callout honest">
+          <h3>⚠ 이 글에서 읽을 수 없는 부분 — 유료 구간입니다</h3>
+          <ul>
+            <li><b>결론의 '트리오' 조합은 읽지 못했습니다.</b> 원문은 "기전 완성도·시너지·보완성으로 순위를 매겼을 때 한 조합이 1위였다"며 "어떤 두세 가지 약이 두 경로를 함께 막는가"라는 질문을 던진 뒤, 바로 유료 구간으로 넘어갑니다. 어떤 조합인지는 이 브리핑에서 확인할 수 없습니다.</li>
+            <li><b>니클로사미드 흡수율을 높이는 '간단한 기법'도 유료 구간입니다.</b> 원문은 "아래에서 이 흡수율을 간단한 기법으로 높이는 법을 논하겠다"고 예고만 하고, 내용은 paywall 뒤에 있습니다.</li>
+            <li>그래서 이 브리핑은 <b>기전 설명까지만</b> 정리한 것입니다. 조합이나 복용법을 제시하는 글이 아닙니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">5. 회원들에게 어떤 의미인가</h2>
+        <div class="callout ai">
+          <h3><span class="ai-tag">AI 판단</span> 브리핑 작성자의 해석입니다</h3>
+          <p>이 글의 가치는 "왜 당분 차단만으로 안 됐는가"를 직관적인 비유로 설명해 준다는 점입니다. 암을 하나의 연료에 의존하는 존재로 보지 말고, 연료를 갈아타는 유연한 존재로 보라는 것이 핵심입니다. 암줄기세포가 OXPHOS에 기대고, 이웃 세포가 젖산을 배달한다는 두 가지 설명은, 왜 재발이 생기고 왜 한 가지 차단만으로는 부족한지를 이해하는 데 도움이 됩니다.</p>
+          <p>다만 지금 단계는 <b>가설</b>입니다. 순위는 Hope 개인의 정리이고, '트리오'라는 결론은 읽을 수조차 없으며, 이중 차단이 사람에서 생존을 늘린다는 임상 근거는 이 글에 없습니다. Marik의 니클로사미드 리뷰와 함께 읽으면, OXPHOS 억제제 1위인 니클로사미드의 흡수율 문제가 왜 이중 차단의 발목을 잡는지도 이어서 이해할 수 있습니다. 다음 편(Part II)은 이 주장을 실제 환자 사례에 대입해 봅니다.</p>
+        </div>
+        <div class="verdict">
+          <div class="n">정리</div>
+          <p>근거 수준 <b>가설 단계</b> · Substack 에세이(동료심사 없음) · 기전 설명까지만 읽을 수 있고 결론의 조합과 흡수율 기법은 유료 구간 · 에모딘은 원리 증명일 뿐 권하지 않음.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>원문:</b> Hope JR. Is Dual Blockade the Holy Grail Against Cancer? Substack, 2026년 12월 7일.<br />
+        <a href="https://justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against">https://justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against</a></p>
+        <p>이 브리핑은 원문을 읽고 정리한 회원용 요약이며, 의학적 조언이나 치료 권고가 아닙니다. 약물 복용과 병용은 반드시 담당 의료진과 상의하세요. 'AI 판단'으로 표시된 부분은 브리핑 작성 과정의 해석으로, 원문 저자의 주장이 아닙니다. 원문의 결론 부분(트리오 조합, 니클로사미드 흡수율 기법)은 유료 구간이라 이 브리핑에 포함되지 않았습니다.</p>
+        <p>히포크라테스의 친구들 · 회원 브리핑</p>
+      </footer>
+
+    </div>
+  </body>
+</html>

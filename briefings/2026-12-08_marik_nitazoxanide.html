@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="기생충약 니타족사나이드의 항암 재창출 가능성을 정리한 Marik 리뷰(2026년 12월 8일) 회원 브리핑. 활성 대사체 티족사나이드는 먹는 약으로도 혈중에 도달한다는 점이 니클로사마이드와 다릅니다. 다만 사람 대상 항암 임상 결과는 아직 없습니다." />
+    <meta name="keywords" content="니타족사나이드, nitazoxanide, 티족사나이드, tizoxanide, 약물 재창출, 용도 변경 약물, 대장암, 교모세포종, 미토콘드리아, Wnt, Marik" />
+    <link rel="icon" href="data:," />
+    <title>니타족사나이드 — 먹는 약의 활성 성분이 혈중에 닿는다는 점이 다른 기생충약</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root {
+        --bg: #ffffff; --ink: #1c2430; --ink-soft: #45536a; --ink-faint: #6b7a90;
+        --line: #e3e8ef; --panel: #f6f8fa; --panel-blue: #eef4fb;
+        --accent: #1663b8; --accent-dark: #0e4c8f; --teal: #0d7a6f;
+        --amber-bg: #fdf3e0; --amber-ink: #8a5a00; --amber-line: #ecd9ac;
+        --red-bg: #fdeeee; --red-ink: #9c2b2b; --red-line: #f2c4c4;
+        --violet-bg: #f1eefc; --violet-ink: #4b3a9e; --violet-line: #d5cdf5;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.75; word-break: keep-all; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+      header { padding: 28px 0 8px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid; }
+      .badge-hypo { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-line); }
+      .badge-topic { background: var(--panel); color: var(--ink-soft); border-color: var(--line); }
+      h1 { font-family: "Noto Serif KR", "Noto Sans KR", serif; font-size: 30px; line-height: 1.35; font-weight: 900; margin: 0 0 10px; letter-spacing: -0.01em; }
+      .en-title { font-size: 15px; color: var(--ink-faint); line-height: 1.55; margin: 0 0 18px; }
+      .cite { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7; }
+      .cite b { color: var(--ink); }
+      .cite a { color: var(--accent); }
+      .orig-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 48px; padding: 10px 20px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; border-radius: 10px; }
+      .orig-btn:active { background: var(--accent-dark); }
+      .summary { background: var(--panel-blue); border-radius: var(--radius); padding: 20px 22px; margin: 26px 0 8px; }
+      .summary h2 { font-size: 15px; margin: 0 0 8px; color: var(--accent-dark); letter-spacing: 0.02em; }
+      .summary p { margin: 0; font-size: 17.5px; font-weight: 500; line-height: 1.7; }
+      section { margin-top: 44px; }
+      h2.sec { font-size: 22px; font-weight: 900; line-height: 1.4; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+      .sec-sub { color: var(--ink-soft); font-size: 15.5px; margin: 10px 0 18px; }
+      p { margin: 0 0 14px; }
+      ul.tight { margin: 0 0 14px; padding-left: 20px; }
+      ul.tight li { margin-bottom: 8px; }
+      .small { font-size: 14.5px; color: var(--ink-soft); }
+      .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+      .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      .stat .cancer { font-size: 13.5px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+      .stat .big { font-size: 21px; font-weight: 900; line-height: 1.45; }
+      .stat .note { font-size: 14px; color: var(--ink-soft); line-height: 1.55; margin-top: 4px; }
+      .evbar-wrap { margin: 16px 0 6px; }
+      .evbar-label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+      .evbar-label span:last-child { color: var(--ink-faint); font-weight: 500; }
+      .evbar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+      .evbar .fill { background: var(--accent); }
+      .evbar .fill-hist { background: #b9c9dd; }
+      .diagram { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 18px 14px 10px; margin: 18px 0; }
+      .diagram svg { display: block; width: 100%; height: auto; }
+      .diagram figcaption { font-size: 14px; color: var(--ink-soft); text-align: center; padding: 8px 6px 6px; line-height: 1.6; }
+      .callout { border-radius: var(--radius); padding: 18px 20px 8px; margin: 20px 0; border: 1px solid; }
+      .callout h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .callout p, .callout li { font-size: 15.5px; line-height: 1.7; }
+      .callout ul { margin: 0 0 12px; padding-left: 20px; }
+      .callout li { margin-bottom: 6px; }
+      .warn { background: var(--red-bg); border-color: var(--red-line); }
+      .warn h3 { color: var(--red-ink); }
+      .ai { background: var(--violet-bg); border-color: var(--violet-line); }
+      .ai h3 { color: var(--violet-ink); }
+      .ai .ai-tag { font-size: 12px; background: var(--violet-ink); color: #fff; border-radius: 6px; padding: 3px 8px; font-weight: 700; }
+      .honest { background: var(--amber-bg); border-color: var(--amber-line); }
+      .honest h3 { color: var(--amber-ink); }
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; color: var(--ink-faint); line-height: 1.8; }
+      footer a { color: var(--accent); }
+      .verdict { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border-radius: var(--radius); padding: 16px 18px; margin-top: 18px; }
+      .verdict .n { font-size: 26px; font-weight: 900; color: var(--accent-dark); line-height: 1.2; }
+      .verdict p { margin: 0; font-size: 15.5px; }
+      @media (max-width: 560px) {
+        body { font-size: 16px; }
+        h1 { font-size: 25px; }
+        .stats { grid-template-columns: 1fr; }
+        .summary p { font-size: 16.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <div class="badges">
+          <span class="badge badge-hypo">● 근거 수준: 가설 단계</span>
+          <span class="badge badge-topic">주제: 용도 변경 약물</span>
+          <span class="badge badge-topic">주제: 대사</span>
+          <span class="badge badge-topic">주제: 암</span>
+        </div>
+        <h1>니타족사나이드 — 먹는 약의 활성 성분이 혈중에 닿는다는 점이 다른 기생충약</h1>
+        <p class="en-title">Nitazoxanide as a Repurposed Anticancer Drug: Biological Rationale, Experimental Evidence, Pharmacokinetics and Clinical Utility</p>
+        <div class="cite">
+          <b>저자</b> Dr. Paul Marik · <b>매체</b> Substack · <b>게재</b> 2026년 12월 8일<br />
+          <b>원문</b> <a href="https://paulmarik.substack.com/p/nitazoxanide-as-a-repurposed-anticancer">paulmarik.substack.com</a>
+        </div>
+        <a class="orig-btn" href="https://paulmarik.substack.com/p/nitazoxanide-as-a-repurposed-anticancer">원문 전체 읽기 →</a>
+      </header>
+
+      <div class="summary">
+        <h2>한 줄 요약</h2>
+        <p>기생충 설사약 <b>니타족사나이드</b>는 몸에 들어간 뒤 활성 대사체 <b>티족사나이드</b>로 바뀌어 혈액 속에 상당한 농도로 도달합니다. 먹는 니클로사마이드가 흡수 문제로 막혔던 것과 대조되는 지점입니다. 실험에서는 대장암과 교모세포종에서 가장 유망한 신호가 나왔지만, <b>사람 대상 항암 임상 결과는 아직 하나도 없습니다.</b></p>
+      </div>
+
+      <section>
+        <h2 class="sec">1. 원래 어떤 약인가</h2>
+        <p class="sec-sub">니타족사나이드는 티아졸리드 계열의 구충·항기생충 약으로, 2002년 미국 FDA가 크립토스포리디움과 지아르디아로 인한 설사 치료제로 승인했습니다. 먹는 약은 몸속에서 빠르게 활성 대사체 <b>티족사나이드</b>로 바뀌며, 원래 약 자체는 혈액에서 검출되지 않습니다. 최고 혈중 농도는 복용 1–4시간 뒤에 나타납니다.</p>
+        <p>이 점이 중요합니다. Marik이 앞서 정리한 니클로사마이드는 먹는 약의 흡수가 나빠 1상 전립선암 연구에서 막혔던 반면, 니타족사나이드는 활성 대사체가 실제로 혈중에 도달하기 때문입니다. 다만 "혈중에 도달한다"는 것과 "종양 안에 충분히 들어간다"는 것은 다른 문제이며, 종양 내 농도 자료는 없습니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">2. 암세포에 작용하는 방식</h2>
+        <p class="sec-sub">리뷰가 정리한 핵심 기전은 여덟 가지로 요약되지만, 중심축은 미토콘드리아(세포의 발전소)입니다. 아래 그림은 원문 그림 1의 설명을 바탕으로 그린 개념도입니다.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 680 340" role="img" aria-label="니타족사나이드의 항암 기전 개념도. 미토콘드리아 uncoupling으로 ATP 감소와 에너지 스트레스, AMPK 활성화와 mTOR 억제, PAD2를 통한 베타카테닌 분해로 Wnt 신호 억제, c-Myc 억제, 세포주기 정지, 자가포식 방해, 산화 스트레스와 세포사멸, 약물 배출 펌프 감소.">
+            <rect x="200" y="12" width="280" height="46" rx="12" fill="#eef4fb" stroke="#1663b8" stroke-width="2"/>
+            <text x="340" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#0e4c8f">니타족사나이드 → 티족사나이드</text>
+            <line x1="340" y1="58" x2="340" y2="78" stroke="#1663b8" stroke-width="2"/>
+            <rect x="30" y="78" width="290" height="72" rx="12" fill="#fff" stroke="#1663b8" stroke-width="2"/>
+            <text x="175" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#0e4c8f">미토콘드리아 uncoupling</text>
+            <text x="175" y="132" text-anchor="middle" font-size="13.5" fill="#45536a">ATP 감소 · 에너지 스트레스</text>
+            <rect x="360" y="78" width="290" height="72" rx="12" fill="#fff" stroke="#1663b8" stroke-width="2"/>
+            <text x="505" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#0e4c8f">AMPK 활성화 → mTOR 억제</text>
+            <text x="505" y="132" text-anchor="middle" font-size="13.5" fill="#45536a">단백질 합성·동화 대사 감소</text>
+            <rect x="30" y="168" width="290" height="72" rx="12" fill="#fff" stroke="#0d7a6f" stroke-width="2"/>
+            <text x="175" y="198" text-anchor="middle" font-size="16" font-weight="700" fill="#0d7a6f">PAD2 → β-카테닌 분해</text>
+            <text x="175" y="222" text-anchor="middle" font-size="13.5" fill="#45536a">Wnt 신호 억제 (APC와 무관)</text>
+            <rect x="360" y="168" width="290" height="72" rx="12" fill="#fff" stroke="#0d7a6f" stroke-width="2"/>
+            <text x="505" y="198" text-anchor="middle" font-size="16" font-weight="700" fill="#0d7a6f">c-Myc 억제 · 세포주기 정지</text>
+            <text x="505" y="222" text-anchor="middle" font-size="13.5" fill="#45536a">대장암 G1 정지 / 교모세포종 G2-M 정지</text>
+            <rect x="130" y="258" width="420" height="62" rx="12" fill="#f1eefc" stroke="#4b3a9e" stroke-width="2"/>
+            <text x="340" y="286" text-anchor="middle" font-size="15" font-weight="700" fill="#4b3a9e">그 결과: 자가포식 방해 · 산화 스트레스 · 세포사멸</text>
+            <text x="340" y="309" text-anchor="middle" font-size="13.5" fill="#45536a">약물 배출 펌프(MDR1·MRP1) 감소로 항암제 감수성 증가</text>
+          </svg>
+          <figcaption>니타족사나이드의 항암 기전 개념도 — 원문 그림 1의 설명을 바탕으로 정리했습니다. 대부분 세포·동물 실험에서 확인된 기전입니다.</figcaption>
+        </figure>
+        <p>기전에서 한 가지 구분이 중요합니다. 니타족사나이드는 호흡 사슬의 특정 복합체를 직접 막는 약이 아니라, 미토콘드리아를 <b>언커플링(uncoupling)</b>하는 약입니다. 즉 발전소의 에너지 생산을 새게 해서 ATP를 줄이고 에너지 스트레스를 키우는 방식으로, 니클로사마이드와 같은 범주입니다. 이 에너지 스트레스가 AMPK를 켜고 mTOR를 끄는 것으로 이어집니다.</p>
+        <p>또 하나의 특징은 <b>Wnt 신호 억제</b>입니다. 니타족사나이드는 PAD2라는 효소에 결합해 β-카테닌을 시트룰린화·분해시켜 Wnt 신호를 끕니다. 대장암에서 흔한 APC 변이가 있어도 이 경로는 작동하는데, APC가 망가져 있으면 위쪽을 노리는 Wnt 치료가 잘 듣지 않기 때문에 의미가 있습니다. c-Myc 억제도 확인됐는데, 이는 유방암·림프종·육종 모형에서의 연구이며 대장암 연구로 돌려 말해서는 안 된다고 원문은 못 박습니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">3. 근거가 가장 강한 곳: 대장암과 교모세포종</h2>
+        <p class="sec-sub">리뷰의 결론은 분명합니다. 실험 근거가 가장 탄탄한 적응증은 대장암, 그다음이 교모세포종입니다. 둘 다 아직 사람 대상 항암 결과가 없습니다.</p>
+        <p><b>대장암.</b> 포도당이 부족하고 속이 저산소 상태인 3차원 종양 덩어리(스페로이드) 모형에서 1,600개 약물을 screening한 연구에서, 니타족사나이드는 니클로사마이드 등 5개 약물과 함께 두드러진 활성을 보였습니다. 포도당이 부족한 암세포를 골라 공격했고, 생쥐에서는 이리노테칸과 함께 항종양 활성을 보였습니다. 다만 최적 활성을 위해서는 오래 노출돼야 했습니다.</p>
+        <p><b>항암제 내성 대장암 세포.</b> 옥살리플라틴 내성 대장암 세포(LS174T)에서 니타족사나이드를 함께 쓰자 옥살리플라틴의 IC₅₀(세포 절반을 죽이는 농도)이 약 58% 줄었습니다. 아래 막대가 그 숫자입니다.</p>
+        <div class="evbar-wrap">
+          <div class="evbar-label"><span>옥살리플라틴 내성 세포의 IC₅₀</span><span>5,161 nmol/L</span></div>
+          <div class="evbar"><div class="fill-hist" style="width:100%"></div></div>
+        </div>
+        <div class="evbar-wrap">
+          <div class="evbar-label"><span>내성 세포 + 니타족사나이드</span><span>2,154 nmol/L (약 58% 감소)</span></div>
+          <div class="evbar"><div class="fill" style="width:41.7%"></div></div>
+        </div>
+        <div class="evbar-wrap">
+          <div class="evbar-label"><span>민감한 세포 (비교용)</span><span>882 nmol/L</span></div>
+          <div class="evbar"><div class="fill-hist" style="width:17.1%"></div></div>
+        </div>
+        <p class="small">IC₅₀은 실험실 수치입니다. 낮아졌다는 것이 환자에게서 항암제가 더 잘 듣는다는 뜻인지는 임상시험으로만 확인할 수 있습니다. 이 조합은 약물 배출 펌프(MDR1·MRP1) 발현 감소와 β-카테닌 신호 억제, 세포사멸 증가도 함께 보였습니다.</p>
+        <p><b>교모세포종.</b> 활성 대사체 티족사나이드를 직접 시험한 연구에서, 세 종류의 사람 교모세포종 세포주에 대한 IC₅₀은 <b>A172 0.73µM, U87 1.10µM, U118 2.31µM</b>이었습니다. 활성산소를 늘리고, CDK1/cyclin B1 복합체를 억제해 G2/M기에서 세포주기를 멈추게 하며, 세포사멸을 유도했습니다. 생쥐에서는 피하 종양과 뇌 안의 정위 종양 성장을 모두 억제했습니다. 다만 티족사나이드가 사람의 혈액-뇌 장벽을 넘어 교모세포종 조직에 실제로 도달하는지는 확인되지 않았습니다.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="cancer">교모세포종 A172</div>
+            <div class="big">IC₅₀ 0.73 µM</div>
+            <div class="note">티족사나이드, 48시간 노출</div>
+          </div>
+          <div class="stat">
+            <div class="cancer">교모세포종 U87 / U118</div>
+            <div class="big">IC₅₀ 1.10 / 2.31 µM</div>
+            <div class="note">세포주마다 감수성이 달랐습니다</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">4. 약동학의 벽 — 혈중에 닿아도 갈 길이 멉니다</h2>
+        <p class="sec-sub">이 리뷰에서 가장 중요한 대목은 약동학입니다. 니타족사나이드가 니클로사마이드보다 나은 출발점을 가졌다는 것은 맞지만, 그 자체로 항암제가 되기에는 아직 큰 장애가 세 가지 있습니다.</p>
+        <ul class="tight">
+          <li><b>99% 넘는 혈장 단백질 결합.</b> 티족사나이드의 99% 이상이 혈장 단백질에 붙어 있습니다. 총 혈중 농도는 높아 보여도, 실제로 표적과 만나는 유리 약물은 훨씬 적을 수 있습니다. 총 농도를 실험실 IC₅₀과 직접 비교하는 것은 오해의 소지가 있다고 원문은 경고합니다.</li>
+          <li><b>짧은 반감기, 약 1.8시간.</b> 스페로이드 연구에서 항암 활성에 오래 노출이 중요했는데, 승인 용량(500mg 1일 2회)을 7일 연속 써도 약물이 쌓이지 않았습니다. 3일짜리 기생충 치료용 복용 일정이 항암 목적에 맞지 않을 수 있습니다.</li>
+          <li><b>종양 내 농도 자료 없음.</b> 종양 조직 안의 티족사나이드 농도, 교모세포종에서의 뇌 침투, 그리고 비슷한 농도로 도는 또 다른 대사체(티족사나이드 글루쿠로나이드)의 항암 활성도 확인되지 않았습니다.</li>
+        </ul>
+        <p>원문의 결론은 이렇습니다. 약동학 관점에서 니타족사나이드는 경구용 전신 항암 후보로서 니클로사마이드보다 매력적일 수 있지만, 그것이 임상적 우월성을 입증하는 것은 아닙니다. 두 약 모두 유리 약물 노출, 조직 침투, 약력학이 확인돼야 합니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">5. 진행 중인 임상시험과 안전성</h2>
+        <p class="sec-sub">사람 대상 항암 임상 결과는 아직 없습니다. 완료돼 종양 결과를 보고한 시험은 없습니다.</p>
+        <p>등록된 무작위 시험이 하나 있습니다. <b>NCT06049901</b> — 전이성 대장암 환자 60명을 대상으로, 플루오로우라실·옥살리플라틴 기반 항암화학요법 단독과 같은 항암화학요법에 니타족사나이드 500mg 1일 2회를 3개월간 더하는 군을 비교하는 공개 라벨 시험입니다. 1차 평가변수는 반응률과 질병 조절률, 2차는 무진행 생존·전체 생존·안전성입니다. 다만 환자 수가 적고, 공개 라벨이며, 치료 기간이 3개월로 짧아 생존 이득을 입증하기에는 한계가 있다고 원문은 지적합니다.</p>
+        <p><b>안전성.</b> 기생충 감염의 단기 치료로는 안전 기록이 확립돼 있습니다. 승인된 성인 용법은 식사와 함께 500mg 1일 2회, 3일간이며, 부작용은 대개 가볍고 위장관 증상입니다. 그러나 이를 항암 용법의 안전성으로 착각해서는 안 됩니다. 복잡한 항암치료를 받는 환자에서 오래 썼을 때의 안전성은 알 수 없으며, 간·신장 기능이 떨어진 환자에서의 약동학도 연구된 바 없습니다. 단백질 결합이 높은 다른 약물과 함께 쓸 때는 결합 자리 경쟁에 대한 처방 정보의 경고가 있습니다.</p>
+        <p class="small">이 브리핑에 나오는 모든 용량은 원문과 처방 정보가 전한 것으로, 치료 권고가 아닙니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">6. 솔직히 짚을 점</h2>
+        <div class="callout honest">
+          <h3>⚠ 기대와 한계를 함께 읽어야 합니다</h3>
+          <ul>
+            <li><b>리뷰이지, 임상시험이 아닙니다.</b> Substack에 실린 문헌 정리로, 동료심사를 거친 논문이 아닙니다. 근거는 대부분 세포·동물 실험입니다.</li>
+            <li><b>니클로사마이드와의 짝.</b> 두 약은 미토콘드리아 기전이 겹치고, 니타족사나이드가 약동학적으로 한 걸음 앞선 후보라는 것이 리뷰의 주장입니다. 그러나 어느 쪽도 사람 항암제로 입증된 것은 아닙니다.</li>
+            <li><b>조합·식이요법은 가설입니다.</b> 케토 식단이나 단식과의 병용, 여러 미토콘드리아 약물을 함께 쓰는 다제 병용은 연구 가설일 뿐 확립된 전략이 아닙니다. 원문도 "다제 대사 요법을 권고할 근거가 부족하다"고 밝힙니다.</li>
+            <li><b>풀어야 할 숙제 8가지.</b> 유리 약물 농도 측정, 종양 침투 확인, 종양 내 약력학 입증, 필요한 노출 기간, 대사체 활성, 환자 선별 기준, 병용 상호작용, 임상 결과와 장기 안전성 — 원문이 임상 적용 전에 해결돼야 한다고 정리한 항목들입니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">7. 회원들에게 어떤 의미인가</h2>
+        <div class="callout ai">
+          <h3><span class="ai-tag">AI 판단</span> 브리핑 작성자의 해석입니다</h3>
+          <p>이 리뷰는 커뮤니티가 앞서 다룬 니클로사마이드 리뷰의 자연스러운 짝입니다. 니클로사마이드의 결정적 약점(먹어도 혈중에 안 닿는다)이 니타족사나이드에서는 일단 해결돼 보인다는 점이, 이 약을 주목할 이유입니다. 대장암에서의 Wnt 억제와 내성 세포 감작, 교모세포종에서의 낮은 IC₅₀도 실험 단계에서는 설득력이 있습니다.</p>
+          <p>다만 지금 단계는 <b>가설</b>입니다. 혈중에 닿는 것과 종양 안에서 작용하는 것 사이에는 단백질 결합, 반감기, 뇌 침투라는 세 개의 벽이 있고, 어느 하나도 사람에서 측정된 바가 없습니다. 읽는 법은 이렇게 권합니다 — "니클로사마이드보다 약동학이 나은 후보"로는 읽되, "검증된 항암제"로는 읽지 마세요. NCT06049901의 반응률 결과가 나오는지가 다음 관문입니다.</p>
+        </div>
+        <div class="verdict">
+          <div class="n">정리</div>
+          <p>근거 수준 <b>가설 단계</b> · Substack 문헌 정리 리뷰 · 대장암·교모세포종 실험 근거가 가장 강함 · 활성 대사체가 혈중에 도달하는 점이 니클로사마이드와의 차이 · 99% 이상 단백질 결합, 1.8시간 반감기, 종양 내 농도 미확인 · 사람 항암 임상 결과 없음, NCT06049901(60명) 진행 중입니다.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>원문:</b> Marik P. Nitazoxanide as a Repurposed Anticancer Drug: Biological Rationale, Experimental Evidence, Pharmacokinetics and Clinical Utility. Substack, 2026 Dec 8.<br />
+        <a href="https://paulmarik.substack.com/p/nitazoxanide-as-a-repurposed-anticancer">https://paulmarik.substack.com/p/nitazoxanide-as-a-repurposed-anticancer</a></p>
+        <p>이 브리핑은 원문을 읽고 정리한 회원용 요약이며, 의학적 조언이나 치료 권고가 아닙니다. 약물 복용과 병용은 반드시 담당 의료진과 상의하세요. 'AI 판단'으로 표시된 부분은 브리핑 작성 과정의 해석으로, 원문 저자의 주장이 아닙니다.</p>
+        <p>히포크라테스의 친구들 · 회원 브리핑</p>
+      </footer>
+
+    </div>
+  </body>
+</html>

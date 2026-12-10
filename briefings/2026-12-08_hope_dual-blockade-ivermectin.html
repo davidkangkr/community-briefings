@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="전이성 골육종 환자 3명의 사례 보고를 Hope가 '두 개의 엔진' 이론으로 읽은 글의 회원 브리핑. 이버멕틴을 주 12mg에서 주 2회 12mg으로 올린 뒤 증상이 호전됐다는 3명 사례로, 생존 자료는 없고 Hope 본인의 분석·결론은 유료 구간이다." />
+    <meta name="keywords" content="이중 차단, dual blockade, 이버멕틴, ivermectin, DCA, 골육종, osteosarcoma, 사례 보고, OXPHOS, Hope, Ishiguro, Cureus" />
+    <link rel="icon" href="data:," />
+    <title>이중 차단 2편 — 이버멕틴을 올리자 증상이 풀린 골육종 사례 3명</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root {
+        --bg: #ffffff; --ink: #1c2430; --ink-soft: #45536a; --ink-faint: #6b7a90;
+        --line: #e3e8ef; --panel: #f6f8fa; --panel-blue: #eef4fb;
+        --accent: #1663b8; --accent-dark: #0e4c8f; --teal: #0d7a6f;
+        --amber-bg: #fdf3e0; --amber-ink: #8a5a00; --amber-line: #ecd9ac;
+        --red-bg: #fdeeee; --red-ink: #9c2b2b; --red-line: #f2c4c4;
+        --violet-bg: #f1eefc; --violet-ink: #4b3a9e; --violet-line: #d5cdf5;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.75; word-break: keep-all; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
+      header { padding: 28px 0 8px; }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid; }
+      .badge-case { background: var(--violet-bg); color: var(--violet-ink); border-color: var(--violet-line); }
+      .badge-topic { background: var(--panel); color: var(--ink-soft); border-color: var(--line); }
+      h1 { font-family: "Noto Serif KR", "Noto Sans KR", serif; font-size: 30px; line-height: 1.35; font-weight: 900; margin: 0 0 10px; letter-spacing: -0.01em; }
+      .en-title { font-size: 15px; color: var(--ink-faint); line-height: 1.55; margin: 0 0 18px; }
+      .cite { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.7; }
+      .cite b { color: var(--ink); }
+      .cite a { color: var(--accent); }
+      .orig-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 48px; padding: 10px 20px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; border-radius: 10px; }
+      .orig-btn:active { background: var(--accent-dark); }
+      .summary { background: var(--panel-blue); border-radius: var(--radius); padding: 20px 22px; margin: 26px 0 8px; }
+      .summary h2 { font-size: 15px; margin: 0 0 8px; color: var(--accent-dark); letter-spacing: 0.02em; }
+      .summary p { margin: 0; font-size: 17.5px; font-weight: 500; line-height: 1.7; }
+      section { margin-top: 44px; }
+      h2.sec { font-size: 22px; font-weight: 900; line-height: 1.4; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+      .sec-sub { color: var(--ink-soft); font-size: 15.5px; margin: 10px 0 18px; }
+      p { margin: 0 0 14px; }
+      ul.tight { margin: 0 0 14px; padding-left: 20px; }
+      ul.tight li { margin-bottom: 8px; }
+      .small { font-size: 14.5px; color: var(--ink-soft); }
+      .diagram { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 18px 14px 10px; margin: 18px 0; }
+      .diagram svg { display: block; width: 100%; height: auto; }
+      .diagram figcaption { font-size: 14px; color: var(--ink-soft); text-align: center; padding: 8px 6px 6px; line-height: 1.6; }
+      .timeline { list-style: none; margin: 18px 0 0; padding: 0; position: relative; }
+      .timeline::before { content: ""; position: absolute; left: 55px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+      .timeline li { display: flex; gap: 18px; margin-bottom: 20px; position: relative; }
+      .timeline .yr { flex: 0 0 44px; font-weight: 900; font-size: 15px; color: var(--accent-dark); text-align: right; padding-top: 1px; }
+      .timeline .pt { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); margin-top: 7px; z-index: 1; }
+      .timeline .what { font-size: 15.5px; line-height: 1.65; }
+      .timeline .what b { font-size: 16.5px; }
+      .callout { border-radius: var(--radius); padding: 18px 20px 8px; margin: 20px 0; border: 1px solid; }
+      .callout h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+      .callout p, .callout li { font-size: 15.5px; line-height: 1.7; }
+      .callout ul { margin: 0 0 12px; padding-left: 20px; }
+      .callout li { margin-bottom: 6px; }
+      .warn { background: var(--red-bg); border-color: var(--red-line); }
+      .warn h3 { color: var(--red-ink); }
+      .ai { background: var(--violet-bg); border-color: var(--violet-line); }
+      .ai h3 { color: var(--violet-ink); }
+      .ai .ai-tag { font-size: 12px; background: var(--violet-ink); color: #fff; border-radius: 6px; padding: 3px 8px; font-weight: 700; }
+      .honest { background: var(--amber-bg); border-color: var(--amber-line); }
+      .honest h3 { color: var(--amber-ink); }
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; color: var(--ink-faint); line-height: 1.8; }
+      footer a { color: var(--accent); }
+      .verdict { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border-radius: var(--radius); padding: 16px 18px; margin-top: 18px; }
+      .verdict .n { font-size: 26px; font-weight: 900; color: var(--accent-dark); line-height: 1.2; }
+      .verdict p { margin: 0; font-size: 15.5px; }
+      @media (max-width: 560px) {
+        body { font-size: 16px; }
+        h1 { font-size: 25px; }
+        .timeline::before { left: 51px; }
+        .summary p { font-size: 16.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <div class="badges">
+          <span class="badge badge-case">● 근거 수준: 단일 사례</span>
+          <span class="badge badge-topic">주제: 용도 변경 약물</span>
+          <span class="badge badge-topic">주제: 대사</span>
+          <span class="badge badge-topic">주제: 사례</span>
+          <span class="badge badge-topic">주제: 암</span>
+        </div>
+        <h1>이중 차단 2편 — 이버멕틴을 올리자 증상이 풀린 골육종 사례 3명</h1>
+        <p class="en-title">Is Dual Blockade the Holy Grail Against Cancer? Part II with Ivermectin — A Case Report of Metastatic Osteosarcoma</p>
+        <div class="cite">
+          <b>저자</b> Justus R. Hope · <b>매체</b> Substack · <b>게재</b> 2026년 12월 8일<br />
+          <b>다루는 사례 보고</b> Ishiguro 외, Cureus 2022 (3명 사례 시리즈)<br />
+          <b>원문</b> <a href="https://justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against-27c">justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against-27c</a>
+        </div>
+        <a class="orig-btn" href="https://justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against-27c">원문 전체 읽기 →</a>
+      </header>
+
+      <div class="summary">
+        <h2>한 줄 요약</h2>
+        <p>전이성 골육종 환자 3명의 사례 보고입니다. DCA·오메프라졸·타목시펜에 <b>이버멕틴 주 12mg</b>을 더해도 증상이 그대로였는데, 이버멕틴을 <b>주 2회 12mg</b>으로 올리자 기침·호흡곤란·통증·식욕 부진이 풀렸습니다. <b>증상 호전 사례</b>이지, 생존을 늘렸다는 증거가 아닙니다.</p>
+      </div>
+
+      <section>
+        <h2 class="sec">1. 1편 복습 — 두 개의 엔진</h2>
+        <p class="sec-sub">1편(2026년 12월 7일)의 주장을 한 문장으로 되짚으면 이렇습니다. 암은 당분 발효(디젤 엔진)만 쓰지 않고, 당분을 막으면 미토콘드리아 OXPHOS(전기 모터)로 갈아탑니다. 그래서 두 엔진을 함께 막아야 한다는 것이 '이중 차단'입니다. 2편은 그 주장을 실제 환자 사례에 대입해 보는 글입니다.</p>
+        <p>Hope는 골육종이 흥미로운 예라고 말합니다. 골육종은 당분 대사가 강한 암에 속하면서도, 해당작용과 OXPHOS 사이를 오가는 유연성(plasticity)이 큽니다. 즉 어느 한쪽 엔진만으로도 굴러갈 수 있는 암이라는 것입니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">2. 환자 이야기 — 54세 남성, 전이성 골육종</h2>
+        <p class="sec-sub">사례의 출처는 Ishiguro 연구팀이 2022년 Cureus에 발표한 3명 사례 시리즈입니다. 아래 내용은 Hope가 원문 사례를 소개한 그대로 정리한 것입니다.</p>
+        <ul class="timeline">
+          <li>
+            <span class="yr">2021.2</span><span class="pt"></span>
+            <span class="what"><b>진단과 첫 치료</b> — 54세 남성, 오른쪽 대퇴골 골육종 진단. 수술 전 독소루비신·이포스파마이드 항암 후 종양 절제를 받았으나 국소 재발.</span>
+          </li>
+          <li>
+            <span class="yr">이후</span><span class="pt"></span>
+            <span class="what"><b>항암 실패와 전이</b> — 이포스파마이드·독소루비신·시스플라틴 항암으로도 멈추지 않았습니다. 영상에서 폐·림프절 전이와 흉막 전파가 확인됐고, 심한 통증과 호흡곤란으로 집 밖으로 나갈 수 없는 상태였습니다.</span>
+          </li>
+          <li>
+            <span class="yr">1단계</span><span class="pt"></span>
+            <span class="what"><b>DCA + 오메프라졸 + 타목시펜, 이버멕틴 주 12mg</b> — 연구팀의 표준 용도 변경 요법(DCA 333mg + 오메프라졸 40mg을 이틀마다)에 이버멕틴 12mg 주 1회를 더했습니다. 기침·호흡곤란·통증·식욕 부진은 나아지지 않았습니다.</span>
+          </li>
+          <li>
+            <span class="yr">2단계</span><span class="pt"></span>
+            <span class="what"><b>달라진 것은 이버멕틴 용량뿐</b> — 이버멕틴을 12mg 주 2회(주 24mg)로 올렸습니다. 곧 기침·호흡곤란·통증·식욕 부진이 모두 풀렸고, 한 주기 뒤에는 혼자 걸어서 진료실에 들어왔습니다.</span>
+          </li>
+        </ul>
+        <p>나머지 두 환자도 비슷한 증상 호전과 바이오마커 감소를 보였다고 원문은 전합니다. 구체적으로 호흡곤란·뼈 통증·피로가 풀렸다는 것입니다. 연구팀은 이 조합이 <b>"증상 완화에 매우 효과적이었다"</b>고 결론 내리고, 그 변화를 이버멕틴 덕분으로 봤습니다.</p>
+        <p class="small">위 용량은 사례 보고에 적힌 그대로 옮긴 것입니다. 권장 용량이 아니며, 이 브리핑의 권고도 아닙니다.</p>
+      </section>
+
+      <section>
+        <h2 class="sec">3. Hope의 해석 — DCA는 모터에 연료를 대고 있었다</h2>
+        <p class="sec-sub">Hope의 읽기는 이렇습니다. DCA와 이버멕틴은 정반대 방향으로 작용할 수 있습니다.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 680 330" role="img" aria-label="DCA와 이버멕틴의 작용 그림. DCA는 피루브산 탈수소효소 키나아제를 막아 피루브산이 미토콘드리아로 들어가게 한다. 즉 디젤에서 전기 모터로 연료 밸브를 돌리는 셈이다. 전이성 골육종처럼 OXPHOS로 갈아탄 종양에서는 DCA가 모터에 연료를 대는 결과가 된다. 이버멕틴은 호흡 사슬 복합체 I을 막아 미토콘드리아 산소 소모와 ATP를 낮추고 활성산소를 올려 모터를 막는다.">
+            <rect x="40" y="30" width="280" height="104" rx="14" fill="#eef4fb" stroke="#1663b8" stroke-width="2"/>
+            <text x="180" y="64" text-anchor="middle" font-size="18" font-weight="700" fill="#0e4c8f">DCA — 연료 밸브를 돌린다</text>
+            <text x="180" y="90" text-anchor="middle" font-size="13.5" fill="#45536a">피루브산 탈수소효소 키나아제(PDK) 억제</text>
+            <text x="180" y="112" text-anchor="middle" font-size="13.5" fill="#45536a">피루브산 → 미토콘드리아·TCA 회로로</text>
+            <rect x="360" y="30" width="280" height="104" rx="14" fill="#e6f4f1" stroke="#0d7a6f" stroke-width="2"/>
+            <text x="500" y="64" text-anchor="middle" font-size="18" font-weight="700" fill="#0d7a6f">이버멕틴 — 모터를 막는다</text>
+            <text x="500" y="90" text-anchor="middle" font-size="13.5" fill="#45536a">호흡 사슬 복합체 I 억제</text>
+            <text x="500" y="112" text-anchor="middle" font-size="13.5" fill="#45536a">산소 소모·ATP ↓ · 활성산소 ↑</text>
+            <rect x="110" y="170" width="460" height="62" rx="12" fill="#fdf3e0" stroke="#ecd9ac"/>
+            <text x="340" y="198" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8a5a00">전이성 골육종은 OXPHOS로 갈아탄 상태</text>
+            <text x="340" y="222" text-anchor="middle" font-size="13.5" fill="#45536a">그래서 DCA만으로는 모터에 연료를 대는 셈이 되고, OXPHOS 차단제가 필요했다는 것이 Hope의 해석</text>
+            <rect x="150" y="256" width="380" height="52" rx="12" fill="#fdeeee" stroke="#f2c4c4"/>
+            <text x="340" y="280" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9c2b2b">주 12mg으로는 모터가 멈추지 않았고,</text>
+            <text x="340" y="300" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9c2b2b">주 2회 12mg(주 24mg)에서야 효과가 나타났다는 해석</text>
+          </svg>
+          <figcaption>DCA는 연료를 모터 쪽으로 보내고, 이버멕틴은 모터를 막는다는 Hope의 해석 — 두 약이 같은 방향이 아니라는 것이 이 글의 핵심 주장입니다. (원문 내용을 바탕으로 그린 개념도)</figcaption>
+        </figure>
+        <p>Hope는 DCA가 해당작용 차단제 중 상위권이지만 OXPHOS를 크게 억제하지는 않는다고 말합니다. 소아 고등급 신경교종·DIPG 모델 연구에서는 DCA가 오히려 OXPHOS 활성을 높이고 산소 소모를 올리며 젖산 배출을 낮췄다고 합니다. 즉 미토콘드리아가 살아 있는 전이성 종양에서는 DCA가 대사를 산화 쪽으로 밀어붙이는 경향이 있다는 것입니다.</p>
+        <p>반면 이버멕틴은 세포 연구에서 미토콘드리아 산소 소모와 막 전위를 낮추고, 미토콘드리아 활성산소를 올리고, ATP를 낮추는 것으로 보고됐으며, 호흡 사슬 복합체 I 억제 때문으로 설명됩니다. Hope는 주 12mg으로는 모터를 멈추기에 부족했고, 주 24mg이 돼서야 모터가 힘을 잃었을 수 있다고 해석합니다.</p>
+        <div class="callout honest">
+          <h3>⚠ 이 글에서 읽을 수 없는 부분 — 유료 구간입니다</h3>
+          <ul>
+            <li><b>Hope 본인의 분석·결론 부분은 유료 구간입니다.</b> 원문은 "아래에서 이 사례 보고에 대한 내 분석과 결론, 앞으로의 의미를 논하겠다"고 한 뒤 7일 무료 체험 뒤의 paywall로 넘어갑니다. 이 브리핑에 담긴 것은 사례와 기전 설명까지입니다.</li>
+            <li>Hope 본인도 이 글이 2년 전 자신이 쓴 글의 후속이며, 당시에는 역 Warburg 효과와 젖산 셔틀의 중요성을 몰랐다고 밝힙니다. 지금의 해석은 그 이후에 배운 틀을 사례에 대입한 것입니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">4. 이 사례를 읽을 때 주의할 점</h2>
+        <div class="callout warn">
+          <h3>⚠ n=3, 증상 호전만 — 생존 자료 없음</h3>
+          <ul>
+            <li><b>환자는 3명뿐입니다.</b> 대조군이 없는 사례 시리즈라서, 호전이 약 때문인지, 다른 요인 때문인지, 자연 경과인지를 가릴 수 없습니다.</li>
+            <li><b>보고된 것은 증상 호전입니다.</b> 기침·호흡곤란·통증·식욕 부진이 풀리고, 다른 두 환자에서는 바이오마커 감소도 보고됐지만, <b>생존 기간 자료는 없습니다.</b> 종양이 줄었다는 증거도 이 글에는 없습니다.</li>
+            <li><b>용량 이야기는 이 사례에만 해당합니다.</b> 이버멕틴 주 12mg이 안 듣고 주 2회 12mg에서 증상이 풀렸다는 것은 이 환자들의 경과이지, 다른 암이나 다른 환자에게 통하는 용량이 아닙니다.</li>
+            <li><b>에세이입니다.</b> Hope의 글은 Substack 에세이로, 동료심사를 거친 논문이 아닙니다. 사례 보고 자체(Ishiguro 외, Cureus 2022)는 학술지에 실린 글이지만, Hope의 해석은 저자 개인의 주장입니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec">5. 회원들에게 어떤 의미인가</h2>
+        <div class="callout ai">
+          <h3><span class="ai-tag">AI 판단</span> 브리핑 작성자의 해석입니다</h3>
+          <p>이 글은 1편의 이론이 실제 환자 앞에서 어떻게 보였는지를 보여주는 '사례 대입' 편입니다. 환자가 집 밖으로 나갈 수 없을 만큼 아팠다가 한 주기 뒤 혼자 걸어 들어왔다는 장면은 강렬하지만, 그 강렬함이 곧 증거의 강함은 아닙니다. 사례 보고는 "이런 일이 있었다"는 기록이지, "이 약이 이런 효과를 낸다"는 증명이 아니기 때문입니다.</p>
+          <p>회원 입장에서 유용한 읽기는 이렇습니다. DCA처럼 당분 대사를 건드리는 약이, 종양이 OXPHOS로 갈아탄 상태에서는 오히려 모터에 연료를 댈 수 있다는 역설을 이해하는 것입니다. 그리고 이버멕틴 용량을 올렸을 때 증상이 풀렸다는 관찰은, 다음 연구의 실마리로는 의미가 있지만, 치료법으로 받아들일 단계는 아닙니다. 생존 자료가 나오고, 대조군 있는 시험에서 확인되기 전까지는 '흥미로운 사례'로 남겨두는 것이 맞습니다.</p>
+        </div>
+        <div class="verdict">
+          <div class="n">정리</div>
+          <p>근거 수준 <b>단일 사례</b> · 3명 사례 시리즈의 증상 호전 · 생존 자료 없음 · Hope의 분석·결론은 유료 구간이라 미확인 · 사례를 연구로 오해하지 말 것.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>원문:</b> Hope JR. Is Dual Blockade the Holy Grail Against Cancer? Part II with Ivermectin. Substack, 2026년 12월 8일. 다루는 사례 보고: Ishiguro 외, Cureus 2022.<br />
+        <a href="https://justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against-27c">https://justusrhope.substack.com/p/is-dual-blockade-the-holy-grail-against-27c</a></p>
+        <p>이 브리핑은 원문을 읽고 정리한 회원용 요약이며, 의학적 조언이나 치료 권고가 아닙니다. 약물 복용과 병용은 반드시 담당 의료진과 상의하세요. 'AI 판단'으로 표시된 부분은 브리핑 작성 과정의 해석으로, 원문 저자의 주장이 아닙니다. 사례 보고에 적힌 용량은 해당 사례의 기록이며 권장 용량이 아닙니다.</p>
+        <p>히포크라테스의 친구들 · 회원 브리핑</p>
+      </footer>
+
+    </div>
+  </body>
+</html>

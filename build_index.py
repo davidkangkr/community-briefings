@@ -38,6 +38,8 @@ AUTHORS = {
     "mclelland": "Jane McLelland",
     "hope": "Justus R. Hope",
     "kast": "Richard E. Kast",
+    "park": "Wungki Park",
+    "lintern": "Mark Lintern",
 }
 
 AUTHOR_NOTES = {
@@ -51,6 +53,9 @@ AUTHOR_NOTES = {
               "기록을 확보하지 못했다고 글 스스로 밝힙니다.",
     "kast": "약물 재창출 조합 제안의 중심 인물. CUSP9(교모세포종 9약 조합)를 설계했고, "
              "PCAIR는 그 연장선에 있습니다.",
+    "park": "MSK 췌장암 연구자. 다라손라십+항암화학요법 1/2상(RMC-GI-102)의 책임 연구자입니다.",
+    "lintern": "세포 억제 이론(Cell Suppression Theory)을 제시한 저자. Marik의 비판에 답하며 "
+               "진균·마이코바이옴 각도에서 암을 봅니다.",
 }
 
 # 파일명 -> 근거 배지 [CSS 클래스, 표시 문구], 지도 주제 id 목록
@@ -83,6 +88,30 @@ CURATED = {
     "2026-11-17_kast_pcair-aprepitant-itraconazole.html": {
         "badge": ["b-hyp", "가설 단계"],
         "topics": ["repurposed", "cancer"]},
+    "2026-11-20_park_daraxonrasib-pancreatic.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["cancer", "target"]},
+    "2026-11-26_lintern_germ-free-mice-fungi.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["cancer", "immuno"]},
+    "2026-12-04_marik_prolonged-fasting.html": {
+        "badge": ["b-case", "단일 사례"],
+        "topics": ["metabolic", "support"]},
+    "2026-12-05_marik_ovarian-cancer.html": {
+        "badge": ["b-std", "표준 치료"],
+        "topics": ["cancer", "immuno", "metabolic", "diag"]},
+    "2026-12-06_marik_niclosamide-cancer.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["repurposed", "metabolic", "cancer"]},
+    "2026-12-07_hope_dual-blockade.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["repurposed", "metabolic", "cancer"]},
+    "2026-12-08_hope_dual-blockade-ivermectin.html": {
+        "badge": ["b-case", "단일 사례"],
+        "topics": ["repurposed", "metabolic", "case", "cancer"]},
+    "2026-12-08_marik_nitazoxanide.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["repurposed", "metabolic", "cancer"]},
 }
 
 ROOT = Path(__file__).parent
@@ -157,7 +186,7 @@ TEMPLATE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="히포크라테스의 친구들 회원 브리핑 9편을 Novak식 주제 관계 지도, 최신순·암종별·저자별 목록, 근거 수준 안내로 나눈 인덱스">
+<meta name="description" content="히포크라테스의 친구들 회원 브리핑 17편을 Novak식 주제 관계 지도, 최신순·암종별·저자별 목록, 근거 수준 안내로 나눈 인덱스">
 <meta name="keywords" content="용도 변경 약물, Five-Axis, 면역치료, 자궁경부암, 자궁내막암, Galleri, 올라파립, ROOT10, 시메티딘, PCAIR">
 <link rel="icon" href="data:,">
 <title>회원 브리핑 | 히포크라테스의 친구들</title>
@@ -269,9 +298,9 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 1. 주제 관계 지도 -->
   <section id="map">
     <h2><span class="no">1.</span> 주제 관계 지도</h2>
-    <p class="lead">Novak 개념도 방식입니다. 위는 치료·예방의 목표, 중간은 기전과 전략, 아래는 적용 방식과 근거의 형태입니다. 선마다 <strong>왜 이어지는지(라벨)</strong>를 붙였고, 주제나 선을 누르면 근거가 된 브리핑이 아래에 뜹니다. 실선은 본문에 명시된 연결, 회색 점선은 근거가 약한 연결, <span style="color:var(--blue);font-weight:700">파란 점선은 아직 브리핑에 없지만 있으면 좋을 빈틈 후보</span>입니다. 확인되지 않은 연결(예: 항암제 내성 ↔ 용도 변경 약물)은 그리지 않았습니다 — 이 커뮤니티 9편에도 ‘내성’ 자체를 주제로 한 브리핑이 없습니다.</p>
+    <p class="lead">Novak 개념도 방식입니다. 위는 치료·예방의 목표, 중간은 기전과 전략, 아래는 적용 방식과 근거의 형태입니다. 선마다 <strong>왜 이어지는지(라벨)</strong>를 붙였고, 주제나 선을 누르면 근거가 된 브리핑이 아래에 뜹니다. 실선은 본문에 명시된 연결, 회색 점선은 근거가 약한 연결, <span style="color:var(--blue);font-weight:700">파란 점선은 아직 브리핑에 없지만 있으면 좋을 빈틈 후보</span>입니다. 확인되지 않은 연결(예: 항암제 내성 ↔ 용도 변경 약물)은 그리지 않았습니다 — 이 커뮤니티 17편에도 ‘내성’ 자체를 주제로 한 브리핑이 없습니다.</p>
     <div class="map-box map-simple" id="mapBox">
-      <svg id="graph" viewBox="0 0 1000 640" role="img" aria-label="9편 브리핑의 주제 관계 지도"></svg>
+      <svg id="graph" viewBox="0 0 1000 640" role="img" aria-label="17편 브리핑의 주제 관계 지도"></svg>
       <div class="legend">
         <span><span class="ln s"></span><b>실선</b> 본문에 명시</span>
         <span><span class="ln w"></span><b>회색 점선</b> 근거 약함 · 가설</span>
@@ -283,7 +312,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
     <button type="button" class="detail-toggle" id="detailToggle" aria-expanded="false">자세히 보기 — 근거 약함·빈틈 후보 보기</button>
     <div class="info-panel" id="info" aria-live="polite">
       <h3>주제나 선을 눌러 보세요</h3>
-      <p>용도 변경 약물이 가장 큰 허브입니다 — 9편 중 7편에 등장합니다. 반대로 진단·검사와 수술 전후 전략 사이, 면역치료와 단일 사례 사이는 아직 브리핑으로 이어지지 않은 빈틈입니다.</p>
+      <p>용도 변경 약물이 가장 큰 허브입니다 — 17편 중 11편에 등장합니다. 반대로 진단·검사와 수술 전후 전략 사이, 면역치료와 단일 사례 사이는 아직 브리핑으로 이어지지 않은 빈틈입니다.</p>
     </div>
     <div class="chips" id="chips" aria-label="주제로 브리핑 걸러 보기"></div>
   </section>
@@ -298,7 +327,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 3. 암종별 -->
   <section id="cancer">
     <h2><span class="no">3.</span> 암종별</h2>
-    <p class="lead">내 암, 가족의 암부터 찾아보는 길입니다. 9편은 부인과암(자궁경부·자궁내막)에 가장 두껍고, 대장암·폐암·유방암은 각각 다른 주제(수술 전후, 조기검진, 표적치료)를 통해 등장합니다.</p>
+    <p class="lead">내 암, 가족의 암부터 찾아보는 길입니다. 17편은 부인과암(자궁경부·자궁내막·난소)에 가장 두껍고, 대장암·폐암·유방암은 각각 다른 주제(수술 전후, 조기검진, 표적치료)를 통해 등장합니다.</p>
     <div class="grid3">
       <div class="cancer"><h3>자궁경부암</h3><p>표준 치료 변화와 지지 치료, Five-Axis 가설을 한 글에 나눠 정리. 회원 사례(Ashley, 4기 NED)와 함께 읽힙니다.</p><ul><li><a href="briefings/2026-11-26_marik_cervical-cancer.html">자궁경부암 브리핑 — 표준 치료, 통합 지지 치료, 그리고 Five-Axis</a></li></ul></div>
       <div class="cancer"><h3>자궁내막암</h3><p>분자 유형 4가지(POLE·MMRd·NSMP·p53)와 화학면역요법. 대사 요인이 가장 분명한 부인과암입니다.</p><ul><li><a href="briefings/2026-12-02_marik_endometrial-cancer.html">자궁내막암 브리핑</a></li></ul></div>
@@ -312,7 +341,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 4. 저자별 : build_index.py 재생성 영역 -->
   <section id="authors">
     <h2><span class="no">4.</span> 저자별</h2>
-    <p class="lead">글쓴이의 관점을 알고 읽으면 같은 숫자도 다르게 보입니다. 다섯 저자 중 네 명은 동료심사 논문이 아닌 Substack 글을 쓰고, Kast만 학술지(Oncoscience)의 리뷰가 원문입니다.</p>
+    <p class="lead">글쓴이의 관점을 알고 읽으면 같은 숫자도 다르게 보입니다. 일곱 저자 중 다섯 명은 동료심사 논문이 아닌 Substack 글을 쓰고, Kast는 학술지(Oncoscience)의 리뷰, Park은 학회 발표(EORTC-NCI-AACR)가 원문입니다.</p>
 __AUTHORS_HTML__
   </section>
 
@@ -343,7 +372,7 @@ var NODES=[
  {id:"prevention",label:"암 예방",sub:"ROOT10 · HPV",x:810,y:110,r:56},
  {id:"diag",label:"진단·검사",sub:"Galleri · 종양 DNA",x:140,y:330,r:58},
  {id:"metabolic",label:"대사 접근",sub:"Five-Axis 5축",x:390,y:330,r:58},
- {id:"repurposed",label:"용도 변경 약물",sub:"9편 중 7편",x:650,y:330,r:68,hub:true},
+ {id:"repurposed",label:"용도 변경 약물",sub:"17편 중 11편",x:650,y:330,r:68,hub:true},
  {id:"target",label:"표적치료",sub:"PARP · BRCA",x:885,y:330,r:56},
  {id:"periop",label:"수술 전후·전이",sub:"시메티딘 전략",x:210,y:545,r:58},
  {id:"support",label:"영양·운동·지지",sub:"가이드라인 지지 치료",x:500,y:545,r:62},
@@ -351,7 +380,7 @@ var NODES=[
 ];
 var NODE_INFO={
  immuno:"펨브롤리주맙 병용이 자궁경부암(KEYNOTE-A18)과 자궁내막암(NRG-GY018)에서 새 표준이 된 흐름입니다.",
- cancer:"브리핑 9편이 다루는 암종별 치료. 자궁경부암·자궁내막암이 두껍고, 유방·폐·대장암은 주제를 통해 등장합니다.",
+ cancer:"브리핑 17편이 다루는 암종별 치료. 자궁경부암·자궁내막암이 두껍고, 유방·폐·대장암은 주제를 통해 등장합니다.",
  prevention:"치료가 아닌 예방 영역. HPV 백신·검진(자궁경부암)과 ROOT10(매일 먹는 약 쌓기)이 두 축입니다.",
  diag:"Galleri 다중암 혈액검사, 종양 DNA 검사(BRCA), 자궁내막암 분자 유형 — 검사가 치료 방향을 가르는 장면이 반복됩니다.",
  metabolic:"Marik의 Five-Axis 틀. 대사 의존성·줄기세포성·미세환경·면역 회피 등 5개 약점을 동시에 노린다는 가설입니다.",
@@ -430,7 +459,7 @@ function buildChips(){
   var h='<button class="chip on" data-t="">전체 주제</button>';
   NODES.forEach(function(n){h+='<button class="chip" data-t="'+n.id+'">'+n.label+'</button>';});
   document.getElementById("chips").innerHTML=h;
-  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){var t=c.getAttribute("data-t"); if(!t){clearSel();renderLatest(null);markChip(null);setInfo("주제나 선을 눌러 보세요","용도 변경 약물이 가장 큰 허브입니다 — 9편 중 7편에 등장합니다.","");} else selectNode(t);});});
+  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){var t=c.getAttribute("data-t"); if(!t){clearSel();renderLatest(null);markChip(null);setInfo("주제나 선을 눌러 보세요","용도 변경 약물이 가장 큰 허브입니다 — 17편 중 11편에 등장합니다.","");} else selectNode(t);});});
 }
 draw(); renderLatest(null); buildChips();
 (function(){var b=document.getElementById("detailToggle"),box=document.getElementById("mapBox");if(!b||!box)return;b.addEventListener("click",function(){var simple=box.classList.toggle("map-simple");b.setAttribute("aria-expanded",String(!simple));b.textContent=simple?"자세히 보기 — 근거 약함·빈틈 후보 보기":"간단히 보기 — 실선만 보기";});})();
