@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="제형이 무엇인지, 용도변경 약물 11종이 원래 용도에 맞춰 어떤 형태로 팔리고 왜 그렇게 설계됐는지, 그리고 BCS 네 등급(용해도×투과도)으로 각 약의 병목이 녹기인지 통과인지 정리한 커뮤니티 기초 교육 문서.">
+<meta name="keywords" content="제형, BCS, 생물약제학 분류, 용해도, 투과도, 부형제, 메벤다졸, 알벤다졸, 펜벤다졸, 니클로사마이드, 이버멕틴, 이트라코나졸, 디설피람, 메트포르민, 독시사이클린, 시메티딘, 니타조사나이드, 용도변경 약물, 히포크라테스의 친구들">
+<link rel="icon" href="data:,">
+<title>제형 기초와 BCS — 약은 왜 그 모양으로 팔릴까</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1f2430;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.75;font-size:17px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+.meta{font-size:14px;color:#5b6472;margin:0 0 8px}
+h1{font-size:30px;line-height:1.35;margin:0 0 14px;letter-spacing:-.02em}
+.lede{font-size:18px;color:#333a47;margin:0 0 22px}
+h2{font-size:23px;line-height:1.4;margin:44px 0 12px;padding-top:22px;border-top:2px solid #eceef2;letter-spacing:-.01em}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+a{color:#5b3fa8;text-underline-offset:3px}
+strong{color:#11151d}
+.summary{background:#f4f1fb;border:1px solid #ddd2f2;border-radius:14px;padding:18px 20px;margin:22px 0}
+.summary p:last-child{margin-bottom:0}
+.warn{background:#fff7e8;border:1px solid #f0d9a8;border-radius:14px;padding:18px 20px;margin:22px 0}
+.warn p:last-child{margin-bottom:0}
+.ai{display:inline-block;background:#1f2430;color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;vertical-align:2px;margin-right:6px;letter-spacing:.02em}
+figure{margin:22px 0;text-align:center}
+figcaption{font-size:14px;color:#5b6472;margin-top:10px;line-height:1.6;text-align:left}
+svg{max-width:100%;height:auto}
+.small{font-size:14.5px;color:#5b6472}
+.sources{font-size:15px;color:#3c4452}
+.sources li{margin:10px 0;overflow-wrap:anywhere}
+footer{margin-top:48px;padding-top:20px;border-top:2px solid #eceef2;font-size:14.5px;color:#5b6472}
+.banner{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#4a3577,#6b4fa1);border-radius:16px;padding:20px 22px;margin:0 0 26px;color:#fff}
+.banner .stick{flex:0 0 84px}
+.banner .bubble{background:#fff;color:#1f2430;border-radius:14px;padding:14px 18px;position:relative;font-size:16.5px;line-height:1.65}
+.banner .bubble::before{content:"";position:absolute;left:-9px;top:34px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.banner .bubble b{font-size:19px;display:block;margin-bottom:4px}
+.guide{display:flex;gap:12px;align-items:center;margin:26px 0 6px}
+.guide .stick{flex:0 0 46px}
+.guide .say{background:#f4f1fb;border:1px solid #ddd2f2;border-radius:12px;padding:9px 15px;font-size:15.5px;color:#333a47}
+.guide .say b{color:#4a3577}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:18px 0}
+.form{border:1.5px solid #e3e6ec;border-radius:12px;padding:12px;text-align:center}
+.form .ic{font-size:15px;font-weight:800;color:#4a3577;display:block;margin-bottom:4px}
+.form .tx{font-size:14.5px;color:#3c4452;line-height:1.55;display:block}
+.cards{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.card{border:2px solid #e3e6ec;border-radius:16px;padding:18px 18px 12px}
+.card h3{margin:0 0 2px;font-size:20px}
+.card .use{font-size:14.5px;color:#5b6472;margin:0 0 10px}
+.card dl{margin:0}
+.card dt{font-weight:700;font-size:13.5px;color:#6b4fa1;margin-top:10px}
+.card dd{margin:2px 0 0;font-size:15.5px;line-height:1.65}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.t-gut{background:#e6f4ea;color:#1d6b38}
+.t-body{background:#fdf3d7;color:#8a6508}
+.t-vet{background:#fdecea;color:#a12b20}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.filters button{font:inherit;font-size:15px;font-weight:700;min-height:40px;padding:7px 16px;border-radius:999px;border:1.5px solid #c9bce8;background:#fff;color:#4a3577;cursor:pointer}
+.filters button[aria-pressed="true"]{background:#6b4fa1;color:#fff;border-color:#6b4fa1}
+.tblwrap{margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #eceef2;vertical-align:top;line-height:1.55}
+th{font-size:13.5px;color:#5b6472;border-bottom:2px solid #ddd2f2}
+td .drug{font-weight:800;color:#11151d}
+.grade{display:inline-block;font-weight:800;border-radius:8px;padding:1px 9px;font-size:14.5px}
+.g1{background:#e6f4ea;color:#1d6b38}.g2{background:#fdf3d7;color:#8a6508}.g3{background:#e8eefc;color:#2b4c9b}.g4{background:#fdecea;color:#a12b20}.gx{background:#eef0f3;color:#5b6472}
+tr[hidden]{display:none}
+@media(max-width:560px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border:1.5px solid #e3e6ec;border-radius:12px;padding:10px 14px;margin:0 0 10px}
+  td{border:0;padding:3px 0}
+  td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:#8a93a3}
+  td:first-child::before{content:""}
+}
+.next{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+@media(min-width:640px){.next{grid-template-columns:1fr 1fr}}
+.next a{display:block;border:2px solid #ddd2f2;background:#faf8fe;border-radius:14px;padding:16px 18px;text-decoration:none;color:#1f2430}
+.next a b{color:#4a3577;display:block;font-size:17px;margin-bottom:4px}
+.next a span{font-size:15px;color:#3c4452;line-height:1.6}
+.j3{border:2px solid #ddd2f2;border-radius:16px;background:linear-gradient(180deg,#faf8fe,#f4f1fb);margin:20px 0 8px;overflow:hidden}
+.j3-head{padding:14px 18px 4px}
+.j3-stage{font-size:19px;font-weight:800;color:#1f2430;line-height:1.45}
+.j3-stage .num{display:inline-block;background:#6b4fa1;color:#fff;border-radius:999px;font-size:13px;font-weight:800;padding:1px 10px;vertical-align:2px;margin-right:7px}
+.j3-stage .neck{display:inline-block;background:#d9a441;color:#fff;border-radius:999px;font-size:12.5px;font-weight:800;padding:1px 9px;vertical-align:2px;margin-left:7px}
+.j3-desc{font-size:15.5px;color:#3c4452;margin:2px 0 0;line-height:1.6;min-height:50px}
+.j3-view{position:relative;width:100%;aspect-ratio:39/54;max-height:600px;touch-action:pan-y;cursor:grab}
+.j3-view:active{cursor:grabbing}
+.j3-view canvas{display:block;width:100%;height:100%}
+.j3-label{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.88);border:1px solid #ddd2f2;color:#4a3577;font-size:13px;font-weight:800;border-radius:999px;padding:1px 9px;pointer-events:none;white-space:nowrap}
+.j3-bar{height:6px;background:#e7e0f5}
+.j3-bar i{display:block;height:100%;width:0;background:#6b4fa1}
+.j3-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 6px}
+.j3-controls button{font:inherit;font-size:15px;font-weight:700;min-height:40px;padding:7px 16px;border-radius:999px;border:1.5px solid #c9bce8;background:#fff;color:#4a3577;cursor:pointer}
+.j3-controls button.main{background:#6b4fa1;color:#fff;border-color:#6b4fa1}
+.j3-steps{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 8px}
+.j3-steps button{font:inherit;font-size:13.5px;font-weight:700;min-height:36px;padding:5px 11px;border-radius:999px;border:1.5px solid #e3e6ec;background:#fff;color:#5b6472;cursor:pointer}
+.j3-steps button[aria-current="true"]{background:#4a3577;color:#fff;border-color:#4a3577}
+.j3-hint{font-size:13.5px;color:#8a93a3;padding:0 16px 14px;margin:0}
+@media(min-width:640px){.j3-view{aspect-ratio:39/44}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="meta">2026-12-16 · 꿈많은사람2 · 기초 문서</p>
+<h1>제형 기초와 BCS — 약은 왜 그 모양으로 팔릴까</h1>
+<p class="lede">같은 성분인데 어떤 약은 알약으로, 어떤 약은 액체로, 어떤 약은 연고로 팔립니다. 그 모양이 정해진 이유를 알면, 원래 다른 병에 쓰던 약을 암에 써 보려는 연구가 왜 “녹이는 문제”부터 부딪히는지 보입니다.</p>
+
+<div class="banner">
+  <div class="stick" aria-hidden="true">
+    <svg viewBox="0 0 84 110" width="84" height="110" role="img" aria-label="스틱맨">
+      <circle cx="42" cy="18" r="13" fill="none" stroke="#fff" stroke-width="4"/>
+      <line x1="42" y1="31" x2="42" y2="66" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="42" y1="44" x2="16" y2="30" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="42" y1="44" x2="68" y2="56" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="42" y1="66" x2="24" y2="100" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="42" y1="66" x2="60" y2="100" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="bubble"><b>읽기 전에, 전제 하나</b>이 글에 나오는 약들은 원래 다른 용도로 허가됐고, 암 치료용 허가는 하나도 없습니다. 그래서 “원래 설계”와 “암에 쓰려는 목적”이 어긋나는 지점을 보는 글입니다.</div>
+</div>
+
+<div class="summary">
+<p><strong>30초 요약.</strong> 제형은 약 성분을 몸에 넣는 “포장 방식”입니다. 포장은 원래 병에 맞춰 설계됐습니다. 장 속 기생충만 죽이면 되는 약은 몸에 흡수되지 않는 게 오히려 설계 의도였고, 그런 약을 몸 전체에 닿게 하려면 포장부터 다시 만들어야 합니다. 어떤 약이 어디서 막히는지는 BCS라는 네 등급 분류로 한눈에 볼 수 있습니다.</p>
+</div>
+
+<h2>1. 제형이란 무엇인가</h2>
+<p><strong>제형</strong>은 약 성분을 어떤 형태로 만들어 파는지를 말합니다. 알약(정제), 캡슐, 액체, 주사, 연고가 모두 제형입니다. 성분이 같아도 제형이 다르면 몸에 들어가는 속도와 양, 닿는 부위가 달라집니다.</p>
+<p>커피로 비유하면 이렇습니다. 커피콩 자체가 “성분”이라면, 원두를 갈아 내리는 방식, 인스턴트 가루, 캔커피, 에스프레소 캡슐은 “제형”입니다. 같은 커피라도 형태에 따라 물에 녹는 속도와 진하기가 달라지듯, 약도 형태에 따라 녹는 속도와 흡수되는 양이 달라집니다. <span class="ai">AI 판단</span> 비유일 뿐이지만, “성분이 좋다”와 “몸에 잘 들어간다”가 다른 문제라는 점은 이 비유로 잡을 수 있습니다.</p>
+
+<div class="forms">
+  <div class="form"><span class="ic">정제 · 알약</span><span class="tx">가루를 눌러 굳힌 형태. 싸고 오래 보관되지만, 몸속에서 먼저 풀리고 녹아야 합니다.</span></div>
+  <div class="form"><span class="ic">캡슐</span><span class="tx">껍질 안에 가루나 액체를 넣은 형태. 맛을 가리고, 녹는 시점을 조절할 수 있습니다.</span></div>
+  <div class="form"><span class="ic">액체 · 현탁액</span><span class="tx">이미 액체라 녹는 단계가 짧습니다. 삼키기 쉬운 대신 보관이 까다롭습니다.</span></div>
+  <div class="form"><span class="ic">주사</span><span class="tx">장(腸)을 건너뛰고 바로 피로 들어갑니다. 대신 병원에서 맞아야 합니다.</span></div>
+  <div class="form"><span class="ic">연고 · 로션</span><span class="tx">피부에 발라 그 자리에서 일하게 합니다. 몸 전체로 퍼지는 양은 적습니다.</span></div>
+</div>
+
+<p>알약 하나를 뜯어 보면 약 성분만 들어 있지 않습니다. 대부분은 <strong>부형제</strong>입니다. 부형제는 약효는 없지만 알약을 굳히고, 부서지게 하고, 맛을 가리고, 녹는 속도를 조절하는 재료입니다. 커피 비유로는 설탕·우유·컵에 해당합니다. 부형제를 바꾸면 같은 성분도 다르게 녹고 다르게 흡수됩니다. 그래서 제형 연구는 사실상 “성분은 그대로 두고 부형제와 포장을 바꾸는 연구”인 경우가 많습니다.</p>
+
+<div class="guide">
+  <div class="stick" aria-hidden="true"><svg viewBox="0 0 46 62" width="46" height="62"><circle cx="23" cy="10" r="8" fill="none" stroke="#6b4fa1" stroke-width="3"/><line x1="23" y1="18" x2="23" y2="38" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/><line x1="23" y1="26" x2="8" y2="18" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/><line x1="23" y1="26" x2="38" y2="34" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/><line x1="23" y1="38" x2="13" y2="57" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/><line x1="23" y1="38" x2="33" y2="57" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <div class="say"><b>핵심 질문 하나.</b> 이 약은 원래 어디서 일하게 설계됐을까 — 장 속일까, 몸 전체일까?</div>
+</div>
+
+
+<h2>2. 약이 혈액까지 가는 길</h2>
+<p>먹은 약이 곧바로 피에 들어가는 것은 아닙니다. 알약 하나가 표적 조직에 닿기까지 여덟 단계를 지나고, 단계마다 걸러지는 양이 있습니다. 아래 그림이 그 길입니다. 노란 테두리는 특히 자주 막히는 <strong>병목 단계</strong>입니다.</p>
+
+<div class="j3" id="j3" hidden>
+  <div class="j3-head">
+    <div class="j3-stage" id="j3Stage"><span class="num">1단계</span>입</div>
+    <p class="j3-desc" id="j3Desc">알약을 삼킵니다. 아직 약은 포장 안에 그대로 들어 있습니다.</p>
+  </div>
+  <div class="j3-view" id="j3View" role="img" aria-label="알약이 입에서 식도, 위, 장, 간, 혈액을 거쳐 표적 조직까지 이동하는 3차원 애니메이션. 단계별 설명은 아래 흐름도와 같습니다."></div>
+  <div class="j3-bar" aria-hidden="true"><i id="j3Bar"></i></div>
+  <div class="j3-controls">
+    <button type="button" class="main" id="j3Play">일시정지</button>
+    <button type="button" id="j3Restart">처음부터</button>
+  </div>
+  <div class="j3-steps" id="j3Steps" aria-label="단계 이동"></div>
+  <p class="j3-hint">그림을 좌우로 드래그하면 돌려 볼 수 있습니다. 몸 모양은 이해를 돕기 위한 개념 그림이며, 실제 해부 구조와 비율이 다릅니다. 단계별 자세한 설명은 아래 흐름도에 있습니다.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 640 1020" role="img" aria-label="약이 혈액까지 가는 길 흐름도. 경구 복용, 위에서 풀리기 붕해, 장에서 녹기 용해, 장벽 통과 흡수, 문맥으로 간 이동, 간 통과 초회대사, 전신 혈액, 표적 조직 순서이며 녹기, 장벽 통과, 간 통과가 병목 단계입니다.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b4fa1"/>
+    </marker>
+  </defs>
+
+  <!-- step 1 -->
+  <rect x="60" y="10" width="520" height="88" rx="14" fill="#f4f1fb" stroke="#c9bce8" stroke-width="2"/>
+  <circle cx="105" cy="54" r="20" fill="#6b4fa1"/><text x="105" y="61" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">1</text>
+  <text x="140" y="48" font-size="21" font-weight="800" fill="#1f2430">경구 복용</text>
+  <text x="140" y="76" font-size="16" fill="#3c4452">알약을 삼켜 식도를 거쳐 위로 내려갑니다.</text>
+  <line x1="320" y1="98" x2="320" y2="122" stroke="#6b4fa1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- step 2 -->
+  <rect x="60" y="128" width="520" height="88" rx="14" fill="#f4f1fb" stroke="#c9bce8" stroke-width="2"/>
+  <circle cx="105" cy="172" r="20" fill="#6b4fa1"/><text x="105" y="179" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">2</text>
+  <text x="140" y="166" font-size="21" font-weight="800" fill="#1f2430">위에서 풀리기 (붕해)</text>
+  <text x="140" y="194" font-size="16" fill="#3c4452">알약이 가루로 부서집니다. 서방형은 천천히요.</text>
+  <line x1="320" y1="216" x2="320" y2="240" stroke="#6b4fa1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- step 3 bottleneck -->
+  <rect x="40" y="246" width="560" height="118" rx="14" fill="#fff7e8" stroke="#d9a441" stroke-width="3"/>
+  <circle cx="85" cy="290" r="20" fill="#d9a441"/><text x="85" y="297" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">3</text>
+  <text x="120" y="284" font-size="21" font-weight="800" fill="#1f2430">장에서 녹기 (용해)</text>
+  <rect x="462" y="258" width="118" height="30" rx="15" fill="#d9a441"/>
+  <text x="521" y="279" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">병목 단계</text>
+  <text x="120" y="312" font-size="16" fill="#3c4452">가루가 장 속 물에 녹아야 다음으로 갑니다.</text>
+  <text x="120" y="338" font-size="16" fill="#8a6508">지방 음식 → 담즙 → 미셀이 녹기를 돕습니다.</text>
+  <text x="120" y="358" font-size="15" font-weight="700" fill="#6b4fa1">BCS의 “용해도”가 이 단계를 말합니다.</text>
+  <line x1="320" y1="364" x2="320" y2="388" stroke="#6b4fa1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- step 4 bottleneck -->
+  <rect x="40" y="394" width="560" height="118" rx="14" fill="#fff7e8" stroke="#d9a441" stroke-width="3"/>
+  <circle cx="85" cy="438" r="20" fill="#d9a441"/><text x="85" y="445" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">4</text>
+  <text x="120" y="432" font-size="21" font-weight="800" fill="#1f2430">장벽 통과 (흡수)</text>
+  <rect x="462" y="406" width="118" height="30" rx="15" fill="#d9a441"/>
+  <text x="521" y="427" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">병목 단계</text>
+  <text x="120" y="460" font-size="16" fill="#3c4452">녹은 약만 장 세포를 넘어 피로 들어갑니다.</text>
+  <text x="120" y="486" font-size="16" fill="#3c4452">안 녹은 가루는 그대로 배출될 수 있습니다.</text>
+  <text x="120" y="506" font-size="15" font-weight="700" fill="#6b4fa1">BCS의 “투과도”가 이 단계를 말합니다.</text>
+  <line x1="320" y1="512" x2="320" y2="536" stroke="#6b4fa1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- step 5 -->
+  <rect x="60" y="542" width="520" height="88" rx="14" fill="#f4f1fb" stroke="#c9bce8" stroke-width="2"/>
+  <circle cx="105" cy="586" r="20" fill="#6b4fa1"/><text x="105" y="593" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">5</text>
+  <text x="140" y="580" font-size="21" font-weight="800" fill="#1f2430">문맥으로 간 이동</text>
+  <text x="140" y="608" font-size="16" fill="#3c4452">장에서 온 피는 먼저 간으로 모입니다.</text>
+  <line x1="320" y1="630" x2="320" y2="654" stroke="#6b4fa1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- step 6 bottleneck -->
+  <rect x="40" y="660" width="560" height="118" rx="14" fill="#fff7e8" stroke="#d9a441" stroke-width="3"/>
+  <circle cx="85" cy="704" r="20" fill="#d9a441"/><text x="85" y="711" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">6</text>
+  <text x="120" y="698" font-size="21" font-weight="800" fill="#1f2430">간 통과 (초회대사)</text>
+  <rect x="462" y="672" width="118" height="30" rx="15" fill="#d9a441"/>
+  <text x="521" y="693" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">병목 단계</text>
+  <text x="120" y="726" font-size="16" fill="#3c4452">간이 일부를 분해하고, 일부를 대사체로 바꿉니다.</text>
+  <text x="120" y="752" font-size="16" fill="#8a6508">활성 대사체는 여기서 생겨 실제로 일하기도 합니다.</text>
+  <line x1="320" y1="778" x2="320" y2="802" stroke="#6b4fa1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- step 7 -->
+  <rect x="60" y="808" width="520" height="88" rx="14" fill="#e8eefc" stroke="#a9bde8" stroke-width="2"/>
+  <circle cx="105" cy="852" r="20" fill="#2b4c9b"/><text x="105" y="859" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">7</text>
+  <text x="140" y="846" font-size="21" font-weight="800" fill="#1f2430">전신 혈액</text>
+  <text x="140" y="874" font-size="16" fill="#3c4452">남은 약과 대사체가 온몸을 돕니다.</text>
+  <line x1="320" y1="896" x2="320" y2="920" stroke="#6b4fa1" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- step 8 -->
+  <rect x="60" y="926" width="520" height="88" rx="14" fill="#e6f4ea" stroke="#9ccfae" stroke-width="2"/>
+  <circle cx="105" cy="970" r="20" fill="#1d6b38"/><text x="105" y="977" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">8</text>
+  <text x="140" y="964" font-size="21" font-weight="800" fill="#1f2430">표적 조직</text>
+  <text x="140" y="992" font-size="16" fill="#3c4452">조직에 닿아야 일합니다. 양과 시간이 관건입니다.</text>
+</svg>
+<figcaption>약이 혈액까지 가는 길. 먹은 양 전부가 표적에 닿는 것이 아니라, 녹기·장벽 통과·간 통과 단계에서 걸러진 나머지가 피에 남습니다. BCS 등급은 이 중 녹기(용해도)와 장벽 통과(투과도) 두 단계를 말합니다.</figcaption>
+</figure>
+
+<p>이 그림에서 세 가지만 기억하면 됩니다.</p>
+<ul>
+  <li><strong>녹지 않으면 흡수도 없습니다.</strong> 장벽은 녹은 약만 통과시킵니다. 그래서 물에 안 녹는 약은 첫 병목에서 대부분 걸립니다. 지방이 있는 음식이 담즙 분비를 자극하고, 담즙산이 만드는 미셀이 약을 실어 녹기 단계를 돕는 이유가 여기 있습니다.</li>
+  <li><strong>간은 첫 번째 검문소입니다.</strong> 장에서 흡수된 약은 온몸으로 퍼지기 전에 간을 먼저 지납니다. 여기서 분해되는 양이 많으면 피에 남는 양이 적어집니다. 반대로 간에서 활성 대사체로 바뀌어 실제로 일하는 약도 있습니다. 알벤다졸이 설폭사이드로, 니타조사나이드가 티조사나이드로 바뀌는 경우입니다.</li>
+  <li><strong>BCS는 이 길의 두 단계만 봅니다.</strong> 용해도는 3단계 녹기, 투과도는 4단계 장벽 통과입니다. 간 통과(6단계)나 표적 도달(8단계)은 BCS 등급에 들어 있지 않습니다. 등급이 좋아도 그 뒤 단계에서 걸릴 수 있다는 뜻입니다.</li>
+</ul>
+
+<div class="guide">
+  <div class="stick" aria-hidden="true"><svg viewBox="0 0 46 62" width="46" height="62"><circle cx="23" cy="10" r="8" fill="none" stroke="#6b4fa1" stroke-width="3"/><line x1="23" y1="18" x2="23" y2="38" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/><line x1="23" y1="26" x2="8" y2="18" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/><line x1="23" y1="26" x2="38" y2="34" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/><line x1="23" y1="38" x2="13" y2="57" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/><line x1="23" y1="38" x2="33" y2="57" stroke="#6b4fa1" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <div class="say"><b>그래서 질문이 바뀝니다.</b> “이 성분이 효과가 있나”만이 아니라 “이 포장으로 먹으면, 이 길의 어느 단계에서 얼마나 걸리나”를 같이 봐야 합니다.</div>
+</div>
+
+
+
+<h2>3. 일꾼은 누구인가 — 원래 분자인가, 대사체인가</h2>
+<p>앞 그림의 6단계, 간 통과에서 무슨 일이 일어나는지 조금 더 파 보겠습니다. 여기를 이해하면 “혈중 농도가 올랐다”는 말을 읽는 눈이 달라집니다.</p>
+
+<h3>효소란 무엇인가</h3>
+<p><strong>효소</strong>는 몸속 화학 반응을 빠르게 해 주는 단백질입니다. 자물쇠와 열쇠처럼, 특정 물질만 붙잡아 바꿉니다. 다만 “효소”라고만 하면 침·위액의 소화 효소까지 섞입니다. 약물 대사 이야기에서는 <strong>간 약물대사 효소</strong>(CYP 계열 등)라고 지정해야 오해가 없습니다.</p>
+<p>효소는 간에만 있는 것이 아닙니다. 장벽 세포에도, 혈액에도, 세포 안 곳곳에도 있습니다. 약이 장벽을 통과할 때도 효소가 일부를 바꿀 수 있어, 간에 닿기 전에 이미 대사가 시작되기도 합니다. 그래도 약물 대사의 주 무대는 간입니다. 장에서 흡수된 약이 문맥을 타고 간을 먼저 지나가기 때문에, 양과 속도에서 간이 가장 많이 처리합니다.</p>
+
+<h3>장벽을 통과한 분자와, 간을 나온 대사체는 다릅니다</h3>
+<p>장벽을 통과한 것은 원래 약물 분자입니다. 간 효소를 거치면 그 분자의 구조가 바뀐 <strong>대사체</strong>가 됩니다. 같은 물질이 아닙니다. 비유하면, 장벽을 통과한 건 원본 파일이고 간을 나온 건 편집된 파일입니다. 이름도 성질도 달라집니다.</p>
+<ul>
+  <li><strong>구조가 다릅니다.</strong> 효소가 산소 원자를 붙이거나 떼어 내 분자 모양이 바뀝니다. 알벤다졸에 산소가 붙으면 설폭사이드가 됩니다.</li>
+  <li><strong>성질이 다릅니다.</strong> 대체로 물에 더 잘 녹게 돼 소변으로 나가기 쉬워집니다. 몸이 치우기 쉽게 만드는 과정입니다.</li>
+  <li><strong>약효가 다릅니다.</strong> 원래 약보다 강해지기도 하고(활성 대사체), 사라지기도 합니다(비활성 대사체).</li>
+  <li><strong>일부만 바뀝니다.</strong> 간을 지나는 약 전부가 대사체가 되는 것은 아닙니다. 일부는 원래 분자 그대로 혈액으로 나갑니다. 그 비율은 약과 사람마다 다릅니다.</li>
+</ul>
+<p>그래서 혈중 농도를 잴 때 원래 약과 대사체를 따로 재는 것입니다. 둘은 다른 물질이니까요.</p>
+
+<h3>일꾼은 실험으로 정합니다</h3>
+<p>어느 쪽이 실제로 효과를 내는지는 이름만으로 알 수 없습니다. 암세포에 원래 분자를 넣었을 때와 대사체를 넣었을 때, 어느 쪽이 효과를 내는지 실험으로 봅니다. 그 결과가 약마다 다릅니다.</p>
+
+<div class="tblwrap">
+<table>
+<thead><tr><th>일꾼</th><th>약물</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td data-l=""><span class="drug">원래 분자</span></td><td data-l="약물">이버멕틴</td><td data-l="설명">간에서 대사되긴 하지만, 효과를 내는 것은 이버멕틴 분자 자체입니다. 혈중 농도도 이버멕틴 자체를 재는 것이 기준입니다. <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/050742s023lbl.pdf">FDA 허가 문서</a></td></tr>
+<tr><td data-l=""><span class="drug">원래 분자</span></td><td data-l="약물">메트포르민</td><td data-l="설명">간 대사가 거의 없어 원래 분자 그대로 일하고 그대로 배설됩니다.</td></tr>
+<tr><td data-l=""><span class="drug">대사체</span></td><td data-l="약물">알벤다졸 → 설폭사이드</td><td data-l="설명">몸으로 흡수된 뒤 활성 대사체 설폭사이드로 바뀌어 일합니다. 음식과 함께할 때 최대 5배라는 수치도 이 대사체의 농도입니다. <a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2d6856a3-583e-41d4-b73d-6867cbb9778c">허가 문서</a></td></tr>
+<tr><td data-l=""><span class="drug">대사체</span></td><td data-l="약물">니타조사나이드 → 티조사나이드</td><td data-l="설명">먹은 뒤 활성 대사체 티조사나이드로 빠르게 바뀌어 일합니다.</td></tr>
+<tr><td data-l=""><span class="drug">둘 다</span></td><td data-l="약물">이트라코나졸 + 하이드록시이트라코나졸</td><td data-l="설명">원래 분자와 활성 대사체가 함께 일합니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11529195/">제형 문헌</a></td></tr>
+<tr><td data-l=""><span class="drug">둘 다 후보</span></td><td data-l="약물">펜벤다졸 · 옥스펜다졸</td><td data-l="설명">펜벤다졸 자체와 설폭사이드 대사체 옥스펜다졸 모두 일꾼 후보입니다. 다음 단계인 펜벤다졸 설폰은 구충 기준으로는 비활성에 가깝습니다. 세 물질의 혈중 노출을 따로 잰 연구가 있습니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11103997/">대사체 측정 연구</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p><strong>핵심 한 줄.</strong> “혈중 농도가 올랐다”는 말을 볼 때, <strong>어느 물질의 농도인지</strong>와 <strong>실험에서 쓴 물질이 같은 것인지</strong> 확인해야 합니다. 일꾼이 대사체인데 원래 약만 쟀으면 실제 효과를 못 본 것이고, 반대도 마찬가지입니다. 세포실험은 펜벤다졸로 했는데 몸속에는 설폰이 많다면, 그 실험 결과를 그대로 옮길 수 없습니다.</p>
+</div>
+
+<h3>사람마다 다르고, 미생물까지 겹칩니다</h3>
+<p>효소의 양과 유전형은 사람마다 다릅니다. 거기에 장내 미생물도 효소를 갖고 있어, 간에 닿기 전에 장 미생물이 먼저 약을 바꾸기도 합니다. 미생물 구성 역시 사람마다 다릅니다.</p>
+
+<h3>간 효소의 양은 항상 일정하지 않습니다</h3>
+<p>같은 사람이라도 시점에 따라 효소의 양과 활성이 달라집니다.</p>
+<ul>
+  <li><strong>유전</strong> — 타고난 효소의 양과 활성이 사람마다 달라, 같은 약을 먹어도 대사 속도가 몇 배 차이 나기도 합니다.</li>
+  <li><strong>유도</strong> — 어떤 약이나 음식은 효소 생산을 늘립니다. 대표적으로 세인트존스워트(허브)는 CYP3A4를 늘려 다른 약의 효과를 떨어뜨릴 수 있습니다.</li>
+  <li><strong>억제</strong> — 반대로 효소를 막는 약도 있습니다. 이트라코나졸은 CYP3A4를 강하게 막아 다른 약의 농도를 올릴 수 있고, 자몽 주스는 장벽 효소를 막습니다.</li>
+  <li><strong>간 상태와 시간</strong> — 간염, 간경변, 나이, 염증이 있으면 효소가 줄 수 있고, 하루 중에도 식사 후에도 조금씩 변합니다.</li>
+</ul>
+<p>쉽게 풀어 쓰면, 약을 처리하는 일꾼의 수가 고정돼 있지 않다는 뜻입니다. 계산에 넣는 효소 양이라는 입력값 자체가 움직입니다.</p>
+
+<h3>일부만 바뀌기 때문에, 그 비율을 계산합니다</h3>
+<p>간에서 약 전부가 대사체로 바뀌는 것은 아닙니다. 일부는 효소에 붙잡혀 대사체로 바뀌고, 일부는 원래 분자 그대로 지나갑니다. 효소가 여럿이면 어느 효소가 얼마나 차지하는지에 따라 대사체의 종류와 양이 달라지고, 농도가 높으면 효소가 포화돼 비율이 또 바뀝니다.</p>
+<p>그래서 계산의 목적은 “전부 바뀐다”를 확인하는 것이 아니라, <strong>얼마나, 어느 효소로, 얼마나 빨리 바뀌는가</strong>를 아는 것입니다. 그 비율을 알면 원하는 혈중 농도에 닿는 용량, 대사 속도에 맞는 복용 간격, 같은 효소를 쓰는 다른 약과의 상호작용, 효소 유전형이 다른 사람에게 맞춘 조정을 예측하는 데 도움이 됩니다.</p>
+<p><span class="ai">AI 판단</span> 다만 이것은 복용법을 계산만으로 정할 수 있다는 뜻이 아닙니다. 간 효소 경쟁은 전체 그림의 한 층이고, 녹기·장벽·장 미생물까지 겹치면 예측은 더 복잡해집니다. 계산은 임상시험 전에 후보를 좁히는 도구이고, 실제 사람에서의 확인을 대신하지 않습니다.</p>
+<p><span class="ai">AI 판단</span> 그래서 계산만으로 개인의 결과를 정확히 맞히기는 어렵고, 실제로 혈중 농도를 재 봐야 아는 부분이 남습니다. 다만 집단의 평균과 범위는 임상 자료와 계산으로 예측할 수 있습니다. “먹어 봐야 안다”가 전부는 아니고, “계산하면 정확히 안다”도 아닙니다.</p>
+<p>참고로, 간 효소 여럿이 약 하나를 두고 경쟁할 때 각 효소가 얼마나 차지하는지를 간단한 식으로 계산하려는 연구도 나왔습니다. 김재경 교수팀의 NtQSSA 프리프린트인데, 간에서의 대사체 배분을 계산하는 도구 이야기이지 어떤 약이 듣는다는 근거는 아닙니다. 동료심사 전 단계입니다. <a href="https://doi.org/10.64898/2026.12.14.774061">프리프린트 원문</a></p>
+
+<h2>4. 원래 용도에 맞는 판매 제형 — 약물 11종</h2>
+<p>우리 커뮤니티가 자주 보는 용도변경 약물 열한 종이 지금 어떤 형태로 팔리고, 왜 그렇게 만들었는지 정리했습니다. 분류 표시는 원래 설계가 일하는 자리입니다.</p>
+
+<div class="cards">
+
+<div class="card"><span class="tag t-gut">장 속에서 일하게 설계</span><h3>메벤다졸</h3><p class="use">원래 용도: 장 기생충 구충제</p><dl>
+<dt>파는 형태</dt><dd>씹어 먹는 츄어블 정제.</dd>
+<dt>왜 이렇게 만들었나</dt><dd>장 속 기생충이 표적이라, 몸으로 흡수되는 양이 적다고 허가 문서(DailyMed)에 적혀 있습니다. 결과적으로 장에서 일하는 약이 됐습니다. <a href="https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fa778759-2b9a-4446-ba06-d3c486019e79">출처</a></dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 암 연구는 장 밖 조직까지 닿기를 바라는데, 원래 설계는 정반대 방향입니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-body">몸으로 들어가 일하게 설계</span><h3>알벤다졸</h3><p class="use">원래 용도: 기생충 구충제 (일부 조직 기생충 포함)</p><dl>
+<dt>파는 형태</dt><dd>필름코팅 정제.</dd>
+<dt>왜 이렇게 만들었나</dt><dd>몸으로 흡수된 뒤 활성 대사체(설폭사이드)로 바뀌어 일합니다. 허가 문서에는 음식과 함께할 때 이 대사체의 혈중 농도가 평균 최대 5배까지 높아진다고 적혀 있습니다. <a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2d6856a3-583e-41d4-b73d-6867cbb9778c">출처</a></dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 흡수가 음식 조건에 크게 흔들리는 약이라, 혈중 농도를 일정하게 유지하려는 목적과는 맞지 않습니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-vet">동물용만 있음</span><h3>펜벤다졸</h3><p class="use">원래 용도: 동물 구충제</p><dl>
+<dt>파는 형태</dt><dd>동물용 과립·현탁액·페이스트. 사람용 허가는 없습니다. <a href="https://www.vet-dose.com/fenbendazole/">출처</a></dd>
+<dt>왜 이렇게 만들었나</dt><dd>동물의 장 기생충을 겨냥한 제형이라, 사람 몸에서의 흡수를 전제로 설계·검증된 제품이 아닙니다.</dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 사람용 제형 자체가 없다는 것이 다른 약들과 가장 다른 점입니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-gut">장 속에서 일하게 설계</span><h3>니클로사마이드</h3><p class="use">원래 용도: 촌충 구충제</p><dl>
+<dt>파는 형태</dt><dd>츄어블 정제.</dd>
+<dt>왜 이렇게 만들었나</dt><dd>제품정보(Yomesan)에 장관에서 유의하게 흡수되지 않는다고 적혀 있습니다. 장 속 촌충만 죽이면 되니, 결과적으로 흡수되지 않는 약이 됐습니다. (AI 판단) <a href="https://www.medinsert.co.za/pi/yomesan-chewable-tablets/">출처</a></dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 열한 종 중 “원래 설계와 항암 목적의 어긋남”이 가장 선명한 사례입니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-body">몸으로 들어가 일하게 설계</span><h3>이버멕틴</h3><p class="use">원래 용도: 기생충 구충제 · 피부 질환</p><dl>
+<dt>파는 형태</dt><dd>먹는 정제와 피부에 바르는 외용 로션, 두 가지가 있습니다. <span class="small">(개별 제품정보 링크 미확인)</span></dd>
+<dt>왜 이렇게 만들었나</dt><dd>같은 성분이라도 표적이 몸속 기생충이면 정제, 피부면 로션으로 포장을 나눈 사례입니다.</dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 제형이 표적 부위를 따라간다는 원칙을 보여 주는 예입니다. 암이라는 새 표적에는 그에 맞는 포장이 따로 필요하다는 뜻이기도 합니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-body">몸으로 들어가 일하게 설계</span><h3>이트라코나졸</h3><p class="use">원래 용도: 항진균제 (곰팡이 감염)</p><dl>
+<dt>파는 형태</dt><dd>일반 캡슐, 경구액, SUBA 제형 세 가지가 있습니다.</dd>
+<dt>왜 이렇게 만들었나</dt><dd>물에 잘 안 녹는 약이라 흡수가 들쭉날쭉했습니다. 일반 캡슐은 음식과 위산 조건에 흡수가 좌우되고, 경구액은 HP-β-CD라는 부형제로 녹여 빈속 흡수를 좋게 했으며, SUBA는 고분자에 분산시켜 생체이용률을 높인 제형입니다. 세 제형은 서로 바꿔 쓸 수 없다고 명시돼 있습니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11529195/">출처</a></dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 같은 성분이어도 포장이 다르면 몸에 들어가는 양이 달라진다는 것을 허가 문서가 공식으로 인정한 사례입니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-body">몸으로 들어가 일하게 설계</span><h3>디설피람</h3><p class="use">원래 용도: 알코올 의존 치료 보조</p><dl>
+<dt>파는 형태</dt><dd>정제. <span class="small">(개별 제품정보 링크 미확인)</span></dd>
+<dt>왜 이렇게 만들었나</dt><dd>몸으로 흡수돼 알코올 분해 효소를 막는 것이 목적이라, 먹는 정제 하나로 충분하게 설계됐습니다.</dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 물에 잘 안 녹는 성질(아래 BCS 2등급) 때문에, 다른 표적을 노리면 녹이는 문제가 다시 등장합니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-body">몸으로 들어가 일하게 설계</span><h3>메트포르민</h3><p class="use">원래 용도: 제2형 당뇨병</p><dl>
+<dt>파는 형태</dt><dd>일반 정제와 서방형 정제가 있습니다.</dd>
+<dt>왜 이렇게 만들었나</dt><dd>서방형은 약이 천천히 풀리도록 만든 포장으로, 먹는 횟수를 줄이고 위장 불편을 덜기 위한 설계입니다. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d4b8620-5e99-4d12-b4f2-e9967b627b57">출처</a></dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 이 약의 병목은 녹기가 아니라 장벽 통과 쪽이라(아래 BCS 3등급), 다른 약들과 문제의 종류가 다릅니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-body">몸으로 들어가 일하게 설계</span><h3>독시사이클린</h3><p class="use">원래 용도: 항생제</p><dl>
+<dt>파는 형태</dt><dd>염(鹽) 형태에 따라 캡슐·정제·현탁액으로 나뉩니다. <span class="small">(개별 제품정보 링크 미확인)</span></dd>
+<dt>왜 이렇게 만들었나</dt><dd>같은 성분이라도 어떤 염으로 만드느냐에 따라 녹는 성질과 자극이 달라져, 용도에 맞게 골라 씁니다.</dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 아래 BCS 1등급으로, 열한 종 중 녹기·통과 병목이 가장 적은 약입니다. 제형보다 다른 질문이 앞서는 경우입니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-body">몸으로 들어가 일하게 설계</span><h3>시메티딘</h3><p class="use">원래 용도: 위산 억제 (궤양·역류)</p><dl>
+<dt>파는 형태</dt><dd>정제와 액체가 있습니다. <span class="small">(개별 제품정보 링크 미확인)</span></dd>
+<dt>왜 이렇게 만들었나</dt><dd>잘 녹는 약이라 액체 제형도 만들 수 있었고, 삼키기 어려운 사람을 위한 선택지가 됐습니다.</dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 잘 녹지만 장벽 통과가 병목인 BCS 3등급이라, “녹이면 된다”는 접근이 통하지 않는 유형입니다.</dd></dl></div>
+
+<div class="card"><span class="tag t-gut">장 감염 표적 · 대사체가 일꾼</span><h3>니타조사나이드</h3><p class="use">원래 용도: 장 기생충·원충 치료</p><dl>
+<dt>파는 형태</dt><dd>정제와 현탁액. <span class="small">(개별 제품정보 링크 미확인)</span></dd>
+<dt>왜 이렇게 만들었나</dt><dd>먹은 뒤 활성 대사체 티조사나이드로 빠르게 바뀌어 일합니다. 장 감염이 표적이지만, 대사체 티조사나이드는 혈중에도 상당량 존재합니다.</dd>
+<dt>어긋나는 지점</dt><dd><span class="ai">AI 판단</span> 원래 약이 아니라 대사체가 실제 일꾼이라, 혈중에서 무엇을 재야 하는지부터 달라지는 사례입니다.</dd></dl></div>
+
+</div>
+
+<h2>5. BCS — 녹기와 통과, 두 관문으로 나누는 분류</h2>
+<p>먹은 약이 피까지 가려면 두 관문을 지나야 합니다. 첫째, 장 속 물에 <strong>녹아야</strong> 합니다. 둘째, 장벽을 <strong>통과해</strong> 피로 넘어가야 합니다. <strong>BCS</strong>(Biopharmaceutics Classification System, 생물약제학 분류체계)는 이 두 가지를 기준으로 약을 네 등급으로 나누는 분류입니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2292816/">정의 출처</a></p>
+
+<h3>이 등급은 원래 돈 아끼려고 만든 분류였습니다</h3>
+<p>BCS는 1995년 미국 미시간대의 Gordon Amidon 교수팀이 제안했습니다. 출발점은 의학이 아니라 규제 비용이었습니다. 제네릭 약을 만들 때마다 사람에게 먹여 오리지널과 같은지 확인하는 생물학적 동등성 시험을 해야 했는데, 이 시험이 비싸고 오래 걸렸습니다.</p>
+<p>Amidon의 질문은 단순했습니다. “잘 녹고 장벽도 잘 통과하는 약이라면, 사람 시험 대신 시험관에서 녹는 속도만 재도 충분하지 않나?” 이 생각이 받아들여져, 미국 FDA는 2000년에 조건을 갖춘 1등급 약은 사람 동등성 시험을 면제해 주는 <strong>바이오웨이버</strong> 제도를 만들었습니다. <a href="https://www.contractpharma.com/the-biopharmaceutics-classification-system/">BCS 역사와 바이오웨이버</a> · <a href="https://www.americanpharmaceuticalreview.com/Featured-Articles/115933-The-Biopharmaceutics-Classification-System-Canary-in-the-Coal-Mine-for-Regulatory-Science/">규제 도구로서의 BCS</a></p>
+<p>원래는 규제와 비용 절감을 위한 분류였는데, 써 보니 약이 어디서 막히는지를 알려 주는 <strong>병목 지도</strong> 역할까지 하게 됐습니다. 우리처럼 용도변경 약물을 읽는 사람에게는 이쪽이 더 쓸모 있습니다.</p>
+<p>읽을 때 주의할 점이 세 가지 있습니다.</p>
+<ul>
+  <li><strong>먹는 약 전용입니다.</strong> BCS는 경구용 성분의 분류라, 주사나 연고에는 등급이 없습니다.</li>
+  <li><strong>등급은 제형이 아니라 성분 기준입니다.</strong> 같은 성분이면 캡슐이든 알약이든 등급은 같습니다. 제형은 그 병목을 얼마나 넘는가의 문제입니다.</li>
+  <li><strong>기준은 원래 용량 기준입니다.</strong> 현재 기준으로는 “잘 녹는다”는 최고 용량이 물 한 컵(250mL)에 녹는다는 뜻이고, “잘 통과한다”는 먹은 양의 85% 이상이 흡수된다는 뜻입니다. 원래보다 훨씬 많은 양을 노리는 상황에서는 녹기 병목이 더 심해질 수 있습니다.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 640 420" role="img" aria-label="BCS 네 등급 2x2 그림. 가로축은 장벽 통과, 세로축은 녹기. 1등급 잘 녹고 잘 통과, 2등급 안 녹고 잘 통과, 3등급 잘 녹고 통과 어려움, 4등급 둘 다 어려움.">
+  <rect x="150" y="30" width="220" height="160" rx="12" fill="#e8eefc" stroke="#a9bde8" stroke-width="2"/>
+  <rect x="380" y="30" width="220" height="160" rx="12" fill="#e6f4ea" stroke="#9ccfae" stroke-width="2"/>
+  <rect x="150" y="200" width="220" height="160" rx="12" fill="#fdecea" stroke="#e5a49d" stroke-width="2"/>
+  <rect x="380" y="200" width="220" height="160" rx="12" fill="#fdf3d7" stroke="#e3c878" stroke-width="2"/>
+  <text x="260" y="80" text-anchor="middle" font-size="24" font-weight="800" fill="#2b4c9b">3등급</text>
+  <text x="260" y="112" text-anchor="middle" font-size="17" fill="#333a47">잘 녹고, 통과 어려움</text>
+  <text x="260" y="140" text-anchor="middle" font-size="15" fill="#5b6472">병목: 통과</text>
+  <text x="490" y="80" text-anchor="middle" font-size="24" font-weight="800" fill="#1d6b38">1등급</text>
+  <text x="490" y="112" text-anchor="middle" font-size="17" fill="#333a47">잘 녹고, 잘 통과</text>
+  <text x="490" y="140" text-anchor="middle" font-size="15" fill="#5b6472">병목: 없음</text>
+  <text x="260" y="250" text-anchor="middle" font-size="24" font-weight="800" fill="#a12b20">4등급</text>
+  <text x="260" y="282" text-anchor="middle" font-size="17" fill="#333a47">안 녹고, 통과도 어려움</text>
+  <text x="260" y="310" text-anchor="middle" font-size="15" fill="#5b6472">병목: 둘 다</text>
+  <text x="490" y="250" text-anchor="middle" font-size="24" font-weight="800" fill="#8a6508">2등급</text>
+  <text x="490" y="282" text-anchor="middle" font-size="17" fill="#333a47">안 녹고, 잘 통과</text>
+  <text x="490" y="310" text-anchor="middle" font-size="15" fill="#5b6472">병목: 녹기</text>
+  <text x="375" y="395" text-anchor="middle" font-size="16" font-weight="700" fill="#333a47">장벽 통과 →</text>
+  <text x="60" y="195" text-anchor="middle" font-size="16" font-weight="700" fill="#333a47" transform="rotate(-90 60 195)">녹기 →</text>
+</svg>
+<figcaption>BCS 네 등급. 위쪽일수록 잘 녹고, 오른쪽일수록 장벽을 잘 통과합니다. 제형 기술이 주로 싸우는 상대는 아래쪽 칸(2·4등급)의 “녹기” 병목입니다.</figcaption>
+</figure>
+
+<ul>
+<li><strong>1등급</strong> — 잘 녹고 잘 통과합니다. 포장을 크게 손보지 않아도 몸에 잘 들어갑니다.</li>
+<li><strong>2등급</strong> — 안 녹지만, 일단 녹으면 잘 통과합니다. 녹이기만 하면 길이 열리는 유형이라 제형 연구가 가장 몰립니다.</li>
+<li><strong>3등급</strong> — 잘 녹지만 장벽 통과가 어렵습니다. 녹이는 기술로는 해결이 안 됩니다.</li>
+<li><strong>4등급</strong> — 녹기도, 통과도 어렵습니다. 두 관문을 모두 상대해야 합니다.</li>
+</ul>
+
+<h3>용도변경 약물 11종의 BCS 등급표</h3>
+<p>병목 버튼을 누르면 해당 약만 남습니다. 등급 근거는 BCS 약물 목록 문헌을 기본으로 했고, 분류가 갈리는 약은 그 사실을 적었습니다.</p>
+<div class="filters" role="group" aria-label="병목으로 거르기">
+  <button type="button" data-f="all" aria-pressed="true">전체 11종</button>
+  <button type="button" data-f="녹기" aria-pressed="false">병목: 녹기</button>
+  <button type="button" data-f="통과" aria-pressed="false">병목: 통과</button>
+  <button type="button" data-f="둘 다" aria-pressed="false">병목: 둘 다 가능</button>
+  <button type="button" data-f="없음" aria-pressed="false">병목 없음</button>
+</div>
+<div class="tblwrap">
+<table>
+<thead><tr><th>약물</th><th>원래 용도</th><th>BCS 등급</th><th>병목</th><th>근거</th></tr></thead>
+<tbody>
+<tr data-b="둘 다"><td data-l=""><span class="drug">메벤다졸</span></td><td data-l="원래 용도">장 기생충 구충제</td><td data-l="BCS 등급"><span class="grade g2">2등급</span> 또는 <span class="grade g4">4등급</span></td><td data-l="병목">녹기 (문헌에 따라 통과도)</td><td data-l="근거">문헌 분류가 갈림 <a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">BCS 목록</a></td></tr>
+<tr data-b="녹기"><td data-l=""><span class="drug">알벤다졸</span></td><td data-l="원래 용도">기생충 구충제</td><td data-l="BCS 등급"><span class="grade g2">2등급</span> <span class="small">(일부 문헌 2/4)</span></td><td data-l="병목">녹기</td><td data-l="근거"><a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">BCS 목록</a></td></tr>
+<tr data-b="녹기"><td data-l=""><span class="drug">펜벤다졸</span></td><td data-l="원래 용도">동물 구충제</td><td data-l="BCS 등급"><span class="grade gx">미확인</span></td><td data-l="병목">녹기 (추정)</td><td data-l="근거">사람 기준 분류 없음 <a href="https://www.vet-dose.com/fenbendazole/">동물용 자료</a></td></tr>
+<tr data-b="녹기"><td data-l=""><span class="drug">니클로사마이드</span></td><td data-l="원래 용도">촌충 구충제</td><td data-l="BCS 등급"><span class="grade g2">2등급 또는 4등급</span> (문헌 분류 갈림)</td><td data-l="병목">녹기</td><td data-l="근거"><a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">BCS 목록</a></td></tr>
+<tr data-b="녹기"><td data-l=""><span class="drug">이버멕틴</span></td><td data-l="원래 용도">기생충 구충제</td><td data-l="BCS 등급"><span class="grade g2">2등급 또는 4등급</span> (문헌 분류 갈림)</td><td data-l="병목">녹기</td><td data-l="근거"><a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">BCS 목록</a></td></tr>
+<tr data-b="녹기"><td data-l=""><span class="drug">이트라코나졸</span></td><td data-l="원래 용도">항진균제</td><td data-l="BCS 등급"><span class="grade g2">2등급 또는 4등급</span> (문헌 분류 갈림)</td><td data-l="병목">녹기</td><td data-l="근거"><a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">BCS 목록</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11529195/">SUBA 문헌</a></td></tr>
+<tr data-b="녹기"><td data-l=""><span class="drug">디설피람</span></td><td data-l="원래 용도">알코올 의존 보조</td><td data-l="BCS 등급"><span class="grade g2">2등급</span> <span class="small">(일부 표에서 다르게 표기)</span></td><td data-l="병목">녹기</td><td data-l="근거"><a href="https://link.springer.com/article/10.1007/s11095-025-03964-7">Springer 문헌</a></td></tr>
+<tr data-b="통과"><td data-l=""><span class="drug">메트포르민</span></td><td data-l="원래 용도">제2형 당뇨병</td><td data-l="BCS 등급"><span class="grade g3">3등급</span></td><td data-l="병목">통과</td><td data-l="근거"><a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">BCS 목록</a></td></tr>
+<tr data-b="없음"><td data-l=""><span class="drug">독시사이클린</span></td><td data-l="원래 용도">항생제</td><td data-l="BCS 등급"><span class="grade g1">1등급</span> <span class="small">(하이클레이트 기준)</span></td><td data-l="병목">없음</td><td data-l="근거"><a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">BCS 목록</a></td></tr>
+<tr data-b="통과"><td data-l=""><span class="drug">시메티딘</span></td><td data-l="원래 용도">위산 억제</td><td data-l="BCS 등급"><span class="grade g3">3등급</span></td><td data-l="병목">통과</td><td data-l="근거"><a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">BCS 목록</a></td></tr>
+<tr data-b="녹기"><td data-l=""><span class="drug">니타조사나이드</span></td><td data-l="원래 용도">장 기생충·원충</td><td data-l="BCS 등급"><span class="grade g2">2등급 또는 4등급</span> (문헌 분류 갈림)</td><td data-l="병목">녹기</td><td data-l="근거"><a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">BCS 목록</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p><strong>표를 읽을 때 주의.</strong> BCS 등급은 “약이 좋다/나쁘다”는 점수가 아닙니다. 어디서 막히는지를 알려 주는 지도입니다. 또 메벤다졸처럼 문헌마다 분류가 갈리는 약이 있고, 펜벤다졸은 사람 기준 분류 자체가 없습니다. 등급 하나로 흡수량을 단정할 수 없습니다.</p>
+</div>
+
+<p><span class="ai">AI 판단</span> 표에서 보이는 큰 그림은 이렇습니다. 열한 종 중 다섯 종이 2등급으로 분류되고, 분류가 갈리는 메벤다졸·니타조사나이드까지 2등급으로 보면 최대 일곱 종입니다. 즉 “안 녹는 것”이 병목인 약이 가장 많습니다. 구충제 출신이 많은 목록이라 우연이 아닙니다. 장 속에서 일하면 되는 약은 잘 녹을 필요가 없었고, 그래서 안 녹는 성질이 그대로 남았습니다. 제형 연구가 이 약들에 몰리는 이유가 여기에 있습니다.</p>
+
+<h2>6. 정리 — 그래서 제형 연구가 왜 필요한가</h2>
+<p>지금 파는 약의 포장은 원래 병에 맞춰 설계됐습니다. 표적이 장 속이면 흡수되지 않는 포장이 정답이었고, 표적이 몸 전체여도 음식·위산 조건에 흔들리는 포장이 그대로 팔려 왔습니다. 암이라는 새 표적을 노리는 연구는, 성분의 가능성 이전에 “이 포장으로 몸에 얼마나 들어가는가”라는 질문부터 다시 풀어야 합니다.</p>
+<p>그래서 다음 문서들이 이어집니다. 녹이는 재료(부형제)의 세계와, 녹이려는 기술들이 시대마다 어떻게 유행하고 사라졌는지를 다룹니다.</p>
+
+<div class="next">
+  <a href="2026-12-16_excipient_cyclodextrin-three-types.html"><b>다음 1 · 부형제와 사이클로덱스트린 3종 비교</b><span>녹이는 재료는 무엇이고, β-CD·HP-β-CD·메틸-β-CD는 어떻게 다른가. 다섯 관문 이야기도 여기서 이어집니다.</span></a>
+  <a href="2026-12-16_formulation-technology-trends.html"><b>다음 2 · 제형 기술 유행 흐름</b><span>리포솜부터 MOF까지, 물에 안 녹는 약을 몸에 넣으려 한 60년의 유행과 승인까지 간 기술의 구분.</span></a>
+</div>
+
+<h2>출처</h2>
+<ul class="sources">
+<li>BCS 정의와 분류 기준 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2292816/">PMC2292816</a></li>
+<li>BCS 역사와 바이오웨이버 (Amidon 1995 제안, FDA 2000년 지침) — <a href="https://www.contractpharma.com/the-biopharmaceutics-classification-system/">Contract Pharma</a> · <a href="https://www.americanpharmaceuticalreview.com/Featured-Articles/115933-The-Biopharmaceutics-Classification-System-Canary-in-the-Coal-Mine-for-Regulatory-Science/">American Pharmaceutical Review</a></li>
+<li>BCS 약물별 등급 목록 — <a href="https://web.pharmacyboardkenya.org/download/biopharmaceutics-classification-system-bcs-of-various-drug-substance/?wpdmdl=9618&amp;refresh=69e557101d7691776637712&amp;ind=1758576894715&amp;filename=BIOPHARMACEUTICS-CLASSIFICATION-SYSTEM-BCS-OF-VARIOUS-DRUG-SUBSTANCE-.pdf">Biopharmaceutics Classification System of Various Drug Substance (PDF)</a></li>
+<li>메벤다졸 허가 문서 — <a href="https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fa778759-2b9a-4446-ba06-d3c486019e79">DailyMed</a></li>
+<li>알벤다졸 허가 문서 (음식과 활성 대사체 혈중 농도) — <a href="https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2d6856a3-583e-41d4-b73d-6867cbb9778c">DailyMed</a></li>
+<li>니클로사마이드 제품정보 (장관에서 유의하게 흡수되지 않음) — <a href="https://www.medinsert.co.za/pi/yomesan-chewable-tablets/">Yomesan 츄어블 정제</a></li>
+<li>이트라코나졸 제형 비교와 SUBA — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11529195/">PMC11529195</a></li>
+<li>메트포르민 서방형 허가 문서 — <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d4b8620-5e99-4d12-b4f2-e9967b627b57">DailyMed</a></li>
+<li>펜벤다졸 동물용 제형 — <a href="https://www.vet-dose.com/fenbendazole/">vet-dose.com</a></li>
+<li>이버멕틴 대사·혈중 농도 (원래 분자 기준) — <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/050742s023lbl.pdf">FDA 허가 문서 (Stromectol)</a></li>
+<li>펜벤다졸 대사체 (옥스펜다졸·설폰) 측정 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11103997/">Ding 등, BMC Veterinary Research 2024</a></li>
+<li>간 효소 경쟁 계산 수식 NtQSSA (프리프린트, 동료심사 전) — <a href="https://doi.org/10.64898/2026.12.14.774061">Yang 등, bioRxiv</a></li>
+<li>디설피람 BCS 분류 — <a href="https://link.springer.com/article/10.1007/s11095-025-03964-7">Springer, Pharmaceutical Research</a></li>
+</ul>
+<p class="small">이버멕틴·독시사이클린·시메티딘·니타조사나이드·디설피람의 판매 형태는 일반 허가 제형 기준이며, 개별 제품정보 링크는 확인되지 않아 표기하지 않았습니다. 펜벤다졸의 사람 기준 BCS 등급은 미확인입니다.</p>
+
+<footer>
+<p>꿈많은사람2 · 2026-12-16</p>
+<p>이 글은 교육용 정리이며 의학 조언이 아닙니다. 이 글에 나오는 약들은 암 치료용으로 허가된 약이 아니며, 복용이나 제조를 권유하지 않습니다. 치료 결정은 담당 의료진과 상의하시기 바랍니다.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filters button');
+  var rows=document.querySelectorAll('tbody tr');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-f');
+      rows.forEach(function(r){
+        r.hidden = !(f==='all' || r.getAttribute('data-b')===f);
+      });
+    });
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('j3');
+  if(!box || !window.THREE) return;
+  var view=document.getElementById('j3View');
+  var stageEl=document.getElementById('j3Stage');
+  var descEl=document.getElementById('j3Desc');
+  var barEl=document.getElementById('j3Bar');
+  var playBtn=document.getElementById('j3Play');
+  var restartBtn=document.getElementById('j3Restart');
+  var stepsEl=document.getElementById('j3Steps');
+
+  var STAGES=[
+    {name:'입',            desc:'알약을 삼킵니다. 아직 약은 포장 안에 그대로 들어 있습니다.', neck:false, w:1.0, anchor:[0,3.15,0]},
+    {name:'식도',          desc:'알약이 식도를 거쳐 위로 내려갑니다.', neck:false, w:1.0, anchor:[0,2.3,0]},
+    {name:'위에서 풀리기 (붕해)', desc:'알약 포장이 풀려 가루 입자로 흩어집니다. 서방형은 이 과정이 천천히 일어납니다.', neck:false, w:1.5, anchor:[0.38,1.25,0]},
+    {name:'장에서 녹기 (용해)',   desc:'가루가 장 속 물에 녹아야 다음으로 갑니다. 지방 음식이 부르는 담즙 미셀이 이 단계를 돕습니다. BCS의 “용해도”가 이 단계입니다.', neck:true, w:1.7, anchor:[0,0.45,0]},
+    {name:'장벽 통과 (흡수)',     desc:'녹은 약만 장벽을 넘어 피로 들어갑니다. 안 녹은 가루는 그대로 배출될 수 있습니다. BCS의 “투과도”가 이 단계입니다.', neck:true, w:1.5, anchor:[0.35,-0.5,0]},
+    {name:'간 통과 (초회대사)',   desc:'장에서 온 피는 문맥으로 먼저 간에 모입니다. 간이 일부를 분해하고, 일부를 대사체로 바꿉니다. 색이 바뀐 입자가 대사체입니다.', neck:true, w:1.6, anchor:[-0.45,1.35,0]},
+    {name:'혈액',          desc:'병목을 통과해 남은 약과 대사체가 전신 혈액을 돕니다. 먹은 양 전부가 아닙니다.', neck:false, w:1.3, anchor:[-0.2,-0.9,0]},
+    {name:'표적 조직',     desc:'조직에 닿아야 일합니다. 얼마나, 얼마나 오래 닿는지가 관건입니다.', neck:false, w:1.4, anchor:[-0.55,-2.95,0]}
+  ];
+  var totalW=0,i;
+  for(i=0;i<STAGES.length;i++) totalW+=STAGES[i].w;
+  var bounds=[0];
+  for(i=0;i<STAGES.length;i++) bounds.push(bounds[i]+STAGES[i].w/totalW);
+
+  var renderer;
+  try{
+    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  }catch(e){ return; }
+  if(!renderer) return;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  view.appendChild(renderer.domElement);
+
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(40,0.78,0.1,100);
+  camera.position.set(0,0.05,12.4);
+  camera.lookAt(0,0,0);
+  scene.add(new THREE.AmbientLight(0xffffff,0.8));
+  var dir=new THREE.DirectionalLight(0xffffff,0.75);
+  dir.position.set(3,5,6); scene.add(dir);
+  var dir2=new THREE.DirectionalLight(0xd9ccff,0.35);
+  dir2.position.set(-4,-2,4); scene.add(dir2);
+
+  var group=new THREE.Group();
+  scene.add(group);
+
+  function mat(color,opacity){
+    return new THREE.MeshStandardMaterial({color:color,roughness:0.55,metalness:0.02,transparent:true,opacity:opacity});
+  }
+  function blob(x,y,z,sx,sy,sz,color,opacity,rz){
+    var m=new THREE.Mesh(new THREE.SphereGeometry(1,36,24),mat(color,opacity));
+    m.position.set(x,y,z); m.scale.set(sx,sy,sz);
+    if(rz) m.rotation.z=rz;
+    group.add(m); return m;
+  }
+  function tube(points,radius,color,opacity){
+    var pts=points.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]||0);});
+    var curve=new THREE.CatmullRomCurve3(pts);
+    var m=new THREE.Mesh(new THREE.TubeGeometry(curve,64,radius,12,false),mat(color,opacity));
+    group.add(m); return m;
+  }
+
+  // 사람 몸 실루엣 (배경, 직접 그린 윤곽)
+  var halfOutline=[[0,4.12],[0.34,4.05],[0.56,3.72],[0.55,3.3],[0.4,2.95],[0.27,2.7],
+    [0.55,2.55],[1.05,2.42],[1.34,2.24],[1.46,1.8],[1.5,1.2],[1.47,0.5],[1.44,-0.2],
+    [1.38,-0.58],[1.24,-0.72],[1.12,-0.55],[1.08,0.1],[1.0,0.85],[0.94,1.35],
+    [0.9,0.7],[0.86,0.05],[0.95,-0.6],[1.06,-1.05],[0.98,-1.7],[0.88,-2.5],
+    [0.8,-3.3],[0.74,-3.82],[0.92,-3.98],[0.6,-4.06],[0.36,-4.02],[0.34,-3.6],
+    [0.36,-2.7],[0.3,-1.95],[0.1,-1.5],[0,-1.42]];
+  var outlinePts=halfOutline.slice();
+  for(var oi=halfOutline.length-2;oi>=1;oi--){
+    outlinePts.push([-halfOutline[oi][0],halfOutline[oi][1]]);
+  }
+  // 모서리 깎기(Chaikins)로 윤곽을 부드럽게 — 곡선이 겹치지 않는 방식
+  for(var ci=0;ci<2;ci++){
+    var smoothed=[];
+    for(var cj=0;cj<outlinePts.length;cj++){
+      var pa=outlinePts[cj],pb=outlinePts[(cj+1)%outlinePts.length];
+      smoothed.push([pa[0]*0.75+pb[0]*0.25,pa[1]*0.75+pb[1]*0.25]);
+      smoothed.push([pa[0]*0.25+pb[0]*0.75,pa[1]*0.25+pb[1]*0.75]);
+    }
+    outlinePts=smoothed;
+  }
+  var bodyShape=new THREE.Shape();
+  bodyShape.moveTo(outlinePts[0][0],outlinePts[0][1]);
+  for(var ck=1;ck<outlinePts.length;ck++){
+    bodyShape.lineTo(outlinePts[ck][0],outlinePts[ck][1]);
+  }
+  bodyShape.closePath();
+  var bodyMesh=new THREE.Mesh(
+    new THREE.ShapeGeometry(bodyShape,24),
+    new THREE.MeshBasicMaterial({color:0xf0d7c3,transparent:true,opacity:0.42,side:THREE.DoubleSide})
+  );
+  bodyMesh.position.z=-0.62;
+  group.add(bodyMesh);
+  var edgePts=bodyShape.getPoints(4).map(function(pt){return new THREE.Vector3(pt.x,pt.y,-0.6);});
+  var bodyEdge=new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints(edgePts),
+    new THREE.LineBasicMaterial({color:0x8a6bb8,transparent:true,opacity:0.55})
+  );
+  group.add(bodyEdge);
+  // 머리카락·눈·입 (얼굴 표시)
+  blob(0,3.92,-0.55,0.57,0.32,0.2,0x6b4a35,0.55);
+  blob(-0.2,3.42,-0.5,0.045,0.06,0.03,0x3c2a20,0.9);
+  blob(0.2,3.42,-0.5,0.045,0.06,0.03,0x3c2a20,0.9);
+  blob(0,3.13,-0.5,0.13,0.05,0.03,0xb3543f,0.85);
+
+  // 기관 (몸 안 제 위치, 마주 본 모습이라 간은 왼쪽·위는 오른쪽에 보임)
+  tube([[0,3.05,-0.05],[0,2.4,-0.05],[0.08,1.7,-0.05]],0.09,0xe8a2a2,0.7); // 식도
+  blob(0.05,1.92,-0.2,0.34,0.4,0.3,0xc8432b,0.45,0.25);                      // 심장
+  blob(0.4,1.22,-0.12,0.6,0.4,0.36,0xefa8b8,0.65,-0.5);                      // 위
+  tube([[0.15,0.82,0],[-0.5,0.62,0.08],[0.45,0.38,-0.06],[-0.5,0.1,0.08],
+        [0.45,-0.18,-0.06],[-0.4,-0.46,0.06],[0.3,-0.58,0]],0.15,0xf2c49b,0.8); // 장
+  tube([[0.3,-0.5,-0.08],[0.05,0.15,-0.08],[-0.2,0.85,-0.08],[-0.38,1.2,-0.08]],0.075,0x7c6bb3,0.85); // 문맥
+  var liver=blob(-0.48,1.38,-0.14,0.82,0.4,0.38,0xb3543f,0.78,0.12);         // 간
+  tube([[-0.35,1.55,-0.08],[0,1.95,-0.08],[-0.05,1.3,-0.12],[-0.18,0.5,-0.12],
+        [-0.2,-0.5,-0.1],[-0.32,-1.5,-0.08],[-0.5,-2.35,-0.05]],0.085,0xc8432b,0.8); // 혈관
+  var tissueMat=mat(0x7fbf92,0.85);
+  tissueMat.emissive=new THREE.Color(0x1d6b38);
+  tissueMat.emissiveIntensity=0;
+  var tissue=new THREE.Mesh(new THREE.SphereGeometry(0.62,32,22),tissueMat);
+  tissue.position.set(-0.55,-2.95,-0.05); tissue.scale.set(0.55,0.85,0.45);
+  group.add(tissue);
+  blob(-0.82,-3.3,0.08,0.2,0.3,0.2,0x9ccfae,0.8);
+  blob(-0.3,-2.62,0.08,0.18,0.26,0.18,0x9ccfae,0.8);
+
+  // 이동 경로
+  var pathPts=[[0,3.15,0.3],[0,2.75,0.3],[0,2.25,0.3],[0.05,1.75,0.3],
+    [0.35,1.3,0.32],[0.15,0.85,0.32],[-0.5,0.6,0.35],[0.45,0.35,0.3],
+    [-0.5,0.05,0.35],[0.45,-0.25,0.3],[-0.35,-0.55,0.32],[0.35,-0.5,0.3],
+    [0.1,0.1,0.3],[-0.2,0.85,0.3],[-0.45,1.3,0.32],[-0.1,1.75,0.3],
+    [0,2.0,0.28],[-0.18,1.1,0.3],[-0.2,0.3,0.3],[-0.2,-0.6,0.3],
+    [-0.3,-1.5,0.3],[-0.48,-2.3,0.3],[-0.55,-2.95,0.32]];
+  var curve=new THREE.CatmullRomCurve3(pathPts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}));
+  var samples=curve.getSpacedPoints(500);
+
+  // 단계별 시작 u (앵커에 가장 가까운 지점, 단조 증가)
+  var uStart=[],searchFrom=0;
+  for(i=0;i<STAGES.length;i++){
+    var a=STAGES[i].anchor,best=searchFrom,bestD=1e9,j;
+    for(j=searchFrom;j<samples.length;j++){
+      var dx=samples[j].x-a[0],dy=samples[j].y-a[1],d=dx*dx+dy*dy;
+      if(d<bestD){bestD=d;best=j;}
+    }
+    uStart.push(best/(samples.length-1));
+    searchFrom=best;
+  }
+  uStart[0]=0;
+
+  function stageAt(p){
+    for(var k=0;k<STAGES.length;k++){
+      if(p<bounds[k+1]||k===STAGES.length-1) return k;
+    }
+    return STAGES.length-1;
+  }
+  function ease(s){ return s<0.5 ? 2*s*s : 1-Math.pow(-2*s+2,2)/2; }
+  function uAt(p){
+    var k=stageAt(p);
+    var s=(p-bounds[k])/(bounds[k+1]-bounds[k]);
+    s=Math.max(0,Math.min(1,s));
+    var u0=uStart[k],u1=(k+1<STAGES.length)?uStart[k+1]:1;
+    return u0+(u1-u0)*ease(s);
+  }
+  function stageLocal(p,k){
+    var s=(p-bounds[k])/(bounds[k+1]-bounds[k]);
+    return Math.max(0,Math.min(1,s));
+  }
+
+  // 알약 캡슐 (두 반쪽)
+  var capsule=new THREE.Group();
+  var halfMatA=mat(0x6b4fa1,1),halfMatB=mat(0xd97706,1);
+  function half(material,dirSign){
+    var g=new THREE.Group();
+    var cyl=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.34,24),material);
+    cyl.position.y=dirSign*0.17;
+    var cap=new THREE.Mesh(new THREE.SphereGeometry(0.17,24,16),material);
+    cap.position.y=dirSign*0.34;
+    g.add(cyl); g.add(cap);
+    return g;
+  }
+  var halfA=half(halfMatA,1),halfB=half(halfMatB,-1);
+  capsule.add(halfA); capsule.add(halfB);
+  group.add(capsule);
+
+  // 입자
+  var N=150;
+  var inst=new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.055,10,8),
+    new THREE.MeshStandardMaterial({roughness:0.4,metalness:0.02}),
+    N
+  );
+  inst.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  group.add(inst);
+  var seeds=[];
+  var cOrange=new THREE.Color(0xd97706),cTeal=new THREE.Color(0x0f766e),cTmp=new THREE.Color();
+  for(i=0;i<N;i++){
+    var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),rr=Math.pow(Math.random(),0.5);
+    seeds.push({
+      ox:rr*Math.sin(ph)*Math.cos(th),oy:rr*Math.sin(ph)*Math.sin(th),oz:rr*Math.cos(ph)*0.6,
+      lag:Math.random()*0.035,
+      surviveWall:Math.random()<0.42,
+      surviveLiver:Math.random()<0.8,
+      metabolite:Math.random()<0.55,
+      size:0.75+Math.random()*0.6
+    });
+    inst.setColorAt(i,cOrange);
+  }
+  if(inst.instanceColor) inst.instanceColor.setUsage(THREE.DynamicDrawUsage);
+
+  // 기관 라벨 (HTML 오버레이)
+  var LABELS=[
+    {t:'입',p:[0.95,3.25,0]},{t:'위',p:[1.35,1.2,0]},{t:'장',p:[1.3,-0.05,0]},
+    {t:'간',p:[-1.45,1.45,0]},{t:'표적 조직',p:[0.75,-2.95,0]}
+  ];
+  var labelEls=LABELS.map(function(L){
+    var el=document.createElement('span');
+    el.className='j3-label'; el.textContent=L.t;
+    view.appendChild(el);
+    return {el:el,v:new THREE.Vector3(L.p[0],L.p[1],L.p[2])};
+  });
+
+  // 단계 버튼
+  var stepBtns=STAGES.map(function(s,k){
+    var b=document.createElement('button');
+    b.type='button';
+    b.textContent=(k+1)+'. '+s.name.split(' ')[0];
+    b.setAttribute('aria-label',(k+1)+'단계 '+s.name+'로 이동');
+    b.addEventListener('click',function(){
+      p=bounds[k]+0.0001; hold=0; ended=false;
+      update(0);
+    });
+    stepsEl.appendChild(b);
+    return b;
+  });
+
+  var DURATION=19000;
+  var p=0,hold=0,ended=false;
+  var playing=false,userPaused=false,visible=false,rafId=null,lastTs=null;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rotY=0,rotX=0,tRotY=0,tRotX=0;
+
+  function setPlaying(on){
+    playing=on;
+    playBtn.textContent=playing?'일시정지':'재생';
+    if(playing&&visible&&rafId===null){ lastTs=null; rafId=requestAnimationFrame(tick); }
+  }
+  playBtn.addEventListener('click',function(){
+    if(ended){ p=0; ended=false; hold=0; }
+    userPaused=playing;
+    setPlaying(!playing);
+    update(0);
+  });
+  restartBtn.addEventListener('click',function(){
+    p=0; ended=false; hold=0; userPaused=false;
+    setPlaying(true);
+    update(0);
+  });
+
+  // 드래그 회전 (가로 드래그만, 세로 스크롤 유지)
+  var dragging=false,lastX=0,lastY=0;
+  view.addEventListener('pointerdown',function(e){
+    dragging=true; lastX=e.clientX; lastY=e.clientY;
+    if(view.setPointerCapture) try{view.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  view.addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    tRotY=Math.max(-0.6,Math.min(0.6,tRotY+(e.clientX-lastX)*0.005));
+    tRotX=Math.max(-0.28,Math.min(0.28,tRotX+(e.clientY-lastY)*0.003));
+    lastX=e.clientX; lastY=e.clientY;
+    if(!playing) update(0);
+  });
+  function endDrag(){ dragging=false; }
+  view.addEventListener('pointerup',endDrag);
+  view.addEventListener('pointercancel',endDrag);
+
+  function resize(){
+    var w=view.clientWidth,h=view.clientHeight;
+    if(w>0&&h>0){
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h;
+      camera.updateProjectionMatrix();
+    }
+  }
+  window.addEventListener('resize',function(){ resize(); if(visible&&!playing) update(0); });
+
+  var dummy=new THREE.Object3D();
+  var pos=new THREE.Vector3(),tan=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),q=new THREE.Quaternion();
+  var spreadByStage=[0.05,0.05,0.3,0.85,0.65,0.75,0.32,0.8];
+  var lastStage=-1;
+
+  function render(){
+    var k=stageAt(p);
+    if(k!==lastStage){
+      lastStage=k;
+      stageEl.innerHTML='<span class="num">'+(k+1)+'단계</span>'+STAGES[k].name+
+        (STAGES[k].neck?'<span class="neck">병목 단계</span>':'');
+      descEl.textContent=STAGES[k].desc;
+      stepBtns.forEach(function(b,bi){ b.setAttribute('aria-current',bi===k?'true':'false'); });
+    }
+    barEl.style.width=(p*100).toFixed(1)+'%';
+
+    // 캡슐: 위 단계에서 풀리며 사라짐
+    var dissolve=(k<2)?0:(k===2?stageLocal(p,2):1);
+    if(dissolve>=1){
+      capsule.visible=false;
+    }else{
+      capsule.visible=true;
+      var u=uAt(Math.min(p,bounds[3]));
+      curve.getPointAt(u,pos);
+      curve.getTangentAt(u,tan);
+      capsule.position.copy(pos);
+      q.setFromUnitVectors(up,tan.normalize());
+      capsule.quaternion.copy(q);
+      halfA.position.y=dissolve*0.35;
+      halfB.position.y=-dissolve*0.35;
+      halfA.rotation.z=dissolve*0.7;
+      halfB.rotation.z=-dissolve*0.7;
+      var op=1-dissolve;
+      halfMatA.opacity=op; halfMatB.opacity=op;
+      var cs=1-dissolve*0.25;
+      capsule.scale.set(cs,cs,cs);
+    }
+
+    // 입자
+    var emerge=(k<2)?0:(k===2?stageLocal(p,2):1);
+    var wallLocal=(k<4)?0:(k===4?stageLocal(p,4):1);
+    var liverLocal=(k<5)?0:(k===5?stageLocal(p,5):1);
+    var spread=spreadByStage[k];
+    if(k+1<STAGES.length){
+      var sl=stageLocal(p,k);
+      spread=spread+(spreadByStage[k+1]-spread)*sl;
+    }
+    for(var n=0;n<N;n++){
+      var sd=seeds[n];
+      var pp=Math.max(0,p-sd.lag);
+      var u2=uAt(pp);
+      curve.getPointAt(u2,pos);
+      var scale=sd.size*emerge;
+      var dropY=0;
+      if(!sd.surviveWall&&wallLocal>0){
+        var f=Math.min(1,wallLocal*1.4);
+        scale*=1-f; dropY=-0.55*f;
+      }
+      if(sd.surviveWall&&!sd.surviveLiver&&liverLocal>0){
+        scale*=1-Math.min(1,liverLocal*1.4);
+      }
+      dummy.position.set(
+        pos.x+sd.ox*0.42*spread,
+        pos.y+sd.oy*0.34*spread+dropY,
+        pos.z+sd.oz*0.3*spread
+      );
+      dummy.scale.set(scale,scale,scale);
+      dummy.rotation.set(0,0,0);
+      dummy.updateMatrix();
+      inst.setMatrixAt(n,dummy.matrix);
+      if(sd.metabolite&&liverLocal>0){
+        cTmp.copy(cOrange).lerp(cTeal,Math.min(1,liverLocal*1.3));
+      }else{
+        cTmp.copy(cOrange);
+      }
+      inst.setColorAt(n,cTmp);
+    }
+    inst.instanceMatrix.needsUpdate=true;
+    if(inst.instanceColor) inst.instanceColor.needsUpdate=true;
+
+    // 표적 조직 빛나기
+    tissueMat.emissiveIntensity=(k===7)?stageLocal(p,7)*0.55:0;
+
+    // 회전 부드럽게
+    rotY+=(tRotY-rotY)*0.12;
+    rotX+=(tRotX-rotX)*0.12;
+    group.rotation.y=rotY;
+    group.rotation.x=rotX;
+
+    renderer.render(scene,camera);
+
+    // 라벨 위치
+    var w=view.clientWidth,h=view.clientHeight;
+    labelEls.forEach(function(L){
+      pos.copy(L.v).applyMatrix4(group.matrixWorld).project(camera);
+      var x=(pos.x*0.5+0.5)*w,y=(-pos.y*0.5+0.5)*h;
+      L.el.style.left=x+'px';
+      L.el.style.top=y+'px';
+      L.el.style.display=(pos.z<1)?'':'none';
+    });
+  }
+
+  function update(){ render(); }
+
+  function tick(ts){
+    rafId=null;
+    if(!visible) return;
+    if(lastTs===null) lastTs=ts;
+    var dt=Math.min(100,ts-lastTs);
+    lastTs=ts;
+    if(playing){
+      if(ended){
+        hold+=dt;
+        if(hold>1800){ p=0; ended=false; hold=0; }
+      }else{
+        p+=dt/DURATION;
+        if(p>=1){ p=1; ended=true; hold=0; }
+      }
+    }
+    render();
+    if(playing||Math.abs(tRotY-rotY)>0.001||Math.abs(tRotX-rotX)>0.001){
+      rafId=requestAnimationFrame(tick);
+    }
+  }
+
+  box.hidden=false;
+  resize();
+  render();
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      visible=entries[0].isIntersecting;
+      if(visible){
+        resize();
+        if(!userPaused&&!reduced) setPlaying(true);
+        else if(rafId===null){ lastTs=null; rafId=requestAnimationFrame(tick); }
+        render();
+      }
+    },{threshold:0.25});
+    io.observe(box);
+  }else{
+    visible=true;
+    if(!reduced) setPlaying(true);
+  }
+  if(reduced) setPlaying(false);
+})();
+</script>
+</body>
+</html>

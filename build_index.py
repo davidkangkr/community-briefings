@@ -328,9 +328,9 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 1. 주제 관계 지도 -->
   <section id="map">
     <h2><span class="no">1.</span> 주제 관계 지도</h2>
-    <p class="lead">Novak 개념도 방식입니다. 위는 치료·예방의 목표, 중간은 기전과 전략, 아래는 적용 방식과 근거의 형태입니다. 선마다 <strong>왜 이어지는지(라벨)</strong>를 붙였고, 주제나 선을 누르면 근거가 된 브리핑이 아래에 뜹니다. 실선은 본문에 명시된 연결, 회색 점선은 근거가 약한 연결, <span style="color:var(--blue);font-weight:700">파란 점선은 아직 브리핑에 없지만 있으면 좋을 빈틈 후보</span>입니다. 확인되지 않은 연결(예: 항암제 내성 ↔ 용도 변경 약물)은 그리지 않았습니다 — 이 커뮤니티 17편에도 ‘내성’ 자체를 주제로 한 브리핑이 없습니다.</p>
+    <p class="lead">Novak 개념도 방식입니다. 위는 치료·예방의 목표, 중간은 기전과 전략, 아래는 적용 방식과 근거의 형태입니다. 선마다 <strong>왜 이어지는지(라벨)</strong>를 붙였고, 주제나 선을 누르면 근거가 된 브리핑이 아래에 뜹니다. 실선은 본문에 명시된 연결, 회색 점선은 근거가 약한 연결, <span style="color:var(--blue);font-weight:700">파란 점선은 아직 브리핑에 없지만 있으면 좋을 빈틈 후보</span>입니다. 확인되지 않은 연결(예: 항암제 내성 ↔ 용도 변경 약물)은 그리지 않았습니다 — 이 커뮤니티 26편에도 ‘내성’ 자체를 주제로 한 브리핑이 없습니다.</p>
     <div class="map-box map-simple" id="mapBox">
-      <svg id="graph" viewBox="0 0 1000 640" role="img" aria-label="17편 브리핑의 주제 관계 지도"></svg>
+      <svg id="graph" viewBox="0 0 1000 640" role="img" aria-label="26편 브리핑의 주제 관계 지도"></svg>
       <div class="legend">
         <span><span class="ln s"></span><b>실선</b> 본문에 명시</span>
         <span><span class="ln w"></span><b>회색 점선</b> 근거 약함 · 가설</span>
@@ -342,7 +342,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
     <button type="button" class="detail-toggle" id="detailToggle" aria-expanded="false">자세히 보기 — 근거 약함·빈틈 후보 보기</button>
     <div class="info-panel" id="info" aria-live="polite">
       <h3>주제나 선을 눌러 보세요</h3>
-      <p>용도 변경 약물이 가장 큰 허브입니다 — 17편 중 11편에 등장합니다. 반대로 진단·검사와 수술 전후 전략 사이, 면역치료와 단일 사례 사이는 아직 브리핑으로 이어지지 않은 빈틈입니다.</p>
+      <p>용도 변경 약물이 가장 큰 허브입니다 — 26편 중 18편에 등장합니다. 반대로 진단·검사와 수술 전후 전략 사이, 면역치료와 단일 사례 사이는 아직 브리핑으로 이어지지 않은 빈틈입니다.</p>
     </div>
     <div class="chips" id="chips" aria-label="주제로 브리핑 걸러 보기"></div>
   </section>
@@ -375,7 +375,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 4. 저자별 : build_index.py 재생성 영역 -->
   <section id="authors">
     <h2><span class="no">4.</span> 저자별</h2>
-    <p class="lead">글쓴이의 관점을 알고 읽으면 같은 숫자도 다르게 보입니다. 일곱 저자 중 다섯 명은 동료심사 논문이 아닌 Substack 글을 쓰고, Kast는 학술지(Oncoscience)의 리뷰, Park은 학회 발표(EORTC-NCI-AACR)가 원문입니다.</p>
+    <p class="lead">글쓴이의 관점을 알고 읽으면 같은 숫자도 다르게 보입니다. 여덟 저자 중 다섯 명은 동료심사 논문이 아닌 Substack 글을 쓰고, Kast는 학술지(Oncoscience)의 리뷰, Park은 학회 발표(EORTC-NCI-AACR), Cordos 외는 학술지(Antioxidants)의 동물 연구가 원문입니다.</p>
 __AUTHORS_HTML__
   </section>
 
@@ -493,7 +493,7 @@ function buildChips(){
   var h='<button class="chip on" data-t="">전체 주제</button>';
   NODES.forEach(function(n){h+='<button class="chip" data-t="'+n.id+'">'+n.label+'</button>';});
   document.getElementById("chips").innerHTML=h;
-  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){var t=c.getAttribute("data-t"); if(!t){clearSel();renderLatest(null);markChip(null);setInfo("주제나 선을 눌러 보세요","용도 변경 약물이 가장 큰 허브입니다 — 17편 중 11편에 등장합니다.","");} else selectNode(t);});});
+  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){var t=c.getAttribute("data-t"); if(!t){clearSel();renderLatest(null);markChip(null);setInfo("주제나 선을 눌러 보세요","용도 변경 약물이 가장 큰 허브입니다 — 26편 중 18편에 등장합니다.","");} else selectNode(t);});});
 }
 draw(); renderLatest(null); buildChips();
 (function(){var b=document.getElementById("detailToggle"),box=document.getElementById("mapBox");if(!b||!box)return;b.addEventListener("click",function(){var simple=box.classList.toggle("map-simple");b.setAttribute("aria-expanded",String(!simple));b.textContent=simple?"자세히 보기 — 근거 약함·빈틈 후보 보기":"간단히 보기 — 실선만 보기";});})();

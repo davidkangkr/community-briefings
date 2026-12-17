@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="부형제란 무엇인지, β-사이클로덱스트린·HP-β-CD·메틸-β-CD 세 종류가 녹이는 힘, 안전성 자료, 구매 등급에서 어떻게 다른지 일반인 눈높이로 정리한 커뮤니티 교육 브리핑. 살 수 있는 것과 먹을 수 있는 등급은 다르다.">
+<meta name="keywords" content="부형제, 사이클로덱스트린, 베타사이클로덱스트린, β-CD, HP-β-CD, 메틸-β-CD, 포접체, 제형, 펜벤다졸, Ding 2024, 히포크라테스의 친구들">
+<link rel="icon" href="data:,">
+<title>부형제와 사이클로덱스트린 3종 비교 — 살 수 있는 것과 먹을 수 있는 등급은 다르다</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1f2430;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.75;font-size:17px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+.meta{font-size:14px;color:#5b6472;margin:0 0 8px}
+h1{font-size:30px;line-height:1.35;margin:0 0 14px;letter-spacing:-.02em}
+.lede{font-size:18px;color:#333a47;margin:0 0 22px}
+h2{font-size:23px;line-height:1.4;margin:44px 0 12px;padding-top:22px;border-top:2px solid #eceef2;letter-spacing:-.01em}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+a{color:#5b3fa8;text-underline-offset:3px}
+strong{color:#11151d}
+.summary{background:#f4f1fb;border:1px solid #ddd2f2;border-radius:14px;padding:18px 20px;margin:22px 0}
+.summary p:last-child{margin-bottom:0}
+.warn{background:#fff7e8;border:1px solid #f0d9a8;border-radius:14px;padding:18px 20px;margin:22px 0}
+.warn p:last-child{margin-bottom:0}
+.ai{display:inline-block;background:#1f2430;color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;vertical-align:2px;margin-right:6px;letter-spacing:.02em}
+figure{margin:22px 0;text-align:center}
+figcaption{font-size:14px;color:#5b6472;margin-top:10px;line-height:1.6;text-align:left}
+svg{max-width:100%;height:auto}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.role{border:1px solid #e3e6ec;border-radius:12px;padding:14px 16px}
+.role b{display:block;margin-bottom:4px}
+.role span{font-size:15.5px;color:#3c4452}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.t-food{background:#e6f4ea;color:#1d6b38}
+.t-pharma{background:#e8eefc;color:#2b4fa0}
+.t-ruo{background:#fdecea;color:#a12b20}
+.check{list-style:none;padding:0;margin:16px 0}
+.check li{border:1px solid #e3e6ec;border-radius:12px;padding:14px 16px 14px 48px;position:relative;margin:10px 0}
+.check li::before{content:"✓";position:absolute;left:16px;top:13px;font-weight:800;color:#5b3fa8}
+.sources{font-size:15px;color:#3c4452}
+.sources li{margin:10px 0;overflow-wrap:anywhere}
+footer{margin-top:48px;padding-top:20px;border-top:2px solid #eceef2;font-size:14.5px;color:#5b6472}
+.small{font-size:14.5px;color:#5b6472}
+
+/* 스틱맨 배너 */
+.banner{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#4a3577,#6b4fa1);border-radius:16px;padding:20px 22px;margin:0 0 26px;color:#fff}
+.banner .stick{flex:0 0 84px}
+.banner .bubble{background:#fff;color:#1f2430;border-radius:14px;padding:14px 18px;position:relative;font-size:16.5px;line-height:1.65}
+.banner .bubble::before{content:"";position:absolute;left:-9px;top:34px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.banner .bubble b{font-size:19px;display:block;margin-bottom:4px}
+.guide{display:flex;gap:12px;align-items:center;margin:26px 0 6px}
+.guide .stick{flex:0 0 46px}
+.guide .say{background:#f4f1fb;border:1px solid #ddd2f2;border-radius:12px;padding:9px 15px;font-size:15.5px;color:#333a47}
+.guide .say b{color:#4a3577}
+
+/* 3D */
+.cd3d-wrap{background:#faf9fd;border:1px solid #e3dcf2;border-radius:16px;padding:14px;margin:22px 0}
+#cd3d{height:330px;border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;display:none}
+#cd3d:active{cursor:grabbing}
+#cd3d canvas{display:block}
+.cd3d-hint{font-size:13.5px;color:#5b6472;text-align:center;margin:10px 0 2px}
+
+/* 3종 카드 */
+.cards{display:grid;grid-template-columns:1fr;gap:16px;margin:18px 0}
+.card{border:2px solid #e3e6ec;border-radius:16px;padding:20px 20px 14px}
+.card.c-food{border-color:#a8d5b5;background:#fbfefc}
+.card.c-pharma{border-color:#a9bde8;background:#fbfcff}
+.card.c-ruo{border-color:#f0b3ab;background:#fffcfb}
+.card h3{margin:2px 0 2px;font-size:22px}
+.card .sub{font-size:14.5px;color:#5b6472;margin:0 0 12px}
+.lights{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.light{border:1px solid #e3e6ec;background:#fff;border-radius:12px;padding:10px 13px;font-size:14.5px;line-height:1.55}
+.light .q{display:block;font-size:13px;font-weight:700;color:#5b6472;margin-bottom:3px}
+.dot{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;margin-right:7px;border:2px solid rgba(0,0,0,.12)}
+.d-g{background:#2e9e52}.d-y{background:#f2b705}.d-r{background:#d63a2a}
+.card dl{margin:0}
+.card dt{font-weight:700;font-size:14px;color:#5b6472;margin-top:12px}
+.card dd{margin:2px 0 0;font-size:16px;line-height:1.7}
+
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .wrap{padding:22px 16px 48px}
+  h1{font-size:26px}
+  .roles{grid-template-columns:1fr}
+  .banner{flex-direction:row;padding:16px}
+  .banner .stick{flex-basis:62px}
+  .banner .bubble{font-size:15.5px}
+  .lights{grid-template-columns:1fr}
+  #cd3d{height:280px}
+}
+.easy{background:#f6f2fb;border:1px solid #d9cdf0;border-radius:12px;padding:14px 16px;margin:14px 0}.easy h4{margin:0 0 8px;color:#4a3577}</style>
+</head>
+<body>
+<main class="wrap">
+<p class="meta">히포크라테스의 친구들 · 커뮤니티 브리핑 · 2026-12-16 · 꿈많은사람2</p>
+
+<div class="banner">
+  <svg class="stick" viewBox="0 0 100 140" role="img" aria-label="질문하는 스틱맨">
+    <circle cx="50" cy="24" r="17" fill="none" stroke="#fff" stroke-width="5"/>
+    <circle cx="44" cy="21" r="2.6" fill="#fff"/><circle cx="57" cy="21" r="2.6" fill="#fff"/>
+    <path d="M43 31 Q50 36 58 30" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M50 41 L50 84" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50 54 L26 40" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50 54 L80 34" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="84" cy="30" r="7" fill="none" stroke="#ffd166" stroke-width="4"/>
+    <path d="M50 84 L32 122 M50 84 L70 120" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <div class="bubble">
+    <b>잠깐, 먼저 이것만 알고 읽어 주세요.</b>
+    “살 수 있으면 먹어도 되는 걸까요?” — 아닙니다. 이름이 비슷한 재료 세 종류가 있는데, 살 수 있는 것과 먹을 수 있는 등급이 서로 다릅니다. 그 구분이 이 글의 전부입니다.
+  </div>
+</div>
+
+<h1>부형제와 사이클로덱스트린 3종 비교<br>살 수 있는 것과 먹을 수 있는 등급은 다르다</h1>
+<p class="lede">제형 논문 — 약을 어떻게 녹이고 몸에 들어가게 만들지 연구한 논문 — 을 읽다 보면 낯선 재료 이름이 계속 나옵니다. 그 재료가 <strong>부형제</strong>입니다. 이 글은 부형제가 무엇인지, 그리고 이름이 비슷해 자주 헷갈리는 사이클로덱스트린 세 종류가 어떻게 다른지를 정리합니다.</p>
+
+<div class="summary">
+<p><strong>30초 요약</strong></p>
+<p>알약의 대부분은 약효 성분이 아니라 부형제입니다. 사이클로덱스트린은 약을 품어 녹이는 데 쓰는 도넛 모양 부형제인데, <strong>β-CD</strong>는 식품첨가물이라 살 수 있지만 녹이는 힘이 약하고, <strong>HP-β-CD</strong>는 의약품 부형제로 쓰인 전례가 있지만 개인이 사기 어렵고, <strong>메틸-β-CD</strong>는 녹이는 힘이 세지만 연구용 시약이라 사람이 먹어도 되는지는 확인되지 않았습니다. 이름이 비슷해도 같은 물질이 아닙니다.</p>
+</div>
+
+<h2>1. 부형제란 무엇인가</h2>
+<p><strong>부형제(賦形劑, excipient)</strong>는 약효를 내는 성분이 아니라, 약이 제 모습을 갖추고 몸에서 제대로 일하도록 돕는 재료입니다. 쉽게 말해 약효 성분이 주인공이라면 부형제는 무대와 조명 담당입니다.</p>
+<p>놀라운 점은 양입니다. 약효 성분은 몇 mg(밀리그램)인 경우가 많은데 알약 한 알은 수백 mg입니다. 나머지 대부분이 부형제입니다. 아래 그림은 비율이 약마다 다르다는 전제 아래, 개념을 보여주는 예시입니다.</p>
+
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="알약 구성 예시 그림. 작은 조각이 약효 성분, 대부분이 부형제">
+  <circle cx="150" cy="125" r="95" fill="#ece7f7"/>
+  <path d="M150 125 L150 30 A95 95 0 0 1 196 42 Z" fill="#5b3fa8"/>
+  <circle cx="150" cy="125" r="95" fill="none" stroke="#c9bde8" stroke-width="2"/>
+  <text x="285" y="92" font-size="18" font-weight="700" fill="#1f2430">작은 조각 = 약효 성분</text>
+  <text x="285" y="120" font-size="16" fill="#3c4452">실제로 병을 겨냥하는 성분. 몇 mg인 경우가 많습니다.</text>
+  <text x="285" y="162" font-size="18" font-weight="700" fill="#1f2430">나머지 대부분 = 부형제</text>
+  <text x="285" y="190" font-size="16" fill="#3c4452">녹이기, 흡수, 안정성, 모양을 맡는 재료들입니다.</text>
+</svg>
+<figcaption>그림 1. 알약 구성 개념도(예시). 실제 비율은 약마다 크게 다릅니다.</figcaption>
+</figure>
+
+<p>부형제가 하는 일은 크게 네 가지입니다.</p>
+<div class="roles">
+  <div class="role"><b>녹이기</b><span>물에 안 녹는 약을 녹게 도와줍니다. 안 녹으면 몸에 들어가지 못합니다.</span></div>
+  <div class="role"><b>흡수 돕기</b><span>녹은 약이 장 벽을 지나 혈액으로 들어가도록 돕습니다.</span></div>
+  <div class="role"><b>안정성</b><span>빛·열·습기에 약이 상하지 않게 지켜 유통기한을 늘립니다.</span></div>
+  <div class="role"><b>모양과 양</b><span>손에 잡히는 크기, 삼키기 좋은 모양, 한 알에 정확한 양을 담는 일을 합니다.</span></div>
+</div>
+
+<figure>
+<svg viewBox="0 0 640 150" role="img" aria-label="약이 몸에 들어가는 여정 흐름도. 녹기, 흡수, 혈액, 표적 순서">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8f76c9"/></marker></defs>
+  <g font-size="16" font-weight="700" fill="#1f2430" text-anchor="middle">
+    <circle cx="85" cy="62" r="46" fill="#ece7f7" stroke="#8f76c9" stroke-width="2"/>
+    <text x="85" y="58">① 녹기</text><text x="85" y="82" font-size="13.5" font-weight="400" fill="#3c4452">물에 녹아야 시작</text>
+    <circle cx="245" cy="62" r="46" fill="#ece7f7" stroke="#8f76c9" stroke-width="2"/>
+    <text x="245" y="58">② 흡수</text><text x="245" y="82" font-size="13.5" font-weight="400" fill="#3c4452">장 벽을 지나기</text>
+    <circle cx="405" cy="62" r="46" fill="#ece7f7" stroke="#8f76c9" stroke-width="2"/>
+    <text x="405" y="58">③ 혈액</text><text x="405" y="82" font-size="13.5" font-weight="400" fill="#3c4452">온몸으로 운반</text>
+    <circle cx="565" cy="62" r="46" fill="#fff3e0" stroke="#d97706" stroke-width="2"/>
+    <text x="565" y="58">④ 표적</text><text x="565" y="82" font-size="13.5" font-weight="400" fill="#3c4452">닿아야 효과 논의</text>
+  </g>
+  <path d="M136 62 L192 62 M296 62 L352 62 M456 62 L512 62" stroke="#8f76c9" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="320" y="138" text-anchor="middle" font-size="14.5" fill="#5b6472">부형제와 제형 연구는 주로 ①②를 다룹니다. ④까지 증명하는 연구가 아닙니다.</text>
+</svg>
+<figcaption>그림 2. 약이 몸에 들어가는 여정. 제형 논문이 다루는 구간과 치료 효과의 구간은 다릅니다.</figcaption>
+</figure>
+
+<p>그래서 제형 논문은 “새 약을 발견했다”는 논문이 아닙니다. <strong>이미 있는 약을 몸에 더 잘 들어가게 만드는 재료와 방법</strong>을 연구한 논문입니다. 이 구분을 놓치면 “흡수가 좋아졌다”를 “치료 효과가 증명됐다”로 잘못 읽게 됩니다.</p>
+<p><span class="ai">AI 판단</span>부형제는 약효가 없다고 해서 아무거나 써도 되는 재료가 아닙니다. 먹는 양이 약효 성분보다 훨씬 많을 수 있어, 부형제 자체의 안전성 자료가 따로 필요합니다. 이 글의 핵심이 바로 그 지점입니다.</p>
+
+<div class="guide">
+  <svg class="stick" viewBox="0 0 100 140" role="img" aria-label="안내하는 스틱맨"><circle cx="50" cy="24" r="17" fill="none" stroke="#4a3577" stroke-width="5"/><path d="M50 41 L50 84 M50 56 L78 42 M50 56 L28 70 M50 84 L32 122 M50 84 L70 120" stroke="#4a3577" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+  <div class="say"><b>여기서 도넛이 등장합니다.</b> 약을 품는 도넛, 사이클로덱스트린이에요. 아래 3D 그림을 손가락으로 돌려 보세요.</div>
+</div>
+
+<h2>2. 사이클로덱스트린이란 — 약을 품는 도넛</h2>
+<p><strong>사이클로덱스트린(cyclodextrin, 줄여서 CD)</strong>은 포도당(당 분자) 여러 개가 동그랗게 이어진 고리 모양 물질입니다. 가운데에 구멍이 있어 도넛처럼 생겼습니다. β(베타)형은 포도당 7개가 이어진 형태입니다.</p>
+<p>이 도넛은 겉은 물과 친하고, 구멍 안쪽은 기름과 친합니다. 그래서 물에 안 녹는 약 분자가 구멍 안에 들어가면, 겉보기에는 물에 녹는 것처럼 행동합니다. 약을 구멍에 품은 이 상태를 <strong>포접체(包接體, inclusion complex)</strong>라고 합니다. “포접”은 감싸서 품는다는 뜻입니다.</p>
+
+<div class="cd3d-wrap">
+  <div id="cd3d" aria-label="사이클로덱스트린 도넛 3D 그림. 드래그하면 돌아갑니다"></div>
+  <figure id="cd-fallback" style="margin:0">
+    <svg viewBox="0 0 640 300" role="img" aria-label="사이클로덱스트린 도넛 구조 개념도. 고리 가운데 구멍에 약 분자가 들어간 모습">
+      <defs><g id="unit"><circle r="34" fill="#ece7f7" stroke="#8f76c9" stroke-width="2"/></g></defs>
+      <g transform="translate(200 150)">
+        <use href="#unit" x="0" y="-92"/><use href="#unit" x="72" y="-57"/><use href="#unit" x="90" y="21"/>
+        <use href="#unit" x="40" y="83"/><use href="#unit" x="-40" y="83"/><use href="#unit" x="-90" y="21"/>
+        <use href="#unit" x="-72" y="-57"/>
+        <circle r="46" fill="#fff" stroke="#c9bde8" stroke-width="2" stroke-dasharray="5 5"/>
+        <rect x="-30" y="-11" width="60" height="22" rx="11" fill="#d97706" transform="rotate(-24)"/>
+        <text y="6" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">약</text>
+      </g>
+      <text x="360" y="82" font-size="17" font-weight="700" fill="#1f2430">고리 = 포도당 7개 (β형)</text>
+      <text x="360" y="108" font-size="15.5" fill="#3c4452">겉은 물과 친해서 물에 섞입니다.</text>
+      <text x="360" y="152" font-size="17" font-weight="700" fill="#1f2430">가운데 구멍 = 기름과 친한 자리</text>
+      <text x="360" y="178" font-size="15.5" fill="#3c4452">물에 안 녹는 약 분자가 여기 들어갑니다.</text>
+      <text x="360" y="222" font-size="17" font-weight="700" fill="#1f2430">품은 상태 = 포접체</text>
+      <text x="360" y="248" font-size="15.5" fill="#3c4452">화학결합이 아니라 품고 있는 것이라,</text>
+      <text x="360" y="272" font-size="15.5" fill="#3c4452">몸속에서는 약이 다시 빠져나옵니다.</text>
+    </svg>
+  </figure>
+  <p class="cd3d-hint" id="cd3d-hint">보라색 고리가 사이클로덱스트린 도넛, 가운데 주황색이 품긴 약 분자입니다. 실제 분자는 입체 구조이며, 그림은 이해를 돕기 위한 단순화입니다.</p>
+</div>
+
+<p>문제는 기본형인 β-CD 자체가 물에 썩 잘 녹지 않는다는 점입니다. 도넛이 약을 품어도 도넛 자체가 안 녹으면 소용이 적습니다. 그래서 고리에 다른 화학 그룹을 붙인 <strong>유도체(변형판)</strong>가 만들어졌습니다. HP-β-CD와 메틸-β-CD가 그 변형판입니다. 변형하면 녹는 정도가 달라지고, 안전성도 달라집니다. <strong>그래서 세 종류를 같은 것으로 읽으면 안 됩니다.</strong></p>
+
+<div class="guide">
+  <svg class="stick" viewBox="0 0 100 140" role="img" aria-label="안내하는 스틱맨"><circle cx="50" cy="24" r="17" fill="none" stroke="#4a3577" stroke-width="5"/><path d="M50 41 L50 84 M50 56 L78 42 M50 56 L28 70 M50 84 L32 122 M50 84 L70 120" stroke="#4a3577" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+  <div class="say"><b>신호등으로 보세요.</b> “살 수 있나”와 “먹을 수 있는 등급인가”는 따로 켜집니다.</div>
+</div>
+
+<h2>3. 세 종류 비교</h2>
+<p>먼저 용어 두 개만 풀겠습니다. <strong>용해도</strong>는 물 1mL에 몇 mg까지 녹는지를 나타내는 수치입니다. <strong>ADI(하루 허용 섭취량)</strong>는 평생 매일 먹어도 눈에 띄는 위험이 없다고 판단되는 양의 기준입니다. <strong>RUO(Research Use Only)</strong>는 “연구용으로만 쓰라, 사람에게 쓰지 말라”는 표시입니다.</p>
+
+<div class="cards">
+  <section class="card c-food">
+    <span class="tag t-food">식품첨가물</span>
+    <h3>β-CD</h3>
+    <p class="sub">베타-사이클로덱스트린, 기본형</p>
+    <div class="lights">
+      <div class="light"><span class="q">살 수 있나</span><span class="dot d-g"></span>식품·일반용 등급은 일반 구매가 가능한 경우가 많습니다.</div>
+      <div class="light"><span class="q">먹을 수 있는 등급인가</span><span class="dot d-y"></span>식품 기준은 있지만, 하루 양 기준(ADI)과 용도 제한이 있습니다.</div>
+    </div>
+    <dl>
+      <dt>어떤 물질인가</dt>
+      <dd>변형 없는 기본형. 유럽에서 식품첨가물 E 459로 허가돼 있고, 식품·의약품에 쓰인 전례가 있습니다.</dd>
+      <dt>녹이는 힘</dt>
+      <dd>약합니다. β-CD 자체의 물 용해도가 25℃에서 약 <strong>18.5 mg/mL</strong>로, 세 종류 중 가장 낮습니다.</dd>
+      <dt>안전성 자료</dt>
+      <dd>자료가 있습니다. 유럽식품안전청(EFSA)은 ADI를 <strong>체중 1kg당 하루 5 mg</strong>으로 유지했습니다. 70kg 성인이면 하루 350 mg에 해당하는 양입니다.</dd>
+      <dt>일반인이 살 수 있나</dt>
+      <dd>식품·일반용 등급은 일반 구매가 가능한 경우가 많습니다. 다만 나라와 등급에 따라 다르므로 표시 확인이 필요합니다.</dd>
+    </dl>
+  </section>
+
+  <section class="card c-pharma">
+    <span class="tag t-pharma">의약품 부형제</span>
+    <h3>HP-β-CD</h3>
+    <p class="sub">하이드록시프로필-β-CD</p>
+    <div class="lights">
+      <div class="light"><span class="q">살 수 있나</span><span class="dot d-r"></span>어렵습니다. 의약품 등급은 회사 간 거래가 중심입니다.</div>
+      <div class="light"><span class="q">먹을 수 있는 등급인가</span><span class="dot d-y"></span>의약품 부형제 전례는 있지만, 제품·경로·양마다 따로 승인됩니다.</div>
+    </div>
+    <dl>
+      <dt>어떤 물질인가</dt>
+      <dd>고리에 하이드록시프로필 그룹을 붙인 변형판. 약전(의약품 규격집)에 규격이 있고, 실제 의약품에 부형제로 들어간 전례가 있습니다.</dd>
+      <dt>녹이는 힘</dt>
+      <dd>강합니다. 물에 β-CD보다 훨씬 잘 녹아, 녹이기 어려운 약의 제형에 널리 쓰입니다.</dd>
+      <dt>안전성 자료</dt>
+      <dd>의약품 부형제로 검토된 자료가 있습니다. 단, 승인은 제품·투여 경로·양마다 따로 판단되는 것이지 “가루를 사서 먹어도 된다”는 뜻이 아닙니다.</dd>
+      <dt>일반인이 살 수 있나</dt>
+      <dd>어렵습니다. 의약품 등급은 제약회사 간 거래(B2B)가 중심이고, 시약으로 파는 것은 RUO 표시가 붙습니다.</dd>
+    </dl>
+  </section>
+
+  <section class="card c-ruo">
+    <span class="tag t-ruo">연구용 시약</span>
+    <h3>메틸-β-CD</h3>
+    <p class="sub">메틸화-β-CD</p>
+    <div class="lights">
+      <div class="light"><span class="q">살 수 있나</span><span class="dot d-y"></span>실험실 시약으로 팔립니다. 단, 연구용(RUO) 표시입니다.</div>
+      <div class="light"><span class="q">먹을 수 있는 등급인가</span><span class="dot d-r"></span>사람 경구 안전성 기준이 확인되지 않았습니다(미확인).</div>
+    </div>
+    <dl>
+      <dt>어떤 물질인가</dt>
+      <dd>고리에 메틸 그룹을 붙인 변형판. 메틸기가 몇 개, 어디에 붙었는지에 따라 세부 물질이 달라집니다.</dd>
+      <dt>녹이는 힘</dt>
+      <dd>강합니다. 물에 잘 녹고 약을 품는 힘도 커서 실험실에서 자주 쓰입니다.</dd>
+      <dt>안전성 자료</dt>
+      <dd><strong>사람이 입으로 먹어도 되는지에 대한 기준이 확인되지 않았습니다(미확인).</strong> 메틸화 사이클로덱스트린은 일반적으로 생물학적 안전성이 더 낮다고 보고되며, 의약품에서는 주로 외용·비강·안과용으로 제한됩니다.</dd>
+      <dt>일반인이 살 수 있나</dt>
+      <dd>실험실 시약으로 팔리며 RUO 표시가 붙습니다. 살 수 있다는 것과 먹을 수 있는 등급이라는 것은 다릅니다.</dd>
+    </dl>
+  </section>
+</div>
+<p class="small">표 1에 해당하는 3종 비교를 카드로 정리했습니다. 수치 출처는 아래 출처 목록에 붙였습니다. HP-β-CD와 메틸-β-CD의 용해도는 붙은 그룹 수(치환도)에 따라 달라져 하나의 숫자로 고정하지 않았습니다.</p>
+
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="용해도 로그 스케일 그림. 펜벤다졸 단독 0.3마이크로그램퍼밀리리터, 베타사이클로덱스트린 자체 18.5밀리그램퍼밀리리터, 메틸 베타사이클로덱스트린 포접체 20.21밀리그램퍼밀리리터">
+  <!-- 축: log10(mg/mL) -4 ~ 2, x 70~590 -->
+  <line x1="70" y1="150" x2="590" y2="150" stroke="#9aa3b2" stroke-width="2"/>
+  <g font-size="13" fill="#5b6472" text-anchor="middle">
+    <line x1="70" y1="144" x2="70" y2="156" stroke="#9aa3b2" stroke-width="2"/><text x="70" y="176">0.0001</text>
+    <line x1="157" y1="144" x2="157" y2="156" stroke="#9aa3b2" stroke-width="2"/><text x="157" y="176">0.001</text>
+    <line x1="243" y1="144" x2="243" y2="156" stroke="#9aa3b2" stroke-width="2"/><text x="243" y="176">0.01</text>
+    <line x1="330" y1="144" x2="330" y2="156" stroke="#9aa3b2" stroke-width="2"/><text x="330" y="176">0.1</text>
+    <line x1="417" y1="144" x2="417" y2="156" stroke="#9aa3b2" stroke-width="2"/><text x="417" y="176">1</text>
+    <line x1="503" y1="144" x2="503" y2="156" stroke="#9aa3b2" stroke-width="2"/><text x="503" y="176">10</text>
+    <line x1="590" y1="144" x2="590" y2="156" stroke="#9aa3b2" stroke-width="2"/><text x="590" y="176">100</text>
+    <text x="330" y="202" font-size="14">물 1mL에 녹는 양 (mg/mL) — 한 칸이 10배인 로그 스케일</text>
+  </g>
+  <!-- 펜벤다졸 단독 0.0003 mg/mL, log=-3.52, x=112 -->
+  <circle cx="112" cy="150" r="11" fill="#d97706" stroke="#fff" stroke-width="2.5"/>
+  <text x="112" y="112" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f2430">펜벤다졸 단독</text>
+  <text x="112" y="132" text-anchor="middle" font-size="14" fill="#3c4452">0.3 µg/mL</text>
+  <!-- β-CD 자체 18.5, log=1.267, x=527 -->
+  <circle cx="527" cy="138" r="11" fill="#2e9e52" stroke="#fff" stroke-width="2.5"/>
+  <text x="470" y="76" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f2430">β-CD 자체</text>
+  <text x="470" y="96" text-anchor="middle" font-size="14" fill="#3c4452">18.5 mg/mL</text>
+  <path d="M492 102 L520 138" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- 포접체 20.21, log=1.305, x=530 -->
+  <circle cx="530" cy="162" r="11" fill="#a12b20" fill-opacity="0.25" stroke="#a12b20" stroke-width="2.5"/>
+  <text x="530" y="112" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f2430">포접체</text>
+  <text x="530" y="132" text-anchor="middle" font-size="14" fill="#3c4452">20.21 mg/mL</text>
+  <text x="330" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2430">녹는 양의 크기 감각 — 점이 오른쪽일수록 잘 녹습니다</text>
+  <text x="330" y="232" text-anchor="middle" font-size="13.5" fill="#5b6472">서로 다른 물질의 수치라 직접 비교가 아니라, 크기 감각을 보기 위한 그림입니다.</text>
+</svg>
+<figcaption>그림 3. 용해도 로그 스케일. 펜벤다졸 단독(0.3 µg/mL)과 메틸-β-CD 포접체(20.21 mg/mL)는 Ding 등 2024 논문의 수치, β-CD 자체(18.5 mg/mL)는 Saokham 등 2018의 수치입니다. 한 칸이 10배라, 왼쪽 점과 오른쪽 점 사이는 수만 배 차이입니다.</figcaption>
+</figure>
+
+<div class="warn">
+<p><strong>핵심 구분</strong></p>
+<p>“살 수 있다”와 “먹을 수 있는 등급이다”는 다른 말입니다. β-CD는 살 수 있고 식품 기준도 있지만 녹이는 힘이 약하고 하루 양 기준이 있습니다. HP-β-CD는 의약품 자료가 있지만 개인이 사기 어렵습니다. 메틸-β-CD는 녹이는 힘이 세지만 사람 경구 안전성 기준이 없습니다. 어느 하나가 “정답”인 구조가 아닙니다.</p>
+</div>
+
+<h2>4. 사례 — 논문과 블로그를 같은 것으로 읽으면 안 되는 이유</h2>
+<p>최근 커뮤니티에서 화제가 된 사례로 설명하겠습니다.</p>
+<h3>논문 쪽: Ding 등 2024, 메틸-β-CD</h3>
+<p>Ding 등의 논문(BMC Veterinary Research, 2024)은 펜벤다졸을 <strong>메틸-β-CD</strong>에 품은 포접체를 만들었습니다. 물에 녹는 양이 펜벤다졸만으로는 1mL당 0.3 µg(마이크로그램, mg의 1000분의 1)이던 것이 포접체로는 20.21 mg/mL까지 올랐고, 개 12마리에게 한 번 먹인 실험에서 혈액 속 펜벤다졸 노출이 평균 약 <strong>1.38배</strong>로 보고됐습니다. 같은 팀의 특허 CN118340910B도 같은 연구입니다.</p>
+<p>여기서 사실의 경계는 분명합니다. 잰 것은 “녹는 양”과 “개 혈액 속 양”입니다. 암세포도, 종양도, 사람도 재지 않았습니다. 그리고 쓴 재료는 사람 경구 안전성 기준이 없는 메틸-β-CD입니다.</p>
+<div class="easy">
+<h4>쉽게 풀어 쓰면</h4>
+<p><strong>용해도 측정</strong>은 시험관 안 실험입니다. 물에 포접체를 넣고 녹을 수 있는 최대량을 쟀고, 그 결과가 20.21 mg/mL입니다. 비교 기준인 펜벤다졸 단독 0.3 µg/mL는 이 논문이 직접 잰 것이 아니라 다른 문헌에서 인용한 값이라, “수만 배”라는 배수는 조심해서 봐야 합니다. 15분 안에 75%가 녹아 나온다는 녹는 속도도 쟀습니다.</p>
+<p><strong>혈중 농도 측정</strong>은 개 실험입니다. 개 12마리를 6마리씩 나눠 한쪽은 포접체, 다른 쪽은 펜벤다졸 가루를 한 번 먹이고 48시간 동안 피를 뽑아 농도를 쟀습니다. 1.38배는 최고 농도가 아니라, 48시간 동안 혈액에 머문 총량의 평균 비율입니다.</p>
+<ul>
+<li>잰 것: 물에 녹는 양, 녹는 속도, 개 혈액 속 총 노출량</li>
+<li>안 잰 것: 암세포 효과, 종양 크기, 사람 혈중 농도, 반복 복용 안전성</li>
+</ul>
+<p>개 6마리 평균이라 개체 차이가 컸고, 통계 검정(p값)은 제시되지 않았습니다. “평균 1.38배로 보고됐다”까지가 정확한 표현입니다.</p>
+</div>
+<h3>블로그 쪽: β-CD로 집에서 만드는 방법</h3>
+<p>한편 인터넷에는 <strong>β-CD</strong>를 이용해 집에서 포접체를 만든다는 글이 있습니다. 이 글에서는 그 방법을 싣지 않습니다. 짚을 점은 방법의 내용이 아니라 구분입니다.</p>
+<ul>
+  <li><strong>물질이 다릅니다.</strong> 논문은 메틸-β-CD, 블로그는 β-CD입니다. 녹이는 힘이 다릅니다.</li>
+  <li><strong>측정이 다릅니다.</strong> 논문은 포접이 됐는지 기기로 확인하고 개 혈액까지 쟀습니다. 집에서 만든 것은 포접이 됐는지, 흡수가 얼마나 오르는지 측정된 자료가 없습니다(미확인).</li>
+  <li><strong>안전성 기준이 다릅니다.</strong> β-CD에는 식품 기준(ADI)이 있지만, 그것은 식품첨가물로 쓸 때의 기준이지 약을 만들어 먹으라는 허가가 아닙니다.</li>
+</ul>
+<p><span class="ai">AI 판단</span>두 자료를 겹쳐 읽으면 “논문이 효과를 보여줬고, 재료는 집에서 살 수 있으니 따라 하면 된다”는 결론이 나옵니다. 그러나 물질도, 측정도, 안전성 기준도 서로 다릅니다. 이 겹쳐 읽기가 제형 자료를 볼 때 가장 흔한 오해라고 봅니다.</p>
+
+<h2>5. 용해도는 첫 관문일 뿐 — DMSO, 사이클로덱스트린, 기름·담즙</h2>
+<p>“물에 녹였다”와 “혈액까지 갔다”는 다른 이야기입니다. 입으로 먹은 약이 혈액에 머물기까지는 관문이 다섯 개 있고, 방법마다 맡는 관문이 다릅니다.</p>
+
+<div class="guide">
+  <svg class="stick" viewBox="0 0 100 140" role="img" aria-label="안내하는 스틱맨"><circle cx="50" cy="24" r="17" fill="none" stroke="#4a3577" stroke-width="5"/><path d="M50 41 L50 84 M50 56 L78 42 M50 56 L28 70 M50 84 L32 122 M50 84 L70 120" stroke="#4a3577" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+  <div class="say"><b>녹이는 방법이 달라도, 관문은 다섯 개예요.</b> 어느 방법이 어느 관문을 맡는지 보세요.</div>
+</div>
+
+<figure>
+<svg viewBox="0 0 640 430" role="img" aria-label="혈중 농도까지의 다섯 관문. 녹기, 빠져나오기, 장벽 통과, 간 통과, 혈액에 머물기. DMSO와 사이클로덱스트린은 첫 관문, 기름과 담즙은 운반 관문을 맡음">
+  <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8f76c9"/></marker></defs>
+  <g text-anchor="middle">
+    <rect x="20" y="30" width="104" height="78" rx="12" fill="#f4f1fb" stroke="#8f76c9" stroke-width="2"/>
+    <text x="72" y="62" font-size="16" font-weight="700" fill="#1f2430">① 녹기</text>
+    <text x="72" y="86" font-size="13" fill="#3c4452">물에 녹는가</text>
+    <rect x="148" y="30" width="104" height="78" rx="12" fill="#f4f1fb" stroke="#8f76c9" stroke-width="2"/>
+    <text x="200" y="62" font-size="16" font-weight="700" fill="#1f2430">② 빠져나오기</text>
+    <text x="200" y="86" font-size="13" fill="#3c4452">품은 것에서 풀리는가</text>
+    <rect x="276" y="30" width="104" height="78" rx="12" fill="#eaf6ee" stroke="#2e9e52" stroke-width="2"/>
+    <text x="328" y="62" font-size="16" font-weight="700" fill="#1f2430">③ 장벽 통과</text>
+    <text x="328" y="86" font-size="13" fill="#3c4452">흡수</text>
+    <rect x="404" y="30" width="104" height="78" rx="12" fill="#f4f1fb" stroke="#8f76c9" stroke-width="2"/>
+    <text x="456" y="62" font-size="16" font-weight="700" fill="#1f2430">④ 간 통과</text>
+    <text x="456" y="86" font-size="13" fill="#3c4452">초회대사</text>
+    <rect x="532" y="30" width="92" height="78" rx="12" fill="#fff7e8" stroke="#d97706" stroke-width="2"/>
+    <text x="578" y="62" font-size="16" font-weight="700" fill="#1f2430">⑤ 머물기</text>
+    <text x="578" y="86" font-size="13" fill="#3c4452">혈중 농도</text>
+  </g>
+  <path d="M126 69 L142 69 M254 69 L270 69 M382 69 L398 69 M510 69 L526 69" stroke="#8f76c9" stroke-width="3" marker-end="url(#arr3)"/>
+  <g font-size="14.5">
+    <rect x="20" y="150" width="600" height="52" rx="10" fill="#fdf2f2" stroke="#d9a5a5"/>
+    <text x="36" y="174" font-weight="700" fill="#7a1f1f">DMSO · 사이클로덱스트린</text>
+    <text x="36" y="194" fill="#3c4452">주로 ① 녹기 관문을 맡습니다. ②에서 풀려나지 못하면 그다음으로 못 갑니다.</text>
+    <rect x="20" y="222" width="600" height="52" rx="10" fill="#eaf6ee" stroke="#9fd3ae"/>
+    <text x="36" y="246" font-weight="700" fill="#14532d">기름 · 지방 → 담즙</text>
+    <text x="36" y="266" fill="#3c4452">몸의 운반 시스템을 켜서 ③ 장벽까지 실어 나르는 쪽을 돕습니다.</text>
+    <rect x="20" y="294" width="600" height="52" rx="10" fill="#f4f1fb" stroke="#c9bce8"/>
+    <text x="36" y="318" font-weight="700" fill="#4a3577">④ 간 통과와 ⑤ 머물기</text>
+    <text x="36" y="338" fill="#3c4452">어느 방법도 이 관문을 대신 통과시켜 주지 않습니다.</text>
+  </g>
+  <text x="320" y="392" text-anchor="middle" font-size="14.5" fill="#3c4452">Ding 논문: 용해도 수만 배 ↑, 그러나 개 혈중 총량은 평균 1.38배</text>
+  <text x="320" y="414" text-anchor="middle" font-size="14.5" fill="#3c4452">→ 관문이 여러 개라는 증거입니다.</text>
+</svg>
+<figcaption>그림 4. 혈중 농도까지의 다섯 관문과 방법별 역할. 녹이는 방법과 운반을 돕는 방법은 서로 다른 관문을 맡습니다.</figcaption>
+</figure>
+
+<h3>DMSO — 용매로 직접 녹이기</h3>
+<p>DMSO는 약을 액체에 직접 녹이는 용매입니다. 문제는 몸에 들어가면 희석되면서 약이 다시 가루로 뭉쳐 가라앉을 수 있다는 점입니다. 녹인 상태가 유지되지 않습니다. 또 DMSO 자체가 피부를 뚫고 다른 물질까지 끌고 들어가는 성질이 있어, 안전성 문제가 따로 있습니다. 첫 관문에만 집중된 방법입니다.</p>
+
+<h3>사이클로덱스트린 — 도넛에 품기</h3>
+<p>도넛 구멍에 약을 품는 방식이라 물속에서도 품은 상태가 어느 정도 유지되고, DMSO보다 재침전이 덜합니다. 대신 장에서 약이 도넛에서 빠져나와야 흡수되는데, 너무 단단히 품으면 오히려 빠져나오지 못해 흡수가 안 될 수 있습니다. 역시 첫 관문 집중입니다.</p>
+
+<h3>기름·들기름 — 녹이는 게 아니라 담즙을 부르는 것</h3>
+<p>“기름에 녹여 먹으면 흡수가 오른다”는 말은 절반만 맞습니다. 펜벤다졸은 기름에도 많이 녹지 않아, 대부분은 녹은 것이 아니라 가루가 기름에 섞여 떠 있는 상태입니다. 실제 반응은 다른 곳에 있습니다. 지방이 장에 들어오면 CCK라는 호르몬이 나와 담낭을 짜서 담즙을 내보내고, 담즙 속 담즙산이 약을 감싸는 작은 방울(미셀)을 만들어 장벽까지 실어 나릅니다. 몸이 원래 갖고 있는 운반 시스템을 켜는 것입니다.</p>
+<p>같은 계열 약물에서는 자료가 있습니다. 알벤다졸은 지방 많은 음식과 함께 먹으면 활성 대사체(알벤다졸 설폭사이드)의 혈중 농도가 공복 대비 평균 최대 5배까지 높았다고 미국 허가 문서에 적혀 있고, 메벤다졸도 고지방 식사에서 생체이용률이 오른다고 적혀 있습니다. 다만 이것은 <strong>다른 약물의 자료</strong>입니다. 펜벤다졸을 사람에서 직접 측정한 자료는 없습니다. 방향은 뒷받침되지만, 펜벤다졸의 수치는 아직 없습니다.</p>
+
+<h3>올리브오일+레몬즙 담낭 청소법</h3>
+<p>올리브오일에 레몬즙을 섞어 마시는 담낭 청소법이 알려져 있습니다. 담낭을 짜는 것은 지방이고, 레몬즙은 맛을 잡는 쪽에 가깝고, 배출 덩어리가 만들어지는 과정(지방산과 비누화)에도 기여한 것으로 분석됐습니다. 담석이 빠져나온다는 주장은 근거가 약합니다. 배출된 덩어리를 분석했더니 담석 성분(콜레스테롤·빌리루빈·칼슘)이 없고 굳은 오일 성분이었다는 보고가 있습니다. 또 담석이 있는 사람이 담낭을 강하게 짜면 돌이 담관을 막아 통증이나 응급 상황이 생길 수 있습니다.</p>
+
+<div class="easy">
+<h4>정리하면</h4>
+<ul>
+<li>지방·담즙은 몸의 운반 시스템을 켜는 것, β-CD·DMSO는 가루를 미리 풀어놓는 것입니다. 대체재가 아니라 서로 다른 관문을 맡습니다.</li>
+<li>어느 쪽이 더 나은지는 펜벤다졸에서 직접 비교 측정한 자료가 없습니다.</li>
+<li>Ding 논문에서 용해도가 수만 배 올랐는데도 개 혈중 총량이 평균 1.38배에 그친 것이, 관문이 여러 개라는 증거입니다.</li>
+</ul>
+<p><span class="ai">AI 판단</span>제형 연구의 진짜 질문은 “얼마나 녹는가”가 아니라 “녹은 뒤에 몇 관문을 통과하는가”입니다.</p>
+</div>
+
+
+<div class="guide">
+  <svg class="stick" viewBox="0 0 100 140" role="img" aria-label="안내하는 스틱맨"><circle cx="50" cy="24" r="17" fill="none" stroke="#4a3577" stroke-width="5"/><path d="M50 41 L50 84 M50 56 L78 42 M50 56 L28 70 M50 84 L32 122 M50 84 L70 120" stroke="#4a3577" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+  <div class="say"><b>읽을 때는 이 순서로 물어보세요.</b> 아래 흐름도를 따라가면 됩니다.</div>
+</div>
+
+<h2>6. 제형 논문을 읽을 때 체크포인트</h2>
+<p>앞으로 제형 논문이나 블로그 글을 볼 때, 아래 다섯 가지만 확인해도 오해의 대부분을 피할 수 있습니다.</p>
+
+<figure>
+<svg viewBox="0 0 640 560" role="img" aria-label="판단 흐름도. 어떤 종류인가, 등급은 무엇인가, 안전성 자료가 있는가, 무엇을 쟀는가를 거쳐 결론에 이르는 순서">
+  <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8f76c9"/></marker></defs>
+  <g text-anchor="middle">
+    <rect x="150" y="14" width="340" height="66" rx="14" fill="#f4f1fb" stroke="#8f76c9" stroke-width="2"/>
+    <text x="320" y="42" font-size="17" font-weight="700" fill="#1f2430">① 어떤 종류인가?</text>
+    <text x="320" y="66" font-size="14.5" fill="#3c4452">β-CD · HP-β-CD · 메틸-β-CD — 이름 앞이 다르면 다른 물질</text>
+
+    <rect x="150" y="122" width="340" height="66" rx="14" fill="#f4f1fb" stroke="#8f76c9" stroke-width="2"/>
+    <text x="320" y="150" font-size="17" font-weight="700" fill="#1f2430">② 등급은 무엇인가?</text>
+    <text x="320" y="174" font-size="14.5" fill="#3c4452">식품 등급 · 의약품 등급 · 연구용(RUO)</text>
+
+    <rect x="150" y="230" width="340" height="66" rx="14" fill="#f4f1fb" stroke="#8f76c9" stroke-width="2"/>
+    <text x="320" y="258" font-size="17" font-weight="700" fill="#1f2430">③ 안전성 자료가 있는가?</text>
+    <text x="320" y="282" font-size="14.5" fill="#3c4452">ADI 같은 기준이 있는지, 어떤 용도 기준인지</text>
+
+    <rect x="150" y="338" width="340" height="66" rx="14" fill="#f4f1fb" stroke="#8f76c9" stroke-width="2"/>
+    <text x="320" y="366" font-size="17" font-weight="700" fill="#1f2430">④ 무엇을 쟀는가?</text>
+    <text x="320" y="390" font-size="14.5" fill="#3c4452">녹는 양 · 동물 혈액 · 치료 효과는 서로 다름</text>
+
+    <rect x="110" y="446" width="420" height="86" rx="14" fill="#fff7e8" stroke="#d97706" stroke-width="2"/>
+    <text x="320" y="478" font-size="17" font-weight="700" fill="#1f2430">결론은 재료·등급·측정 범위 안에서만</text>
+    <text x="320" y="503" font-size="14.5" fill="#3c4452">“미확인”이면 미확인으로 읽습니다.</text>
+    <text x="320" y="524" font-size="14.5" fill="#3c4452">살 수 있다는 것과 먹을 수 있는 등급은 다릅니다.</text>
+  </g>
+  <path d="M320 84 L320 116 M320 192 L320 224 M320 300 L320 332 M320 408 L320 440" stroke="#8f76c9" stroke-width="3" marker-end="url(#arr2)"/>
+</svg>
+<figcaption>그림 5. 제형 자료를 읽는 판단 흐름. 위에서 아래로 네 가지를 확인한 뒤 결론을 읽습니다.</figcaption>
+</figure>
+
+<ol class="check">
+  <li><strong>어떤 종류인가?</strong> β-CD인지, HP-β-CD인지, 메틸-β-CD인지. 이름 앞부분이 다르면 다른 물질입니다.</li>
+  <li><strong>등급이 무엇인가?</strong> 식품 등급인지, 의약품 등급인지, 연구용(RUO)인지. RUO는 사람에게 쓰지 말라는 표시입니다.</li>
+  <li><strong>안전성 자료가 있는가?</strong> ADI 같은 기준이 있는지, 있다면 어떤 용도 기준인지 확인합니다. “미확인”이면 미확인으로 읽습니다.</li>
+  <li><strong>무엇을 쟀는가?</strong> 녹는 양을 쟀는지, 동물 혈액을 쟀는지, 치료 효과를 쟀는지. 앞의 둘은 뒤의 것을 증명하지 않습니다.</li>
+  <li><strong>비교 상대가 무엇인가?</strong> 아무것도 섞지 않은 원료 가루와 비교했는지, 실제 시판 제품과 비교했는지에 따라 차이의 크기가 달라집니다.</li>
+</ol>
+<p><span class="ai">AI 판단</span>사이클로덱스트린 자체는 오래 연구된 재료이고, 제형 연구는 “흡수 병목을 어떻게 넘을 것인가”라는 실제 문제를 다룹니다. 다만 그 연구의 결론은 재료와 등급과 측정 범위 안에서만 읽어야 합니다. 종류와 등급을 구분하는 눈이 생기면, 논문도 블로그도 훨씬 정확하게 읽힙니다.</p>
+
+<p><strong>함께 읽으면 좋은 글:</strong> 기초부터는 <a href="2026-12-16_formulation-basics-bcs.html">제형 기초와 BCS — 약은 왜 그 모양으로 팔릴까</a> · <a href="2026-12-16_formulation-technology-trends.html">제형 기술의 유행은 10년 주기로 돈다 — 물에 안 녹는 약을 몸에 넣으려 한 60년</a></p>
+
+<h2>출처</h2>
+<ol class="sources">
+  <li>Ding Y. et al. “Preparation and evaluation of fenbendazole methyl-β-cyclodextrin inclusion complexes.” BMC Veterinary Research, 2024. 용해도 0.3 µg/mL → 20.21 mg/mL, 개 실험의 근거. <a href="https://bmcvetres.biomedcentral.com/articles/10.1186/s12917-024-04056-1">https://bmcvetres.biomedcentral.com/articles/10.1186/s12917-024-04056-1</a></li>
+  <li>특허 CN118340910B (펜벤다졸 메틸-β-사이클로덱스트린 포접체, Ding 논문과 같은 팀·같은 연구). <a href="https://patents.google.com/patent/CN118340910B/en">https://patents.google.com/patent/CN118340910B/en</a></li>
+  <li>EFSA Panel. “Re-evaluation of β-cyclodextrin (E 459) as a food additive.” EFSA Journal, 2016. β-CD 식품첨가물 허가와 ADI 5 mg/kg 체중/일 유지의 근거. <a href="https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2016.4628">https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2016.4628</a></li>
+  <li>Saokham P., Muankaew C., Jansook P., Loftsson T. “Solubility of Cyclodextrins and Drug/Cyclodextrin Complexes.” Molecules, 2018. β-CD 용해도 18.5 mg/mL(25℃)와 유도체가 훨씬 잘 녹는다는 비교의 근거. <a href="https://mdpi-res.com/d_attachment/molecules/molecules-23-01161/article_deploy/molecules-23-01161.pdf">https://mdpi-res.com/d_attachment/molecules/molecules-23-01161/article_deploy/molecules-23-01161.pdf</a></li>
+  <li>“Molecular Mind Games: The Medicinal Action of Cyclodextrins in Neurodegenerative Diseases.” Biomolecules, 2023. HP-β-CD의 의약품 부형제 사용 전례, 메틸화 사이클로덱스트린의 낮은 생물학적 안전성과 외용·비강·안과용 제한의 근거. <a href="https://www.mdpi.com/2218-273X/13/4/666">https://www.mdpi.com/2218-273X/13/4/666</a></li>
+  <li>메틸-β-CD 시약 안전자료(SDS) 예시. “연구용으로만 사용, 사람·동물용 아님” 표시와 독성 자료 부족의 근거. <a href="https://www.abmole.com/literature/methyl-beta-cyclodextrin-msds.html">https://www.abmole.com/literature/methyl-beta-cyclodextrin-msds.html</a></li>
+  <li>알벤다졸 미국 허가 문서(DailyMed). 지방 많은 음식과 함께 복용 시 혈중 농도가 공복 대비 평균 최대 5배라는 근거. <a href="https://dailymed.nlm.nih.gov:443/dailymed/lookup.cfm?setid=2d6856a3-583e-41d4-b73d-6867cbb9778c">https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2d6856a3-583e-41d4-b73d-6867cbb9778c</a></li>
+  <li>메벤다졸 미국 허가 문서(FDA). 고지방 식사에서 생체이용률이 오른다는 근거. <a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/017481s047lbl.pdf">https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/017481s047lbl.pdf</a></li>
+  <li>Sies CW, Brooker J. “Could these be gallstones?” The Lancet, 2005. 담낭 청소법으로 배출된 덩어리에 담석 성분이 없고 지방산이 대부분이었다는 분석 보고. (요약 기사) <a href="https://acibademinternational.com/blog/can-gallstones-be-flushed-or-dissolved-gallstone-myths-corrected-by-gastroenterologists/">https://acibademinternational.com/blog/can-gallstones-be-flushed-or-dissolved-gallstone-myths-corrected-by-gastroenterologists/</a></li>
+</ol>
+<p class="small">구매 가능 여부(B2B·RUO 등)는 2026-12-16 시점의 일반적인 판매 형태를 정리한 것으로, 나라와 판매처에 따라 다를 수 있습니다. 확인하지 못한 항목은 본문에 “미확인”으로 표시했습니다.</p>
+
+<footer>
+<p>꿈많은사람2 · 2026-12-16</p>
+<p>이 글은 제형 논문을 읽기 위한 교육 목적의 정리이며, 치료 조언이 아닙니다. 어떤 물질의 복용이나 제조를 권유하지 않습니다. 치료와 복용에 관한 결정은 담당 의료진과 상의하시기 바랍니다.</p>
+</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var box = document.getElementById('cd3d');
+  var fallback = document.getElementById('cd-fallback');
+  var hint = document.getElementById('cd3d-hint');
+  if (!box || typeof THREE === 'undefined') return; // CDN 차단 시 SVG 폴백 유지
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  } catch(e){ return; } // WebGL 불가 시 폴백 유지
+  if (!renderer || !renderer.getContext()) return;
+
+  var W = box.clientWidth || 640, H = box.clientHeight || 330;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(W, H);
+  box.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(42, W/H, 0.1, 100);
+  camera.position.set(0, 1.6, 7.2);
+  camera.lookAt(0,0,0);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  var dir = new THREE.DirectionalLight(0xffffff, 0.85);
+  dir.position.set(4, 6, 6);
+  scene.add(dir);
+  var dir2 = new THREE.DirectionalLight(0xd9ccff, 0.35);
+  dir2.position.set(-5, -3, 4);
+  scene.add(dir2);
+
+  var group = new THREE.Group();
+  scene.add(group);
+
+  // 도넛(토러스)
+  var torus = new THREE.Mesh(
+    new THREE.TorusGeometry(1.65, 0.58, 28, 72),
+    new THREE.MeshStandardMaterial({color:0x8f76c9, roughness:0.45, metalness:0.05})
+  );
+  group.add(torus);
+
+  // 포도당 7개 단위 구
+  var unitMat = new THREE.MeshStandardMaterial({color:0xc9bde8, roughness:0.5});
+  for (var i=0;i<7;i++){
+    var a = i/7*Math.PI*2;
+    var s = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 18), unitMat);
+    s.position.set(Math.cos(a)*1.65, Math.sin(a)*1.65, 0);
+    group.add(s);
+  }
+
+  // 가운데 구멍의 약 분자 (길쭉한 캡슐 모양)
+  var drug = new THREE.Group();
+  var drugMat = new THREE.MeshStandardMaterial({color:0xd97706, roughness:0.35});
+  var body = new THREE.Mesh(new THREE.CylinderGeometry(0.30,0.30,0.85,24), drugMat);
+  var cap1 = new THREE.Mesh(new THREE.SphereGeometry(0.30,24,18), drugMat);
+  cap1.position.y = 0.425;
+  var cap2 = cap1.clone(); cap2.position.y = -0.425;
+  drug.add(body); drug.add(cap1); drug.add(cap2);
+  drug.rotation.z = Math.PI/2.6;
+  group.add(drug);
+
+  group.rotation.x = 0.55;
+
+  // 드래그로 돌리기 (마우스·터치)
+  var dragging=false, px=0, py=0, vx=0.006, vy=0;
+  box.addEventListener('pointerdown', function(e){ dragging=true; px=e.clientX; py=e.clientY; box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var dx=e.clientX-px, dy=e.clientY-py; px=e.clientX; py=e.clientY;
+    group.rotation.y += dx*0.01;
+    group.rotation.x += dy*0.01;
+    group.rotation.x = Math.max(-1.2, Math.min(1.2, group.rotation.x));
+    vx = dx*0.0006;
+  });
+  function endDrag(){ dragging=false; }
+  box.addEventListener('pointerup', endDrag);
+  box.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('resize', function(){
+    var w = box.clientWidth, h = box.clientHeight;
+    if(!w || !h) return;
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
+
+  // 3D 준비 완료 → 폴백 숨기고 캔버스 표시
+  fallback.style.display = 'none';
+  box.style.display = 'block';
+  // 표시 후 실제 크기로 다시 맞춤
+  var w2 = box.clientWidth, h2 = box.clientHeight;
+  if (w2 && h2){ camera.aspect = w2/h2; camera.updateProjectionMatrix(); renderer.setSize(w2, h2); }
+  hint.textContent = '보라색 도넛이 사이클로덱스트린, 가운데 주황색이 품긴 약 분자입니다. 손가락이나 마우스로 끌면 돌아갑니다. 실제 분자는 입체 구조이며, 그림은 이해를 돕기 위한 단순화입니다.';
+
+  var t = 0;
+  (function animate(){
+    requestAnimationFrame(animate);
+    t += 0.016;
+    if (!dragging){
+      group.rotation.y += 0.006 + vx;
+      vx *= 0.95;
+    }
+    // 약 분자가 구멍 안에서 살짝 오르내리며 품겼다 빠져나오는 느낌
+    drug.position.z = Math.sin(t*0.9) * 0.55;
+    drug.rotation.y = t*0.7;
+    renderer.render(scene, camera);
+  })();
+})();
+</script>
+</body>
+</html>
