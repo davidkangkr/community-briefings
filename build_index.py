@@ -40,6 +40,7 @@ AUTHORS = {
     "kast": "Richard E. Kast",
     "park": "Wungki Park",
     "lintern": "Mark Lintern",
+    "cordos": "Cordos 외",
 }
 
 AUTHOR_NOTES = {
@@ -56,6 +57,8 @@ AUTHOR_NOTES = {
     "park": "MSK 췌장암 연구자. 다라손라십+항암화학요법 1/2상(RMC-GI-102)의 책임 연구자입니다.",
     "lintern": "세포 억제 이론(Cell Suppression Theory)을 제시한 저자. Marik의 비판에 답하며 "
                "진균·마이코바이옴 각도에서 암을 봅니다.",
+    "cordos": "펜벤다졸 장기 급여 쥐 연구(Antioxidants 2026)의 연구팀. "
+              "동물 실험이며 사람 데이터가 아닙니다.",
 }
 
 # 파일명 -> 근거 배지 [CSS 클래스, 표시 문구], 지도 주제 id 목록
@@ -112,6 +115,33 @@ CURATED = {
     "2026-12-08_marik_nitazoxanide.html": {
         "badge": ["b-hyp", "가설 단계"],
         "topics": ["repurposed", "metabolic", "cancer"]},
+    "2026-12-08_cordos_fenbendazole-mouse-survival.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["repurposed", "support"]},
+    "2026-12-10_marik_thyroid-cancer.html": {
+        "badge": ["b-std", "표준 치료"],
+        "topics": ["cancer", "metabolic", "repurposed"]},
+    "2026-12-11_marik_liver-cancer.html": {
+        "badge": ["b-std", "표준 치료"],
+        "topics": ["cancer", "immuno", "metabolic"]},
+    "2026-12-12_lintern_fungi-part4.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["cancer", "immuno"]},
+    "2026-12-12_marik_petri-dish-to-patient.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["repurposed", "cancer"]},
+    "2026-12-13_ben-fen_prostate-case.html": {
+        "badge": ["b-case", "단일 사례"],
+        "topics": ["repurposed", "case", "cancer"]},
+    "2026-12-13_marik_aspirin-nsaid.html": {
+        "badge": ["b-sup", "근거 있는 지지"],
+        "topics": ["prevention", "repurposed", "cancer"]},
+    "2026-12-15_ben-fen_ovarian-case.html": {
+        "badge": ["b-case", "단일 사례"],
+        "topics": ["repurposed", "case", "cancer"]},
+    "2026-12-16_marik_itraconazole-cancer.html": {
+        "badge": ["b-hyp", "가설 단계"],
+        "topics": ["repurposed", "cancer"]},
 }
 
 ROOT = Path(__file__).parent
@@ -186,7 +216,7 @@ TEMPLATE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="히포크라테스의 친구들 회원 브리핑 17편을 Novak식 주제 관계 지도, 최신순·암종별·저자별 목록, 근거 수준 안내로 나눈 인덱스">
+<meta name="description" content="히포크라테스의 친구들 회원 브리핑 26편을 Novak식 주제 관계 지도, 최신순·암종별·저자별 목록, 근거 수준 안내로 나눈 인덱스">
 <meta name="keywords" content="용도 변경 약물, Five-Axis, 면역치료, 자궁경부암, 자궁내막암, Galleri, 올라파립, ROOT10, 시메티딘, PCAIR">
 <link rel="icon" href="data:,">
 <title>회원 브리핑 | 히포크라테스의 친구들</title>
@@ -327,13 +357,17 @@ footer{margin-top:44px;color:var(--muted);font-size:.85rem;border-top:1px solid 
   <!-- 3. 암종별 -->
   <section id="cancer">
     <h2><span class="no">3.</span> 암종별</h2>
-    <p class="lead">내 암, 가족의 암부터 찾아보는 길입니다. 17편은 부인과암(자궁경부·자궁내막·난소)에 가장 두껍고, 대장암·폐암·유방암은 각각 다른 주제(수술 전후, 조기검진, 표적치료)를 통해 등장합니다.</p>
+    <p class="lead">내 암, 가족의 암부터 찾아보는 길입니다. 26편은 부인과암(자궁경부·자궁내막·난소)에 가장 두껍고, 갑상선암·간암·전립선암이 새로 더해졌습니다. 대장암·폐암·유방암은 각각 다른 주제(수술 전후, 조기검진, 표적치료)를 통해 등장합니다.</p>
     <div class="grid3">
       <div class="cancer"><h3>자궁경부암</h3><p>표준 치료 변화와 지지 치료, Five-Axis 가설을 한 글에 나눠 정리. 회원 사례(Ashley, 4기 NED)와 함께 읽힙니다.</p><ul><li><a href="briefings/2026-11-26_marik_cervical-cancer.html">자궁경부암 브리핑 — 표준 치료, 통합 지지 치료, 그리고 Five-Axis</a></li></ul></div>
       <div class="cancer"><h3>자궁내막암</h3><p>분자 유형 4가지(POLE·MMRd·NSMP·p53)와 화학면역요법. 대사 요인이 가장 분명한 부인과암입니다.</p><ul><li><a href="briefings/2026-12-02_marik_endometrial-cancer.html">자궁내막암 브리핑</a></li></ul></div>
       <div class="cancer"><h3>유방암</h3><p>전이성 유방암에서 종양 DNA 검사 → BRCA 결함 → 올라파립으로 방향이 바뀐 단일 사례.</p><ul><li><a href="briefings/2026-12-03_mclelland_olaparib-jacquie-case.html">올라파립 Jacquie 사례 브리핑</a></li><li>Five-Axis 가이드의 삼중음성 유방암 항목</li></ul></div>
       <div class="cancer"><h3>폐암</h3><p>Galleri 혈액검사로 발견된 비소세포폐암 사례. Five-Axis 가이드에서는 KRAS 변이 폐암이 대사 접근 후보로 꼽힙니다.</p><ul><li><a href="briefings/2026-11-30_ben-fen_galleri-test-fenbendazole.html">갈레리 검사와 펜벤다졸 브리핑</a></li></ul></div>
       <div class="cancer"><h3>대장암</h3><p>시메티딘 근거가 가장 많이 쌓인 암 — 메타분석 HR 0.53과 실패한 2상 시험을 함께 봅니다.</p><ul><li><a href="briefings/2026-11-30_marik_cimetidine-perioperative.html">시메티딘 브리핑</a></li></ul></div>
+      <div class="cancer"><h3>난소암</h3><p>표준 치료와 Five-Axis 가설, 그리고 BRCA1 양성 4B기에서 항암·완전 절제 수술 후 NED에 이른 단일 사례. 사례에서 약 기여는 분리할 수 없습니다.</p><ul><li><a href="briefings/2026-12-05_marik_ovarian-cancer.html">난소암 브리핑</a></li><li><a href="briefings/2026-12-15_ben-fen_ovarian-case.html">4B기 난소암 사례 브리핑</a></li></ul></div>
+      <div class="cancer"><h3>갑상선암</h3><p>분화 갑상선암은 예후가 좋고 저분화·수질·역형성은 공격적입니다. 메트포르민·베르베린 단식 전 중단 경고 포함.</p><ul><li><a href="briefings/2026-12-10_marik_thyroid-cancer.html">갑상선암 브리핑</a></li></ul></div>
+      <div class="cancer"><h3>간암</h3><p>종양과 간을 함께 치료하는 암. 이버멕틴+소라페닙 연구 철회와 보충제 간손상·영양 경고가 핵심입니다.</p><ul><li><a href="briefings/2026-12-11_marik_liver-cancer.html">원발성 간암 브리핑</a></li></ul></div>
+      <div class="cancer"><h3>전립선암</h3><p>80세 감시 대상 질환에서 PSA가 내려간 단일 자기보고 사례. 증거가 아니라 기록으로 읽습니다.</p><ul><li><a href="briefings/2026-12-13_ben-fen_prostate-case.html">전립선암 사례 브리핑</a></li></ul></div>
       <div class="cancer"><h3>여러 암종 · 공통</h3><p>특정 암이 아니라 접근법 자체를 다루는 글. Five-Axis가 맞는 암 10가지, 매일 먹는 약으로 예방을 노리는 ROOT10.</p><ul><li><a href="briefings/2026-11-28_marik_five-axis-cancer-guide.html">Five-Axis 암 가이드</a></li><li><a href="briefings/2026-12-02_hope_root10-daily-pills-community.html">ROOT10 쉽게 읽기</a> · <a href="briefings/2026-12-02_hope_root10-daily-pills-expert.html">심층 분석</a></li><li><a href="briefings/2026-11-17_kast_pcair-aprepitant-itraconazole.html">PCAIR 브리핑 — 두 약을 항암화학요법에 더하는 제안 (가설 단계)</a></li></ul></div>
     </div>
   </section>
@@ -372,7 +406,7 @@ var NODES=[
  {id:"prevention",label:"암 예방",sub:"ROOT10 · HPV",x:810,y:110,r:56},
  {id:"diag",label:"진단·검사",sub:"Galleri · 종양 DNA",x:140,y:330,r:58},
  {id:"metabolic",label:"대사 접근",sub:"Five-Axis 5축",x:390,y:330,r:58},
- {id:"repurposed",label:"용도 변경 약물",sub:"17편 중 11편",x:650,y:330,r:68,hub:true},
+ {id:"repurposed",label:"용도 변경 약물",sub:"26편 중 18편",x:650,y:330,r:68,hub:true},
  {id:"target",label:"표적치료",sub:"PARP · BRCA",x:885,y:330,r:56},
  {id:"periop",label:"수술 전후·전이",sub:"시메티딘 전략",x:210,y:545,r:58},
  {id:"support",label:"영양·운동·지지",sub:"가이드라인 지지 치료",x:500,y:545,r:62},
@@ -380,7 +414,7 @@ var NODES=[
 ];
 var NODE_INFO={
  immuno:"펨브롤리주맙 병용이 자궁경부암(KEYNOTE-A18)과 자궁내막암(NRG-GY018)에서 새 표준이 된 흐름입니다.",
- cancer:"브리핑 17편이 다루는 암종별 치료. 자궁경부암·자궁내막암이 두껍고, 유방·폐·대장암은 주제를 통해 등장합니다.",
+ cancer:"브리핑 26편이 다루는 암종별 치료. 자궁경부암·자궁내막암·난소암이 두껍고, 갑상선암·간암·전립선암이 더해졌습니다.",
  prevention:"치료가 아닌 예방 영역. HPV 백신·검진(자궁경부암)과 ROOT10(매일 먹는 약 쌓기)이 두 축입니다.",
  diag:"Galleri 다중암 혈액검사, 종양 DNA 검사(BRCA), 자궁내막암 분자 유형 — 검사가 치료 방향을 가르는 장면이 반복됩니다.",
  metabolic:"Marik의 Five-Axis 틀. 대사 의존성·줄기세포성·미세환경·면역 회피 등 5개 약점을 동시에 노린다는 가설입니다.",

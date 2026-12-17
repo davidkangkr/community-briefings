@@ -1,0 +1,96 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
+<meta name="description" content="실험실 항암 활성이 임상에서 실패하는 이유 — 도달 가능한 농도, 단백질 결합, 초회대사, 투여 경로, 동물모델, 종양 침투와 대리 지표를 정리한 마릭 박사 글 회원 브리핑."><meta name="keywords" content="페트리 접시, 약동학, 제형, 메트포르민 MA.32, 메벤다졸, 용도 변경 약물, Marik"><link rel="icon" href="data:,"><title>페트리 접시에서 환자로 — 실험실에서 잘 듣는 약이 사람에게서 실패하는 이유</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet"><style>
+:root{--bg:#fff;--ink:#1c2430;--soft:#45536a;--faint:#6b7a90;--line:#e3e8ef;--panel:#f6f8fa;--blue:#eef4fb;--accent:#1663b8;--dark:#0e4c8f;--teal:#0d7a6f;--amber-bg:#fdf3e0;--amber:#8a5a00;--amber-line:#ecd9ac;--red-bg:#fdeeee;--red:#9c2b2b;--red-line:#f2c4c4;--violet-bg:#f1eefc;--violet:#4b3a9e;--violet-line:#d5cdf5;--r:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.75;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 64px}header{padding:28px 0 8px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.badge{display:inline-flex;font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid}
+.b-hypo{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}.b-topic{background:var(--panel);color:var(--soft);border-color:var(--line)}
+.b-case{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}.b-std{background:#e6f4f1;color:#0a5c50;border-color:#bfe3db}
+h1{font-family:"Noto Serif KR",serif;font-size:30px;line-height:1.35;font-weight:900;margin:0 0 10px}
+.en{font-size:15px;color:var(--faint);margin:0 0 18px;line-height:1.55}
+.cite{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font-size:14.5px;color:var(--soft);line-height:1.7}.cite a{color:var(--accent)}
+.orig{display:inline-flex;margin-top:16px;min-height:48px;padding:10px 20px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;align-items:center}
+.summary{background:var(--blue);border-radius:var(--r);padding:20px 22px;margin:26px 0 8px}.summary h2{font-size:15px;margin:0 0 8px;color:var(--dark)}.summary p{margin:0;font-size:17.5px;font-weight:500}
+section{margin-top:44px}h2.sec{font-size:22px;font-weight:900;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:8px}.small{font-size:14.5px;color:var(--soft)}
+.diagram{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px 14px 10px;margin:18px 0}.diagram svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--soft);text-align:center;padding:8px 6px 6px;line-height:1.6}
+.callout{border-radius:var(--r);padding:18px 20px 8px;margin:20px 0;border:1px solid}.callout h3{margin:0 0 8px;font-size:16.5px;font-weight:900}
+.callout p,.callout li{font-size:15.5px}.warn{background:var(--red-bg);border-color:var(--red-line)}.warn h3{color:var(--red)}
+.ai{background:var(--violet-bg);border-color:var(--violet-line)}.ai h3{color:var(--violet)}
+.ai-tag{font-size:12px;background:var(--violet);color:#fff;border-radius:6px;padding:3px 8px}
+.honest{background:var(--amber-bg);border-color:var(--amber-line)}.honest h3{color:var(--amber)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.card{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:#fff}
+.card .kind{font-size:13px;font-weight:700;color:var(--teal)}.card h3{font-size:19px;margin:4px 0 8px}.card p{font-size:15.5px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}.step{background:var(--blue);border:1px solid #c9ddef;border-radius:10px;padding:10px 14px;font-weight:700;font-size:15px}.arrow{color:var(--accent);font-weight:900}
+.timeline{list-style:none;padding:0;margin:18px 0}.timeline li{border-left:3px solid var(--line);padding:2px 0 2px 16px;margin-bottom:16px}.timeline b{color:var(--dark)}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--faint);line-height:1.8}footer a{color:var(--accent)}
+.verdict{display:flex;gap:12px;background:var(--panel);border-radius:var(--r);padding:16px 18px;margin-top:18px}.verdict .n{font-size:22px;font-weight:900;color:var(--dark)}.verdict p{margin:0;font-size:15.5px}
+@media(max-width:560px){body{font-size:16px}h1{font-size:25px}.cards{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+<header><div class="badges"><span class="badge b-hypo">● 근거 수준: 해설·리뷰 (동료심사 아님)</span><span class="badge b-topic">주제: 약동학</span><span class="badge b-topic">주제: 제형</span><span class="badge b-topic">주제: 용도 변경 약물</span></div>
+<h1>페트리 접시에서 환자로 — 실험실에서 잘 듣는 약이 사람에게서 실패하는 이유</h1>
+<p class="en">From the Petri Dish to the Patient: The Great Translational Divide</p>
+<div class="cite"><b>저자</b> Paul Marik 박사 · <b>매체</b> Substack (Cancer &amp; Metabolic Healing Playbook) — <b>동료심사를 거친 논문이 아닙니다</b> · <b>게재</b> 2026년 12월 12일<br>
+<b>원문</b> <a href="https://paulmarik.substack.com/p/from-the-petri-dish-to-the-patient">paulmarik.substack.com/p/from-the-petri-dish-to-the-patient</a></div>
+<a class="orig" href="https://paulmarik.substack.com/p/from-the-petri-dish-to-the-patient">원문 전체 읽기 →</a></header>
+<div class="summary"><h2>한 줄 요약</h2><p>암세포를 죽이는 것은 쉬운 부분입니다. 어려운 것은 <b>사람 종양 안에서, 독성이 생기지 않는 범위에서, 필요한 농도를 필요한 시간만큼 유지하는 것</b>입니다. 이 글은 그 간격(‘번역의 간극’)을 만드는 약동학·생물학 장벽을 하나씩 짚습니다.</p></div>
+<figure class="diagram"><svg viewBox="0 0 700 220" role="img" aria-label="약이 입에서 종양까지 가는 길의 관문들">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#1663b8"/></marker></defs>
+<circle cx="55" cy="55" r="16" fill="none" stroke="#1c2430" stroke-width="3"/><path d="M55 71 V125 M55 90 L30 115 M55 90 L82 112 M55 125 L35 175 M55 125 L78 175" stroke="#1c2430" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="55" y="205" text-anchor="middle" font-size="14" font-weight="700">환자</text>
+<g font-size="13.5" font-weight="700" text-anchor="middle">
+<rect x="115" y="70" width="92" height="56" rx="10" fill="#fff" stroke="#1663b8"/><text x="161" y="94">녹고</text><text x="161" y="114">흡수되기</text>
+<rect x="240" y="70" width="92" height="56" rx="10" fill="#fff" stroke="#1663b8"/><text x="286" y="94">간·장에서</text><text x="286" y="114">살아남기</text>
+<rect x="365" y="70" width="92" height="56" rx="10" fill="#fff" stroke="#1663b8"/><text x="411" y="94">단백질에서</text><text x="411" y="114">풀려나기</text>
+<rect x="490" y="70" width="92" height="56" rx="10" fill="#fff" stroke="#c0564f"/><text x="536" y="94">종양 속으로</text><text x="536" y="114">침투하기</text>
+<circle cx="650" cy="98" r="30" fill="#fdeeee" stroke="#c0564f" stroke-width="2"/><text x="650" y="103">종양</text></g>
+<g stroke="#1663b8" stroke-width="2.5"><path d="M90 98 H110" marker-end="url(#a)"/><path d="M212 98 H235" marker-end="url(#a)"/><path d="M337 98 H360" marker-end="url(#a)"/><path d="M462 98 H485" marker-end="url(#a)"/><path d="M587 98 H615" marker-end="url(#a)"/></g>
+<text x="350" y="35" text-anchor="middle" font-size="15" fill="#45536a">페트리 접시에서는 이 관문이 없습니다 — 약을 세포에 바로, 오래, 일정 농도로 닿게 합니다</text>
+</svg><figcaption>쉽게 풀어 쓴 설명: 실험실에서는 약을 암세포에 직접 부어 둡니다. 사람 몸에서는 위 그림의 관문을 하나씩 통과해야 하며, 각 관문에서 양이 줄어듭니다.</figcaption></figure>
+<section><h2 class="sec">1. 핵심 질문 하나</h2>
+<p>저자가 제시하는 평가 질문은 “이 물질이 암세포를 죽이는가?”가 아니라 <b>“사람 종양의 표적 부위에서 치료에 필요한 농도에 도달해 유지될 수 있는가, 그것도 견딜 수 없는 독성 없이?”</b>입니다. 실험실에서는 용매에 녹인 약을 정해진 농도로 24–72시간 세포에 계속 닿게 할 수 있지만, 사람 몸은 페트리 접시가 아닙니다.</p></section>
+<section><h2 class="sec">2. 실험실 결과가 부풀려지는 이유들</h2>
+<ul>
+<li><b>도달 불가능한 농도:</b> 세포 실험에서 쓰는 농도가 사람 혈액·종양에서 실제로 도달 가능한 유리(단백질에 묶이지 않은) 농도보다 훨씬 높은 경우가 흔합니다. IC₅₀(세포 성장·생존을 절반으로 줄이는 농도)은 임상에서 효과적인 혈중 농도가 아닙니다.</li>
+<li><b>연속 노출 vs 간헐 노출:</b> 접시에서는 농도가 일정하게 유지되지만, 몸에서는 흡수·분포·대사·배설로 농도가 오르내립니다.</li>
+<li><b>인공적인 배양 조건:</b> 종양 미세환경(혈관, 면역세포, 기질, 산소·영양 상태)이 없어 실제 종양의 방어와 다릅니다.</li>
+<li><b>선택적 독성과 치료 창:</b> 암세포만 죽이고 정상 조직을 살리는 폭이 좁으면, 농도를 올리는 순간 독성이 먼저 옵니다.</li>
+</ul></section>
+<section><h2 class="sec">3. 몸이 약에 하는 일 — 약동학의 관문들</h2>
+<ul>
+<li><b>용해·흡수:</b> 물에 잘 녹지 않는 약은 장에서 흡수 자체가 제한됩니다. 제형(어떻게 만들었는가)에 따라 결과가 달라지며, 특수 제형의 결과를 일반 정제·보충제에 그대로 옮길 수 없습니다.</li>
+<li><b>초회대사(first-pass):</b> 장과 간을 처음 통과하면서 상당량이 대사되어 사라질 수 있습니다. 흡수됐다는 것과 몸 전체에 도달했다는 것은 다릅니다.</li>
+<li><b>단백질 결합:</b> 혈액 속 약 대부분이 알부민 등에 묶여 있으면, 실제로 세포로 이동해 작용할 수 있는 유리 농도는 전체 농도의 작은 일부입니다. “혈중 농도가 높다”는 말만으로는 부족합니다.</li>
+<li><b>투여 경로:</b> 먹는 약과 주사·정맥 투여는 같은 물질이라도 사실상 다른 개입이 될 수 있습니다(원문은 비타민 C를 예로 듭니다).</li>
+<li><b>종양 침투·혈뇌장벽:</b> 혈액에 도달해도 종양의 비정상 혈관, 높은 간질 압력, 치밀한 기질, 저산소·괴사 부위가 침투를 막습니다. 뇌종양에서는 혈뇌장벽이 추가로 막습니다.</li>
+<li><b>상호작용:</b> 병용 약물이 대사 효소·수송체를 바꾸면 농도가 예상과 달라져 효과도 독성도 변합니다.</li>
+</ul>
+<p class="small">원문은 니클로사마이드, 니타족사나이드, 이버멕틴, 메벤다졸, 커큐민, 레스베라트롤, 비타민 C, 메트포르민을 예로 들어 각 장벽을 설명합니다. 요지는 물질마다 막히는 관문이 다르다는 것입니다.</p></section>
+<section><h2 class="sec">4. 동물 실험의 한계</h2>
+<p>동물 종양은 빠르게 자라고 세포 구성이 비교적 균일하며, 사람 면역 반응의 중요한 부분이 빠져 있는 경우가 많습니다. 약물 대사도 종마다 다르고, 동물 용량을 사람 용량으로 바꾸는 환산은 근사일 뿐입니다. 사람 암은 수개월–수년에 걸쳐 유전·대사·면역 이질성을 쌓은 병입니다.</p>
+<p><b>종양 이질성과 대사 유연성</b>도 실패 이유입니다. 일부 세포만 표적을 갖고 있거나, 경로 하나를 막으면 다른 경로로 우회하거나, 표적을 억제해도 세포가 죽지 않고 멈추기만(세포정지) 할 수 있습니다. 그래서 <b>대리 지표</b>(종양 크기, 표지자 수치 등)가 좋아져도 생존 같은 임상 결과가 따라오지 않을 수 있습니다.</p></section>
+<section><h2 class="sec">5. 반례 두 가지 — 좋은 기전도, 좋은 약동학도 충분하지 않다</h2>
+<div class="cards">
+<div class="card"><div class="kind">무작위 시험 음성</div><h3>메트포르민 MA.32</h3><p>원문이 보고한 바에 따르면, 당뇨가 없는 고위험 수술 가능 유방암 환자 3,649명을 대상으로 한 무작위 시험에서 메트포르민은 주요 결과(침습성 무병생존)를 개선하지 못했습니다. 약동학이 비교적 유리하고 기전이 그럴듯하며 관찰 연구가 고무적이었어도, 임상 효능이 자동으로 따라오지 않았습니다.</p></div>
+<div class="card"><div class="kind">기준 미달</div><h3>메벤다졸 재발 교모세포종 2상</h3><p>원문이 보고한 바에 따르면, 재발 교모세포종 환자 88명의 무작위 공개 2상 시험에서 두 군 모두 사전에 정한 9개월 전체생존 기준(55%)에 도달하지 못했습니다. 두 군 모두 메벤다졸을 받았기 때문에 그 자체의 기여를 분리할 수도 없었습니다.</p></div>
+</div>
+<div class="callout honest"><h3>⚠ 이 글이 말하지 않는 것</h3><p>이 글은 “실험실 결과가 무의미하다”는 뜻이 아닙니다. 실험실·동물 결과는 가설을 만드는 출발점이고, 그 다음에 도달 가능한 농도, 제형, 안전성, 그리고 임상 결과로 이어지는지 차례로 확인해야 한다는 뜻입니다. 제형 개선으로 농도를 올려도, 임상 효능은 별도로 보여줘야 합니다.</p></div></section>
+<section><h2 class="sec">6. 제형 문서들과 함께 읽기 — 네 편의 흐름</h2>
+<p>이 글은 우리 커뮤니티 제형 문서 세 편과 이어서 읽으면 흐름이 잡힙니다.</p>
+<div class="flow"><span class="step">1. 기초</span><span class="arrow">→</span><span class="step">2. 부형제·다섯 관문</span><span class="arrow">→</span><span class="step">3. 제형 기술 유행</span><span class="arrow">→</span><span class="step">4. 이 글: 페트리 접시에서 환자로</span></div>
+<ul>
+<li><a href="2026-12-16_formulation-basics-bcs.html">제형 기초와 BCS</a> — 제형이 무엇이고, 왜 원래 형태 그대로 파는가</li>
+<li><a href="2026-12-16_excipient_cyclodextrin-three-types.html">부형제와 사이클로덱스트린 세 가지</a> — 약이 몸에서 통과하는 다섯 관문과 부형제의 역할</li>
+<li><a href="2026-12-16_formulation-technology-trends.html">제형 기술의 유행 흐름</a> — 어떤 기술이 왜 주목받는가</li>
+<li>이 글 — 그래서 실험실 활성이 임상 결과로 이어지지 않는 이유 전체 그림</li>
+</ul></section>
+<section><h2 class="sec">7. 회원들에게 어떤 의미인가</h2>
+<div class="callout ai"><h3><span class="ai-tag">AI 판단</span> 브리핑 작성자의 해석입니다</h3>
+<p>새로운 “실험실에서 암세포를 죽였다”는 소식을 볼 때 던질 질문 목록으로 쓰기 좋은 글입니다. 도달 가능한 유리 농도인가, 어떤 제형·경로인가, 단백질 결합과 초회대사는, 종양·뇌까지 닿는가, 대리 지표가 아니라 생존 같은 결과는 있는가. 이 질문을 통과하지 못한 소식은 ‘가능성’ 단계로 읽는 것이 안전합니다.</p></div>
+<div class="verdict"><div class="n">정리</div><p>근거 수준 <b>해설·리뷰(Substack, 동료심사 아님)</b> · 실패 이유는 농도·단백질 결합·초회대사·경로·동물모델·침투·혈뇌장벽·상호작용·이질성·대리 지표 · 반례: 메트포르민 MA.32 음성, 메벤다졸 교모세포종 2상 9개월 생존 기준 미달.</p></div></section>
+
+<footer><p>이 브리핑은 교육용 정리이며 의료 조언이나 치료 권고가 아닙니다. 약물 복용·변경은 반드시 담당 의료진과 상의하세요. ‘AI 판단’으로 표시된 부분은 브리핑 작성 과정의 해석으로, 원문 저자의 주장이 아닙니다.</p>
+<p>히포크라테스의 친구들 · 회원 브리핑 · 글 정리 꿈많은사람2</p></footer></div></body></html>
